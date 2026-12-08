@@ -375,11 +375,17 @@ mark.hl { background: #fde047; color: #111827; padding: 0 2px; border-radius: 3p
     const mathTokens = [];
     const codeTokens = [];
 
-    // 1. Protect fenced code blocks first
-    let text = md.replace(/```([a-zA-Z0-9_-]*)\r?\n([\s\S]*?)```/g, (_, lang, code) => {
+    // 1. Protect fenced code blocks first (including indented fenced blocks inside lists)
+    let text = md.replace(/^[ \t]*```([a-zA-Z0-9_-]*)\r?\n([\s\S]*?)^[ \t]*```/gm, (_, lang, rawCode) => {
       const id = codeTokens.length;
-      codeTokens.push({ lang: lang || "text", code: code.replace(/\s+$/, "") });
-      return `\u0000CODE_${id}\u0000`;
+      const linesArr = rawCode.replace(/\s+$/, "").split(/\r?\n/);
+      const nonEmpty = linesArr.filter((l) => l.trim().length > 0);
+      const minIndent = nonEmpty.length
+        ? Math.min(...nonEmpty.map((l) => (l.match(/^[ \t]*/)?.[0].length || 0)))
+        : 0;
+      const dedented = minIndent > 0 ? linesArr.map((l) => l.slice(minIndent)).join("\n") : linesArr.join("\n");
+      codeTokens.push({ lang: lang || "text", code: dedented });
+      return `\n\u0000CODE_${id}\u0000\n`;
     });
 
     // 2. Protect inline code spans `...`
@@ -410,6 +416,10 @@ mark.hl { background: #fde047; color: #111827; padding: 0 2px; border-radius: 3p
       out = out.replace(/\*([^*]+)\*/g, "<em>$1</em>");
       out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
       out = out.replace(/\u0000ICODE_(\d+)\u0000/g, (_, i) => `<code>${esc(inlineCodes[Number(i)])}</code>`);
+      out = out.replace(/\u0000CODE_(\d+)\u0000/g, (_, i) => {
+        const tok = codeTokens[Number(i)];
+        return `<div class="code-wrap"><div class="code-bar"><span>${esc(tok.lang.toUpperCase())}</span><button type="button" class="copy-btn" data-copy-code="${esc(tok.code)}">复制代码</button></div><pre><code>${esc(tok.code)}</code></pre></div>`;
+      });
       out = out.replace(/\u0000MATH_(\d+)\u0000/g, (_, i) => {
         const tok = mathTokens[Number(i)];
         return tok.display
@@ -602,7 +612,7 @@ mark.hl { background: #fde047; color: #111827; padding: 0 2px; border-radius: 3p
 
           <nav class="subject-tabs" aria-label="切换科目笔记">
             ${notesList.map((n) => `
-              <a class="subject-tab" href="#${n.id}" ${n.id === note.id ? 'aria-current="page"' : ""}>
+              <a class="subject-tab" href="#notes/${n.id}" ${n.id === note.id ? 'aria-current="page"' : ""}>
                 <span>${esc(n.code)}</span>
                 <span>${esc(n.title.replace(/一等学位全笔记|实战宝典|与下学期先修导图/g, ""))}</span>
                 <small>${esc(n.badge.split("·")[0].trim())}</small>
