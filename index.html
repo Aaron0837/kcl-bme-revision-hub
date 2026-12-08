@@ -3,8 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="KCL 生物医学工程复习中心，包含数学、物理、MATLAB 编程与 20 天复习计划。">
-<title>KCL 生医工程复习中心</title>
+<meta name="description" content="KCL 生物医学工程期末一等学位复习中心：涵盖 4CCYB010 解剖生理、4CCYB061 数学、4CCYB050 物理、4CCYB040 MATLAB 与 4CCYB090 计算统计开卷笔记、交互仿真与 KEATS 官方真题库。">
+<title>KCL 生医工程复习中心 · First-Class Honours Edition</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 <style>:root {
   color-scheme: light;
   font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
@@ -71,82 +74,239 @@ a { color: #215b50; text-underline-offset: .2em; }
   .bar, .skip-link { display: none !important; }
 }
 </style>
+<link rel="stylesheet" href="assets/hub-v2.css">
 </head>
 <body>
 <a href="#main-area" class="skip-link">跳到正文</a>
 <header class="bar">
   <div class="bar-content">
-    <a href="#home" class="label"><span class="logo" aria-hidden="true">∑</span><span>KCL 生医工程<small>复习中心</small></span></a>
+    <a href="#home" class="label"><span class="logo" aria-hidden="true">∑</span><span>KCL 生医工程复习中心<small>2026–27 First-Class Edition</small></span></a>
     <nav aria-label="主导航">
       <a href="#home" data-section="home">总览</a>
+      <a href="#notes/anatomy" data-section="notes" class="nav-highlight">一等学位笔记库</a>
+      <a href="#anatomy/home" data-section="anatomy">解剖生理</a>
       <a href="#math/home" data-section="math">数学</a>
       <a href="#physics/home" data-section="physics">物理</a>
-      <a href="#programming/home" data-section="programming">编程</a>
-      <a href="#training/home" data-section="training">进阶训练</a>
+      <a href="#programming/home" data-section="programming">MATLAB</a>
+      <a href="#training/home" data-section="training">盲测与均分</a>
       <a href="#plan" data-section="plan">复习计划</a>
     </nav>
-    <span class="bar-date">12 月 17 日前完成首轮</span>
+    <div class="bar-tools">
+      <button type="button" class="tool-btn" id="global-search-btn" title="全局检索公式、代码与笔记">🔍 搜索 <kbd>Ctrl K</kbd></button>
+      <button type="button" class="tool-btn" id="theme-toggle-btn" title="切换深色/浅色护眼模式">🌙 深色</button>
+    </div>
   </div>
 </header>
 <div id="main-area" tabindex="-1">
   <main id="overview">
+    <div class="urgent-ribbon" role="region" aria-label="近期关键考核提醒">
+      <div><strong>🚨 KEATS 近期考核冲刺：</strong>12 月 10 日 <code>4CCYB010</code> 生物 CW3 限时测验（Weeks 7–9） · 12 月 17 日 <code>4CCYB040</code> MATLAB CW3（40%） · 1 月 Period 1 期末统考 &amp; 1 月 27 日 MATLAB 60% 线下开卷机考</div>
+      <div class="urgent-links">
+        <a class="urgent-pill" href="#anatomy/cw3">练 CW3 生物 30 分钟冲刺</a>
+        <a class="urgent-pill secondary" href="#notes/programming">查 MATLAB 开卷机考宝典</a>
+      </div>
+    </div>
+
     <section class="lead">
       <div>
-        <p class="kicker">KCL · 2026–27</p>
-        <h1>数学、物理与编程复习</h1>
-        <p>从章节精讲理解模型，用有评分点的多步题检验推导，再用新的条件重做。</p>
-        <a class="cta" href="#training/home">进入进阶训练</a>
-        <div class="exam-actions"><a href="#training/blind/math">三科英文盲测</a><a href="#training/grades/1">大一 / 大二均分目标</a></div>
-        <a class="cta" href="#plan">打开复习计划</a>
+        <div class="hero-badges">
+          <span class="hero-badge">KCL BEng / MEng Biomedical Engineering · 2026–27</span>
+          <span class="hero-badge">KaTeX 数学排版 · KEATS 全课件校准</span>
+        </div>
+        <h1>冲击一等学位（First-Class）期末复习与开卷实战中枢</h1>
+        <p>完整覆盖大一全部核心科目：新增全套 5 门一等学位标准考试笔记（支持考场实时过滤与 A4 PDF 打印）、<code>4CCYB010</code> 解剖生理 10 周讲义与官方题库、<code>4CCYB061</code> 数学官方样卷 24 题全解、<code>4CCYB050</code> 物理 2026 最新大纲仿真及 <code>4CCYB040</code> MATLAB 开卷即拷模板。</p>
+        <div class="hero-cta-row">
+          <a class="cta" href="#notes/anatomy">打开一等学位考试笔记库 →</a>
+          <a class="cta cta-outline" href="#anatomy/home">进入 4CCYB010 解剖与生理</a>
+          <a class="cta cta-outline" href="#training/blind/math">英文限时盲测卷</a>
+          <a class="cta cta-outline" href="#training/grades/1">一等学位均分计算器</a>
+        </div>
       </div>
       <div class="milestones">
-        <h2>复习安排</h2>
-        <dl>
-          <div><dt>12 月 11 日</dt><dd>检查三门课首轮覆盖</dd></div>
-          <div><dt>12 月 12–16 日</dt><dd>模拟卷、订正与复测</dd></div>
-          <div><dt>12 月 17 日</dt><dd>补漏与最后复盘</dd></div>
-        </dl>
+        <h2><span>KEATS 官方考核倒计时</span><small style="font-weight:600;color:#cbd5e1">2026–27 SEM1</small></h2>
+        <ul class="countdown-list" id="live-countdown-list">
+          <li class="countdown-item"><div><strong>4CCYB010 生物 CW3 (10%)</strong><small>12 月 10 日 · Weeks 7–9</small></div><span class="countdown-tag urgent">冲刺中</span></li>
+          <li class="countdown-item"><div><strong>4CCYB040 MATLAB CW3 (40%)</strong><small>12 月 17 日 16:00</small></div><span class="countdown-tag urgent">进行中</span></li>
+          <li class="countdown-item"><div><strong>Period 1 期末笔试季</strong><small>1 月 18 日起 · 生物/数学/物理</small></div><span class="countdown-tag">备考期</span></li>
+          <li class="countdown-item"><div><strong>4CCYB040 MATLAB CW4 (60%)</strong><small>1 月 27 日 · 2h 开卷机考</small></div><span class="countdown-tag">开卷可用</span></li>
+        </ul>
       </div>
     </section>
-    <div class="overview-cards" aria-label="进入复习">
+
+    <section class="notes-showcase" aria-label="五科一等学位考试笔记速达">
+      <div class="section-bar">
+        <h2>📚 五科一等学位（First-Class）考试笔记与开卷速查手册</h2>
+        <p>每份均按 KEATS 2026–27 最新讲义与真题编写 · 支持章节秒筛、代码一键复制与 A4 打印导出</p>
+      </div>
+      <div class="notes-strip">
+        <a class="note-tile" href="#notes/anatomy">
+          <div>
+            <div class="note-tile-code"><span>4CCYB010 · SEM1</span><span>🔥 CW3 急用</span></div>
+            <h3>人体解剖与生理学全笔记</h3>
+            <p>Weeks 7–9 60 秒速查表、GHK/血流动力学公式、全 10 周系统精讲与 56 道官方题解。</p>
+          </div>
+          <span class="note-tile-meta">阅读 &amp; 打印 PDF →</span>
+        </a>
+        <a class="note-tile" href="#notes/programming">
+          <div>
+            <div class="note-tile-code"><span>4CCYB040 · SEM1</span><span>✅ 官方开卷</span></div>
+            <h3>MATLAB 开卷机考实战宝典</h3>
+            <p>1 月 27 日 60% 机考直接可用：防错函数骨架、文件 I/O、绘图模板与 CW2/CW4 真题全解。</p>
+          </div>
+          <span class="note-tile-meta">阅读 &amp; 复制模板 →</span>
+        </a>
+        <a class="note-tile" href="#notes/math">
+          <div>
+            <div class="note-tile-code"><span>4CCYB061 · SEM1</span><span>📝 样卷全解</span></div>
+            <h3>生医数学一等学位全笔记</h3>
+            <p>10 章选法速查矩阵、Casio fx-83/85 验算技巧 + KEATS 官方样卷 20 MCQ &amp; 4 SAQ 满分示范。</p>
+          </div>
+          <span class="note-tile-meta">阅读 &amp; 刷样卷 →</span>
+        </a>
+        <a class="note-tile" href="#notes/physics">
+          <div>
+            <div class="note-tile-code"><span>4CCYB050 · SEM1</span><span>⚡ 大纲校准</span></div>
+            <h3>生医物理一等学位全笔记</h3>
+            <p>校准 2026 KEATS 光学、静电磁场、环状自感、卢瑟福散射、黑体辐射与 40kV 电镜量子真题。</p>
+          </div>
+          <span class="note-tile-meta">阅读 &amp; 查常数表 →</span>
+        </a>
+        <a class="note-tile" href="#notes/stats">
+          <div>
+            <div class="note-tile-code"><span>4CCYB090 + SEM2</span><span>🚀 下学期先修</span></div>
+            <h3>计算统计开卷宝典 &amp; SEM2</h3>
+            <p>假设检验决策树、Bland-Altman、ROC、效能计算代码 + 电路/力学/555 PCB 先修导图。</p>
+          </div>
+          <span class="note-tile-meta">阅读先修笔记 →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="overview-cards" aria-label="各科交互学习模块">
       <article class="overview-card">
-        <p class="kicker">数学 · 4CCYB061</p>
-        <h2>知识、公式与模拟卷</h2>
-        <p>按 10 章浏览知识点，搜索公式，练 A、B 卷，再用错题复测巩固薄弱环节。</p>
-        <p class="progress" id="math-status"></p>
-        <div class="actions"><a class="card-main" href="#math/home">进入数学</a><a href="#math/mock/b">B 卷</a><a href="#math/review">错题复测</a></div>
+        <div>
+          <div class="card-top-row"><p class="kicker" style="margin:0">解剖与生理 · 4CCYB010</p><span class="rule-chip urgent-chip">12月10日 CW3 · 70% 期末</span></div>
+          <h2>10 周系统精讲、GHK 仿真与官方题库</h2>
+          <p>全新接入！涵盖神经、心血管、呼吸、泌尿等 10 大系统，内置 GHK 膜电位/泊肃叶血流/Starling 滤过仿真器与 CW3 30 分钟限时冲刺。</p>
+        </div>
+        <div>
+          <div class="progress-wrap">
+            <p class="progress" id="anatomy-status"></p>
+            <div class="progress-track"><div class="progress-fill" id="anatomy-bar"></div></div>
+          </div>
+          <div class="actions"><a class="card-main" href="#anatomy/home">进入解剖生理</a><a href="#anatomy/cw3">CW3 模考</a><a href="#anatomy/labs">生理仿真</a><a href="#notes/anatomy">一等笔记</a></div>
+        </div>
       </article>
+
       <article class="overview-card">
-        <p class="kicker">编程 · 4CCYB040</p>
-        <h2>MATLAB 讲解与实操</h2>
-        <p>按课本 10 章写代码、测边界，操作数组索引、循环追踪、动态规划与图像阈值示例。</p>
-        <p class="progress" id="programming-status"></p>
-        <div class="actions"><a class="card-main" href="#programming/home">进入编程</a><a href="#programming/labs">交互练习</a><a href="#programming/mock">实操模拟</a></div>
+        <div>
+          <div class="card-top-row"><p class="kicker" style="margin:0">生物医学数学 · 4CCYB061</p><span class="rule-chip">70% 闭卷笔试 · fx-83/85</span></div>
+          <h2>10 章推导、公式检索与 A/B 模拟卷</h2>
+          <p>按 10 章逐点勾选掌握度，练微积分、空间向量、特征值、Windkessel 微分方程与二重积分，支持 48 小时错题复测队列。</p>
+        </div>
+        <div>
+          <div class="progress-wrap">
+            <p class="progress" id="math-status"></p>
+            <div class="progress-track"><div class="progress-fill" id="math-bar"></div></div>
+          </div>
+          <div class="actions"><a class="card-main" href="#math/home">进入数学</a><a href="#math/mock/b">模拟 B 卷</a><a href="#math/review">错题复测</a><a href="#notes/math">样卷全解</a></div>
+        </div>
       </article>
+
       <article class="overview-card">
-        <p class="kicker">物理 · 4CCYB050</p>
-        <h2>实验、例题与图解</h2>
-        <p>在 11 个可调模型里观察光路、支路电流、原子跃迁与量子概率，再做每讲的自测。</p>
-        <p class="progress" id="physics-status"></p>
-        <div class="actions"><a class="card-main" href="#physics/home">进入物理</a><a href="#physics/lab/refract">折射实验</a><a href="#physics/mock">模拟卷</a></div>
+        <div>
+          <div class="card-top-row"><p class="kicker" style="margin:0">生物医学物理 · 4CCYB050</p><span class="rule-chip">80% 期末监考笔试</span></div>
+          <h2>11 个物理交互实验、图解与模拟卷</h2>
+          <p>实时调节光纤全反射、薄透镜人眼成像、双缝干涉、高斯通量、玻尔能级跃迁与一维无限深势阱波函数概率密度。</p>
+        </div>
+        <div>
+          <div class="progress-wrap">
+            <p class="progress" id="physics-status"></p>
+            <div class="progress-track"><div class="progress-fill" id="physics-bar"></div></div>
+          </div>
+          <div class="actions"><a class="card-main" href="#physics/home">进入物理</a><a href="#physics/lab/refract">光纤实验</a><a href="#physics/mock">综合卷</a><a href="#notes/physics">2026 笔记</a></div>
+        </div>
       </article>
+
       <article class="overview-card">
-        <p class="kicker">11 月 28 日 – 12 月 17 日</p>
-        <h2>每日任务和进度</h2>
-        <p>每天约 3–4 小时。勾选三门课任务，直达当天章节，也可以打印完整计划。</p>
-        <p class="progress" id="plan-status"></p>
-        <div class="actions"><a class="card-main" href="#plan">进入每日计划</a></div>
+        <div>
+          <div class="card-top-row"><p class="kicker" style="margin:0">计算机编程 · 4CCYB040</p><span class="rule-chip open-book">60% 线下开卷机考</span></div>
+          <h2>MATLAB 10 章实操、追踪器与测试包</h2>
+          <p>对应 2026–27 Lab Manual 全 10 章，交互演示列主序线性索引、循环追踪、动态规划与医学图像阈值分割，可下载含单测练习包。</p>
+        </div>
+        <div>
+          <div class="progress-wrap">
+            <p class="progress" id="programming-status"></p>
+            <div class="progress-track"><div class="progress-fill" id="programming-bar"></div></div>
+          </div>
+          <div class="actions"><a class="card-main" href="#programming/home">进入 MATLAB</a><a href="#programming/labs">交互实验</a><a href="#programming/mock">机考模拟</a><a href="#notes/programming">开卷宝典</a></div>
+        </div>
+      </article>
+
+      <article class="overview-card">
+        <div>
+          <div class="card-top-row"><p class="kicker" style="margin:0">考场实战 · 英文盲测与学位目标</p><span class="rule-chip open-book">含大一 8 课预设</span></div>
+          <h2>全英文限时盲测、数值诊断与均分计算</h2>
+          <p>还原全英文卷面无方法提示的考场盲测环境，外加一键导入 KCL 生医大一 120 学分课程的一等学位（70+）目标反推器。</p>
+        </div>
+        <div>
+          <div class="progress-wrap">
+            <p class="progress">支持自动判分、步骤自评与本地草稿保存</p>
+            <div class="progress-track"><div class="progress-fill" style="width:100%;opacity:.35"></div></div>
+          </div>
+          <div class="actions"><a class="card-main" href="#training/home">进阶训练</a><a href="#training/blind/math">英文盲测</a><a href="#training/practical">MATLAB 自测包</a><a href="#training/grades/1">均分目标</a></div>
+        </div>
+      </article>
+
+      <article class="overview-card">
+        <div>
+          <div class="card-top-row"><p class="kicker" style="margin:0">进度统筹 · 11月28日 – 12月17日</p><span class="rule-chip">可打印清单</span></div>
+          <h2>20 天复习推进计划与查漏补缺</h2>
+          <p>按首轮覆盖、模拟卷测验、弱项补漏三阶段拆解每日任务块，支持过滤未完成项与一键打印复习时间表。</p>
+        </div>
+        <div>
+          <div class="progress-wrap">
+            <p class="progress" id="plan-status"></p>
+            <div class="progress-track"><div class="progress-fill" id="plan-bar"></div></div>
+          </div>
+          <div class="actions"><a class="card-main" href="#plan">打开每日计划</a><a href="#notes/stats">下学期 4CCYB090 先修</a></div>
+        </div>
       </article>
     </div>
-    <p class="footer-note">合并版可离线使用。复习进度保存在当前浏览器。若浏览器按本地文件分开保存，合并版会从新的进度记录开始。</p>
+
+    <div class="hub-footer-card">
+      <p class="footer-note">支持离线与跨设备复习：所有掌握进度、错题队列与均分表均保存在浏览器本地，可随时导出 JSON 备份文件。</p>
+      <div class="hub-footer-actions">
+        <button type="button" class="tool-btn" id="export-progress-btn">💾 导出学习进度 JSON</button>
+        <button type="button" class="tool-btn" id="import-progress-btn">📂 导入恢复进度</button>
+        <input type="file" id="import-progress-input" accept="application/json,.json" hidden>
+        <a class="tool-btn" href="https://github.com/Aaron0837/kcl-bme-revision-hub" target="_blank" rel="noopener" style="text-decoration:none">⭐ GitHub 仓库与 Markdown 笔记</a>
+      </div>
+    </div>
   </main>
   <div class="module" id="math-panel" hidden></div>
   <div class="module" id="physics-panel" hidden></div>
   <div class="module" id="programming-panel" hidden></div>
+  <div class="module" id="anatomy-panel" hidden></div>
+  <div class="module" id="notes-panel" hidden></div>
   <div class="module" id="plan-panel" hidden></div>
   <div class="module" id="training-panel" hidden></div>
 </div>
-<noscript>请在浏览器中启用 JavaScript，以打开课程、模拟卷和每日计划。</noscript>
+
+<dialog id="global-search-dialog" aria-label="全站知识点、公式与开卷笔记搜索">
+  <div class="gsearch-head">
+    <span>🔍</span>
+    <input type="search" id="gsearch-input" placeholder="输入中英文关键词秒查全站（如 Windkessel, GHK, meshgrid, Poiseuille, Bohr, 特征值, 滤过压）…" autocomplete="off">
+    <button type="button" class="tool-btn" id="gsearch-close">ESC 关闭</button>
+  </div>
+  <div class="gsearch-results" id="gsearch-results"></div>
+</dialog>
+
+<noscript>请在浏览器中启用 JavaScript，以打开课程、一等学位笔记、模拟卷和每日计划。</noscript>
+<script src="assets/notes-data.js"></script>
+<script src="assets/notes-app.js"></script>
+<script src="assets/anatomy-app.js"></script>
+<script src="assets/keats-upgrades.js"></script>
 <script>const studyData={"math":{"foundations":{"title":"校准曲线何时有唯一反解？","theory":"仪器读数通常给出 y=f(x)，实际需要从 y 推回 x。代数上解出的每个根都必须经过两道检查：它是否落在校准区间内，代回时能否产生这个读数。单调区间决定了同一读数最多对应几个输入；靠近转折点时，即使反解唯一，小读数误差也可能被放大。","example":"以 y=(x−2)²、0≤x≤5 为例。读数 1 对应 x=1 或 3。若仪器只在 x≥2 使用，就应取 2+√y。读数由 1 变为 1.21 时反解只变 0.1，而从 0 变为 0.21 时反解约变 0.46。相同读数差，在转折点附近影响更大。","scenario":"传感器响应为 R=4u/(1+u)²，u 是无量纲浓度，u≥0。","tasks":["求 R=3/4 的全部解并回代。","从导数推出能覆盖最大响应的两个单调区间；低浓度模式该保留哪一解？","说明为什么 R 接近峰值时反推浓度不稳定。"],"hint":"先清分母得到关于 u 的二次方程。局部反解斜率等于正向斜率的倒数。","answers":["3u²−10u+3=0，得 1/3、3；两者代入均为 3/4。","R′=4(1−u)/(1+u)³，在 [0,1] 递增，在 [1,∞) 递减。最大值 R(1)=1。低浓度支取 1/3。","在 u=1 附近 R′ 趋零，同样的读数扰动对应较大的浓度不确定性，峰值处两支相接。"],"transfer":["若读数是 1.02，能否直接报告浓度？","不能。它超出模型值域 [0,1]，应先检查测量误差或校准范围。"]},"differentiation":{"title":"从斜率到达峰时刻","theory":"乘积中的两个因子可以一增一减。峰值出现在相对增长率相互抵消的位置。求导得到的是候选点，还要比较定义域边界或判断导数变号。带单位的指数必须无量纲，因此衰减常数的单位是时间的倒数。","example":"对 S=t²e⁻ᵗ（t≥0，时间已归一化），S′=te⁻ᵗ(2−t)。在 t=0 也得到零导数，但信号从零开始上升，峰在 t=2。把 e⁻ᵗ 保留成因子便于判断正负，过早用小数会掩盖这个结构。","scenario":"拟合信号 S(t)=At exp(−kt)，t 以秒计，A,k>0。","tasks":["求峰时与峰高。","实验测得峰在 4 s，峰高为 12 mV，反推 A、k 并给单位。","用峰点附近二阶展开估计在 4.4 s 采样的读数，并解释线性近似的局限。"],"hint":"把 S′ 中的指数提出。二阶项为 S″(4)Δt²/2。","answers":["S′=Ae^(−kt)(1−kt)，先正后负，峰时 1/k，峰高 A/(ke)。","k=0.25 s⁻¹，A=12ke=3e mV/s。代入 4A/e=12 核查。","S″=Ae^(−kt)(k²t−2k)，在 4 s 为 −0.75 mV/s²，故约 12−0.75×0.4²/2=11.94 mV。线性项为零，会漏掉峰顶的弯曲。"],"transfer":["若 A 不变、k 加倍，峰时和峰高怎样变？","两者均减半。时间压缩也缩短了乘子 t 积累的时间。"]},"vectors":{"title":"从一条轨迹到一个平面","theory":"点到平面的最短距离沿法向量测量。轨迹是否会撞上平面却取决于轨迹方向与法向量的点积。把位置点代入平面方程可以求相交参数；把方向代入只能判断靠近或远离的速度。","example":"平面 z=2 的法向量取 (0,0,1)。从原点沿 (1,0,1) 行进，在参数 t=2 命中。走过的路长为 2√2，但垂直间隙原本只有 2。参数、路长和法向距离是三个不同的量。","scenario":"理想探针尖端的位置为 r(t)=(1,0,2)+t(2,1,−1)，t≥0，各坐标以 mm 计。目标面为 x+2y+2z=9。","tasks":["求初始点到面的最短距离。","从轨迹求交点、实际行程及轨迹与平面的锐角。","若方向改为 (2,1,−2)，判断能否到达目标面并说明理由。"],"hint":"面法向量为 (1,2,2)。线面角与线法角互余。","answers":["初始代入得 5，距离为 |5−9|/3=4/3 mm。","n·v=2，故 5+2t=9，t=2，交点 (5,2,0)，路长 2√6 mm。线面角满足 sin α=2/(3√6)，约 15.8°。","新方向点积为 0，轨迹始终停在 x+2y+2z=5 的平行面上。"],"transfer":["把平面方程整体乘 7，哪一步需要跟着改变？","距离公式的分子与法向量长度都乘 7，相除后距离相同。交点和角度也相同。"]},"matrices":{"title":"读数几乎重复时，逆问题会怎样？","theory":"矩阵的每一行可以看作一项测量。两行越接近平行，两次测量给出的独立约束就越少。消元时相减会放大相对误差；存在唯一解并不保证测出来的解稳定。应把扰动后的解与原解比较。","example":"设 x+y=3，x+1.1y=3.2。两式相减得 0.1y=0.2，故 y=2。把第二个读数加 0.01，y 就上升 0.1，x 相应下降 0.1。若两行系数完全相同，则要看右端是否相容。","scenario":"双通道读数满足 x+y=5，2x+(2+ε)y=10.06。","tasks":["写出唯一解存在的条件。","取 ε=0.02 求 x,y；第二读数若从 10.06 改到 10.08，求解的改变量。","ε=0 时分别讨论第二读数为 10 和 10.06 的情形。"],"hint":"用第二行减第一行的两倍。保留右端的小差值。","answers":["系数行列式为 ε，非零有唯一解。","εy=0.06，故 (x,y)=(2,3)。扰动后 (1,4)，变化为 (−1,+1)；小读数差除以了 0.02。","第二行左端恒为第一行两倍。右端为 10 时无穷多解，10.06 时矛盾无解。"],"transfer":["若只允许第二通道有误差，怎样使 y 的绝对误差低于 0.1？","在 ε=0.02 时需 |Δb₂|\u003c0.002，因为 Δy=Δb₂/ε。"]},"integration":{"title":"积分前先确定累积的量","theory":"导数把一段变化压成局部速率，定积分反过来把速率按时间累加。换元必须同时改变微元和上下限；分部积分适合一个因子求导后会简化的乘积。积分值的单位是纵轴单位乘横轴单位，可用它识别漏掉的时间尺度。","example":"对 ∫₀ᵀ t e^(−t)dt，设 u=t、dv=e^(−t)dt。边界项为 −Te^(−T)，余项为 1−e^(−T)。和为 1−(1+T)e^(−T)，在 T=0 为零，求导能还原输入。","scenario":"流量 q(t)=Ct e^(−t/τ)，t≥0，τ>0，t 用 min，q 用 mL/min。","tasks":["求 C 的单位，并换元 s=t/τ 写出前 T 分钟的总量。","推导显式结果，并求 T=2τ 时已流出的最终总量百分比。","不用重新积分，写出剩余量，并通过求导核验符号。"],"hint":"换元后 t 和 dt 各贡献一个 τ。","answers":["C 为 mL/min²，总量为 Cτ²∫₀^(T/τ) s e^(−s)ds。","分部积分得 V=Cτ²[1−(1+T/τ)e^(−T/τ)]。最终为 Cτ²；2τ 时为 1−3e⁻²≈59.4%。","剩余量 Cτ²(1+T/τ)e^(−T/τ)，其导数为 −CTe^(−T/τ)=−q(T)。"],"transfer":["为什么直接用 q(T)T 会高估或低估？","它相当于用终点高度的矩形代替曲线下面积。在整个上升阶段会高估；跨过峰后需按区间比较。"]},"applications":{"title":"从半径剖面算体积与平均位置","theory":"取垂直于轴线的薄片，厚 dz，体积近似为 A(z)dz。在截面内密度均匀时，质量元为 ρA(z)dz。质心的分子多一个 z，因而离原点较远的同样质量贡献更大。平均半径平方和半径平方的平均值一般不同。","example":"圆锥的半径从尖端的 0 线性增到 R。令 s=z/L，则 dV=πR²L s²ds；总体积为 πR²L/3，平均位置为 L(1/4)/(1/3)=3L/4。质心更靠近宽端，给出方向自检。","scenario":"均质管状试件长 L，内半径恒为 R，外半径为 R(1+z/L)，其中 0≤z≤L。","tasks":["写出有效截面和体积微元。","求材料体积及从细端量起的质心。","若错用两端截面积的算术平均乘 L，体积相对误差是多少？"],"hint":"用 s=z/L 展开环形截面积，并用一阶矩除以体积。","answers":["A=πR²[(1+s)²−1]=πR²(2s+s²)，dV=A Lds。","V=πR²L(1+1/3)=4πR²L/3。一阶矩 πR²L²(2/3+1/4)=11πR²L²/12，故 z̄=11L/16。","两端面积是 0 和 3πR²，估计 1.5πR²L，比真值偏高 (1.5−4/3)/(4/3)=12.5%。"],"transfer":["若密度随 z 增大，质心相对 11L/16 如何变？","靠向宽端。计算时分子分母都需乘 ρ(z)，不能只改分子。"]},"complex":{"title":"相位与模为什么要分开计算？","theory":"复数乘法会把模相乘、相位相加，除法相应相减。可先从直角式做精确代数，再用 atan2 判断象限。工程中角度的正负代表超前或滞后；只给一个锐角常会丢掉物理意义。","example":"若 H=1/(1+i)，乘共轭后为 (1−i)/2。模为 1/√2，相位 −π/4。与输入 2e^(iπ/4) 相乘得到纯实 √2，说明系统相位正好抵消输入相位。","scenario":"两个相同测量级串联，各级 H=1/(1+ix)，x≥0，无量纲。","tasks":["将总响应 H² 写成直角形式。","求其模等于 1/2 时的 x、总相位，并计算对输入 3e^(iπ/6) 的复输出。","一位同学说 x 很大时总相位接近零，因为虚部很小。用象限纠正。"],"hint":"求模可以直接乘各级模，求相位要跟踪实部随 x 的符号。","answers":["乘共轭得 (1−x²−2ix)/(1+x²)²。","总模 1/(1+x²)=1/2，故 x=1，相位 −π/2。输出为 1.5e^(−iπ/3)=0.75−(3√3/4)i。","x>1 时实部负、虚部负。相位沿 −2 arctan x 逼近 −π，模同时趋零。"],"transfer":["只有模值时，H 与其共轭能否区分？","不能。两者模相同，相位相反，需相位信息或时域对照。"]},"series":{"title":"截断误差如何决定保留项数？","theory":"泰勒多项式在展开点匹配函数值和若干阶导数。离中心越远，余项可能越大。交错级数首个略去项能界定误差，需要项的绝对值单调减到零。观察最后两项很接近，并不足以证明精度。","example":"ln(1+x)=x−x²/2+x³/3−⋯。在 x=0.2，前两项给 0.18，首个略去项为 0.008/3，所以误差小于 0.00267。第二项把近似压低，第三项为正，因此真值在 0.18 之上。","scenario":"用 ln(1+x) 的 Maclaurin 展开，在 x=1/2 处估算 ln(1.5)。","tasks":["写出一般项并说明交错余项界适用。","求按该界保证绝对误差小于 0.001 所需的最少项数，给出上下界的表达式。","若直接把 x 换成 2，为什么相同算法失效？给出一个可收敛地估 ln 3 的变换。"],"hint":"若保留 N 项，检查第 N+1 项。可把 3 写成若干个接近 1 的因子的比或积。","answers":["第 n 项为 (−1)^(n+1)2^(−n)/n，绝对值严格下降至零。","第 7 项 1/896>0.001，第 8 项 1/2048\u003c0.001，最少保留 7 项。若 S₇ 是该和，则 S₇−1/2048≤ln(1.5)≤S₇。","x=2 时项不趋零。可用 ln 3=ln(1.5)−ln(0.5)，两次分别在 x=±0.5 展开；负 x 那一组需另用绝对尾和界。"],"transfer":["若分子来自测量，截断误差能代表全部误差吗？","不能。还要传播输入误差，例如局部近似 Δln(1+x)≈Δx/(1+x)。"]},"ode":{"title":"停止输入后，怎样连接两段解？","theory":"一阶线性模型的常数输入产生稳态，偏离稳态的部分指数衰减。开关切换改变方程的右端，却不会让状态量瞬间跳变，除非模型包含脉冲输入。因此第二段的初值必须取第一段结束值。","example":"设 y′=2−y，y(0)=0，则 y=2(1−e⁻ᵗ)。若在 t=1 关闭输入，接下来 y=2(1−e⁻¹)e^(−(t−1))。用全局时间 t 写解时，把时间平移到开关瞬间才能准确接上。","scenario":"储槽中示踪物的量 M 以 mg 计。前 4 min 满足 M′=6−0.5M，M(0)=0，此后 M′=−0.5M。","tasks":["求第一段的稳态和完整解。","求第二段解，并求下降阶段首次降到 3 mg 的全局时刻。","比较开关点左右的 M 和 M′，写出导数跃变量及单位。"],"hint":"设第二段的局部时间为 t−4，先算 M(4) 再取对数。","answers":["稳态为 12 mg；偏差 M−12 满足齐次衰减，M=12(1−e^(−0.5t))。","M=12(1−e⁻²)e^(−0.5(t−4))。令其等于 3，得 t=4+2ln[4(1−e⁻²)]≈6.48 min。","M 连续；右导数减左导数为 −6 mg/min，正好等于被移除的输入速率。"],"transfer":["若采样恰在开关后，只看两个下降读数能否估 k？","若间隔 Δt 已知且无新输入，可用 k=ln(M₁/M₂)/Δt。两次测量的共同乘性标定因子会消去。"]},"multivariable":{"title":"如何从偏导得到测量敏感度？","theory":"偏导固定其他自变量，总微分再把各方向变化叠加。对正值乘幂模型取对数，可以直接读出相对误差的系数。最坏情况界把各项绝对值相加，带符号预测则允许误差抵消。","example":"若 V=πr²L，微小相对变化满足 dV/V=2dr/r+dL/L。半径高估 1%、长度低估 2% 时，一阶预测为零；精确比例是 1.01²×0.98，仍有二阶偏差。写清采用几阶近似才有可比性。","scenario":"模型 Q=C r⁴Δp/L，各量为正，C 固定。","tasks":["写出对 r 的偏导及三个输入的相对敏感度。","r 高估 2%，Δp 低估 3%，L 高估 1%，给出一阶预测与精确比例。","若只知这三个百分数的绝对上限，给出一阶最坏界，并说出优先改进哪项测量。"],"hint":"在 ln Q 上求微分。精确比较时使用乘法比例，包括分母。","answers":["∂Q/∂r=4Q/r；相对系数对 r、Δp、L 为 4、1、−1。","一阶为 +8%−3%−1%=+4%。精确比例 1.02⁴×0.97/1.01≈1.0396。","一阶最坏界为 8%+3%+1%=12%，半径项贡献 8 个百分点，应优先改善。"],"transfer":["若半径误差来自直径测量，是否还要把相对误差除以二？","不用。r=d/2 使绝对误差减半，但相对误差 dr/r=dd/d。"]}},"physics":{"intro":{"title":"从受力图反推仪器读数","theory":"秤测接触力。先选定研究对象、标出作用于它的重力与支持力，再选正方向。速度向上并不决定加速度向上；电梯向上减速时加速度向下。对于同一运动，改变坐标方向会改变分量的符号，仪器显示的支持力大小应相同。","example":"质量 3 kg 的载荷静置在秤上，取 g=10 m/s²。静止时 N=30 N；向下加速 2 m/s² 时有 N−30=−6，显示 24 N。把这 24 N 直接当合力会得到方向和大小都错误的加速度。","scenario":"4 kg 模型随升降台向上运动，初速 3 m/s。秤在随后 0.5 s 内恒读 24 N，取 g=10 m/s²。","tasks":["列受力方程并确定加速度。","求这段时间末速度、位移及合力做功；用动能变化检查。","若秤读数变为零且模型失去接触，说明模型的加速度与其速度可以分别判断到什么程度。"],"hint":"正轴向上，做功时使用合力与位移的点积。","answers":["N−mg=ma，a=(24−40)/4=−4 m/s²。","v=3−4×0.5=1 m/s。Δz=3×0.5−2×0.5²=1 m，W=−16 J；动能变化为 ½×4×(1²−3²)=−16 J。","忽略阻力时失去接触后只受重力，加速度向下为 g。单靠零读数不能判断当时速度的方向或大小。"],"transfer":["在上方合力实验里设水平合力为零，只改变质量，预测加速度大小如何缩放。","固定非零合力时质量加倍，加速度减半，方向保持。"]},"refract":{"title":"光纤为什么有接受角？","theory":"两次折射的角度用的是不同界面的法线。端面法线沿光纤轴，而侧壁法线垂直于轴。轴内角越大，打到侧壁时相对法线的入射角越小。先从侧壁得到临界条件，再通过端面折射把它转换成外界可测的角度。","example":"若芯层内光线与轴成 20°，到直侧壁的入射角就是 70°。取 n芯=1.50、n包=1.40，临界角约 69.0°，可全反射。若把 20° 直接与临界角比较，会预测相反结果。可在上方实验先设置从高折射率向低折射率传播。","scenario":"直阶跃光纤的芯层 n₁=1.50、包层 n₂=1.47。只考虑经过轴线的几何光线。","tasks":["求芯到包的临界角，说明从哪条线量起。","用端面折射和侧壁临界条件推导外界 n₀ 中最大入射半角，并算空气中的值。","端面浸入 n₀=1.33 的液体，外界入射角 15° 的光线还能导引吗？"],"hint":"设轴内角为 r，侧壁临界时 cos r=n₂/n₁。","answers":["θc=asin(1.47/1.50)≈78.52°，从侧壁法线量起。","n₀sin θmax=n₁sin rmax=√(n₁²−n₂²)≈0.2985。空气中 θmax≈17.37°。","液体中 θmax≈12.97°。15° 超出接受锥，侧壁达不到全反射条件。"],"transfer":["若把包层折射率进一步调近芯层值，预测接受锥如何变。","根号项变小，接受锥收窄；两者相等时不再有由折射率差提供的全反射导引。"]},"lens":{"title":"由成像反推透镜位置","theory":"薄透镜近轴模型将同一物点发出的不同光线会聚到像点。屏幕能接住实像，所以物与屏的位置固定后必须同时满足 u+v=D 和 1/u+1/v=1/f。放大率的负号记录倒立，不能在求像高时提前丢掉。","example":"取 f=10 cm、u=30 cm，则 v=15 cm，m=−0.5。把物距换成 15 cm，同样的公式给 v=30 cm。两种布置都占 45 cm，但一幅像缩小、一幅放大；这来自光路可逆。","scenario":"物与屏固定相距 90 cm，两处清晰成像的透镜位置相隔 30 cm。","tasks":["由和与差求两组 u,v。","求焦距，以及高 4 mm 的物体在两种情况下的带符号像高。","若物屏距离缩到 75 cm，能否移动同一透镜得到清晰实像？用判别式说明。"],"hint":"把 v=D−u 代入 uv=fD，观察二次方程的实根条件。","answers":["两组为 (30,60) cm 与 (60,30) cm。","f=uv/D=20 cm。m=−v/u，像高分别为 −8 mm、−2 mm。","u²−Du+fD=0 要求 D²−4fD≥0，即 D≥80 cm。75 cm 无解。"],"transfer":["在上方移动物体越过 2f，再移到焦点以内。先预测哪一步会让屏上再也接不到像。","越过 2f 只改变放大或缩小。物距小于 f 时像变为虚像，实屏无法接住。"]},"wave":{"title":"从条纹间距测波长，再检验近似","theory":"两相干源在屏上一点的路程差决定相位差。亮纹条件为 d sinθ=mλ；把它换成屏上坐标需要 y=L tanθ。只有角度很小时，sinθ 与 tanθ 才能同时用 y/L 近似。测相隔多条的距离可降低单次定位误差的相对影响。","example":"若第 −2 级和第 +2 级亮纹相距 8 mm，它们之间有四个间隔，故条纹间距为 2 mm。若把可见亮线数五条作为除数，反推的波长会系统偏低。","scenario":"双缝间距 0.25 mm，屏距 1.50 m。第 −3 级到第 +3 级亮纹相距 21.6 mm。","tasks":["用小角近似反推波长。","用精确几何求第 100 级的屏上位置，并算小角公式的相对偏差（以精确值为分母）。","若浸入折射率 1.33 的均匀介质，频率保持，预测近轴间距。"],"hint":"先用六个间隔求 β。高阶纹用 θ=asin(mλ/d)，再用 tan 求位置。","answers":["β=3.60 mm，λ=βd/L=600 nm。","sinθ=0.24，y=1.50×0.24/√(1−0.24²)≈0.371 m。小角给 0.360 m，低估约 2.92%。","介质内波长减为 λ/1.33，近轴间距变为 3.60/1.33≈2.71 mm。"],"transfer":["在实验中把缝距和波长同时加倍，预测近轴间距变化。","比值 λ/d 保持，间距相同。只看干涉间距不能独立确定两个参数。"]},"fields":{"title":"电场为零的位置，电势也为零吗？","theory":"电场由矢量相加，电势由带符号的标量相加。寻找零场点时先画各区域的方向，再令大小相等。平方距离会丢失方向信息，只解平方方程可能得到数学上成立、物理上不成立的根。","example":"把两个相同正电荷放在 x=±a。中点的两个电场反向抵消，但若取无穷远为零势，该点电势为 2kq/a。试探电荷在这一点瞬间受力为零，仍可能有非零电势能。","scenario":"点电荷 +4q 位于 x=0，−q 位于 x=d，q,d>0。","tasks":["说明为什么两电荷之间不存在零场点。","求轴上有限零场点并排除多余解。","取无穷远为零势，求该零场点的电势，再找出两电荷之间的零势点。"],"hint":"两电荷外侧场方向相反，抵消需要到大电荷的距离是到小电荷距离的两倍。","answers":["在 0\u003cx\u003cd 两场都向右，不能相消。","x>d 有 x=2(x−d)，解得 x=2d。x\u003c0 离 +4q 更近，大电荷场更强，不能相消。","在 2d 处 V=k(4q/2d−q/d)=kq/d。在中间令 4/x=1/(d−x)，得 x=4d/5。"],"transfer":["把所有电荷的符号同时反转，哪个结果改变？","零场点和零势点的位置都保持，非零处的电场方向及电势符号反转。"]},"flux":{"title":"对称性决定能否从通量反推场强","theory":"高斯定律给闭合曲面的总通量。要把面积积分化成 EA，还要证明场与法线夹角及大小在相应面上足够简单。移动一个外部电荷可以改变球面各点的场，却不会改变净包围电荷，这是区分局部与整体的直接检验。","example":"点电荷位于球心时，半径加倍让面积变四倍、场强变为四分之一，通量保持。若电荷在球内偏心，总通量依旧相同；把总通量除以面积只得到平均法向分量。","scenario":"半径 R 的绝缘实心球均匀带电，总电量 Q>0。","tasks":["求 r\u003cR 的包围电荷及场强随 r 的变化。","求 r>R 的场强，比较 r=R/2 与 r=2R 的大小，并验证表面连续性。","在球外放入另一点电荷，假设原电荷分布固定。球内某一高斯面上哪些结论仍可直接使用？"],"hint":"均匀体电荷按体积比例计数。先用同心球，再讨论外加场。","answers":["Qenc=Q(r/R)³；E=Q r/(4πε₀R³)，沿径向向外。","外部 E=Q/(4πε₀r²)。若表面值为 E₀，则两处各为 E₀/2、E₀/4，前者两倍。内外公式在 R 同值。","包围电荷与总通量不变，外电荷在闭合面上净通量为零。但总场已无球对称，不能从通量除面积得到各点总场强。"],"transfer":["若仅把同心高斯面的半径从 R/4 增到 R/2，通量与场各变几倍？","仍在均匀带电区内，包围体积变八倍，通量八倍，场强两倍。"]},"circuits":{"title":"电压表接入后为什么会改变读数？","theory":"电压表跨接在待测元件两端。输入电阻有限时，它相当于一条额外并联支路，改变分压网络。分析顺序是先画接表后的等效电路，再用节点电压求支路电流。应把电池的总电流与负载支路的电流分开。","example":"理想 9 V 电源接两个串联的 10 kΩ 电阻，中点空载为 4.5 V。把 10 kΩ 电压表跨在下臂，下臂等效为 5 kΩ，表只读 3 V。仪器完全可以准确显示它接入以后形成的新电压。","scenario":"12 V 理想源，上臂 6 kΩ，下臂 3 kΩ，电压表输入电阻 6 kΩ，跨在下臂。","tasks":["求接表前、后的下臂电压。","求接表后电源、下臂和表内电流，以及表本身耗散的功率。","若想使相对空载值的读数误差不超过 1%，求电表输入电阻的最小值。"],"hint":"把分压器看成空载电压 V₀ 串联等效电阻 Rth，理想电压源置零后两臂并联。","answers":["空载 12×3/9=4 V，接表后下臂等效 2 kΩ，读数 3 V。","总电流 1.5 mA，下臂 1 mA，表内 0.5 mA，表耗散 1.5 mW。两支路电流之和等于总电流。","Rth=2 kΩ。相对误差 Rth/(Rm+Rth)≤0.01，故 Rm≥99Rth=198 kΩ。"],"transfer":["若把所有外部电阻包括电表电阻均乘十，哪些量保持？","分压比和读数保持；各电流与各支路功率均降为原来的十分之一。"]},"nucleus":{"title":"从有本底的计数反推半衰期","theory":"探测器记录源信号和环境本底之和。指数衰减描述净信号，直接取总读数之比会把恒定本底误当成衰变较慢的成分。对数图应对减本底后的正数作图，斜率才是 −λ。","example":"若两次毛计数率为 110、60，独立测得本底为 10，则净信号由 100 到 50，经历一次半衰期。若不扣本底，60/110>1/2，会把半衰期估得过长。","scenario":"每隔 4 h 测得同一短时窗的期望计数率 180、100、60 次/min。假设单一指数源加恒定本底 B。","tasks":["用相邻读数之差求 4 h 衰减因子。","反推本底、初始净信号与半衰期，并预测第 12 h 的毛计数率。","若后期读数因随机波动偶尔低于估计本底，能否把该点直接取对数做直线拟合？"],"hint":"写 R₀=B+S、R₁=B+aS、R₂=B+a²S。相邻差的比例消去 B 和 S。","answers":["a=(100−60)/(180−100)=1/2。","80=(1−a)S 得 S=160、B=20 次/min。半衰期 4 h，第 12 h 毛计数率 20+160/8=40 次/min。","不能，扣本底后为非正数，对数无定义；应保留原计数及不确定度，可在计数尺度拟合带本底模型。"],"transfer":["把实验的半衰期调为原来两倍，固定在原先的一个半衰期时刻读取净比例。","新比例为 2^(−1/2)≈0.707，高于原先的 0.5。"]},"bohr":{"title":"谱线的能量可相加，波长不能相加","theory":"氢能级为 Eₙ=−13.6/n² eV。负号表示相对于自由电子的束缚能。发射光子的能量取初态能量减终态能量；分级跃迁的光子能量之和等于直接跃迁的能量。波长与能量成反比，因此应加倒波长。","example":"从 n=3 到 2，释放 13.6(1/4−1/9)≈1.89 eV，对应约 656 nm。若从 n=2 返回 3，则需吸收同样能量。图上的上下方向表示电子能量变化，光子的能量本身始终取正。","scenario":"氢原子自 n=4 退激到 n=2，可以直接跃迁，也可经 n=3。取 hc=1240 eV·nm。","tasks":["求直接跃迁的能量与波长。","求两步跃迁的各自波长，写出三条谱线之间的倒波长关系。","一个处在 n=2 的氢原子吸收直接跃迁所对应的光子，能否被电离？若不能，求最少还差多少能量。"],"hint":"电离对应终态能量 0，比较从 n=2 到自由态的整个能差。","answers":["E₄−E₂=2.55 eV，对应 486 nm。","4→3 为 13.6(1/9−1/16)≈0.661 eV，λ≈1876 nm；3→2 约 656 nm。1/λ₄₂=1/λ₄₃+1/λ₃₂。","n=2 的电离能为 3.4 eV，吸收 2.55 eV 后到 n=4，距电离还差 0.85 eV。"],"transfer":["不计算，预测 n 越大时相邻谱线的光子能量如何变。","能级间距越来越小，相邻跃迁的能量下降，波长变长。"]},"photons":{"title":"用两组截止电压反推材料和常数","theory":"截止电压测的是最有能量电子的动能，eVstop=hf−φ。把 Vstop 对 f 作图，斜率是 h/e，截距是 −φ/e。拟合先用两点差消去未知逸出功，再回代。阈值以下没有光电子，不能把外推所得的负数当成截止电压读数。","example":"若光子能量为 3.1 eV、材料逸出功为 2.0 eV，则最大动能为 1.1 eV，对应 1.1 V。用 eV 为能量单位时，数值相同来自单个电子通过 1 V 的能量定义。","scenario":"频率为 6.0×10¹⁴ 与 8.0×10¹⁴ Hz 时分别测得截止电压 0.48 与 1.30 V。假设无接触电势偏移。","tasks":["由差值估计 h/e。","求逸出功（eV）、阈频和阈值波长，取 c=3.00×10⁸ m/s。","把 700 nm 入射光强度加倍，预测是否有单光子发射；若改用 400 nm，加倍强度对截止电压有何作用？"],"hint":"先把截止电压写成频率的一次函数，再算横轴截距。","answers":["h/e=0.82/(2×10¹⁴)=4.10×10⁻¹⁵ V·s。","φ/e=2.46−0.48=1.98 V，即 φ=1.98 eV。阈频约 4.83×10¹⁴ Hz，阈值波长约 621 nm。","700 nm 比阈值波长长，光子能量不足。400 nm 可以发射，理想模型中提高强度增加到达的光子数，截止电压保持。"],"transfer":["若电压表有恒定 +0.1 V 偏移，哪项反推参数受影响？","两点差消掉偏移，斜率不变；截距升高，使拟合逸出功偏低 0.1 eV。"]},"quantum":{"title":"从波函数推概率与能量","theory":"无限深势阱的墙要求波函数在两端为零。归一化让整段概率为一，所以井越宽，归一化振幅越小。局部概率密度有长度倒数的单位，区间概率要积分 |ψ|²。对称区间可以由对称性快速求概率，其他区间通常需要积分。","example":"在 0\u003cx\u003cL 的井中，ψₙ=√(2/L)sin(nπx/L)。对任意 n，左右半井的概率都为 1/2。n=2 在中心密度为零，这与左半井概率为 1/2 完全相容；点的密度与一整段的概率回答不同问题。","scenario":"粒子处于 n=1 或 n=2 的本征态，Eₙ=n²h²/(8mL²)。","tasks":["求两态能量比，列出 n=2 的内部节点。","分别计算两态出现在 0\u003cx\u003cL/4 内的概率，比较哪一个更大。","保持同一 n 而把 L 加倍，说明能量、最大概率密度以及前四分之一井中的概率如何变化。"],"hint":"使用 2sin²z=1−cos(2z)。把 x/L 作为无量纲坐标。","answers":["E₂/E₁=4，n=2 的内部节点为 x=L/2。","积分给 P=1/4−sin(nπ/2)/(2nπ)。n=1 约 0.0908，n=2 为 0.25，故后者更大。","能量变为四分之一，密度峰值 2/L 减半，相对区间概率由 x/L 决定，保持不变。"],"transfer":["运行上方势阱实验，从 n=2 改为 3，先预测内部零点数。","由一个变两个，位置为 L/3 和 2L/3。密度在这些位置也为零。"]}},"programming":{"basics":{"title":"为什么一段能运行的数组代码仍会算错？","theory":"把数组形状当成输入契约。若行代表时间、列代表通道，每通道偏置就应占一行，每时刻的共同校正量则应占一列。隐式扩展在一维长度为 1 时复制该维，正方形输入尤其容易掩盖把行列认反的错误。","example":"对 A=[3 10;5 14;7 18] 扣除偏置 [1 8]，第一列为 [2;4;6]，第二列为 [2;6;10]。先手算一个非对角位置作为预期值，再决定是按列减还是按行减；只断言输出和 A 等大无法检出交换通道的错误。","scenario":"实现 calibrate(A,b,g)，A 为 N×C 的实数 double，b 和 g 为各含 C 个元素的行或列向量。每通道先减偏置再乘增益。","tasks":["写出输入契约和输出形状，说明为何不能直接依赖调用者传入的方向。","实现函数，用 A=[3 10;5 14;7 18]、b=[1;8]、g=[2;0.5] 算出整张结果。","构造一个方阵输入，证明直接减去列向量有可能形状正确、数值错误。"],"hint":"先验证元素数，再把通道参数明确整为 1×C；增益用逐元素乘法。","answers":["C=size(A,2)，b、g 为向量且长度均为 C，输出 N×C。列向量不经转换可能沿时间方向作用。","逐列结果为 [4 1;8 3;12 5]，参考函数见下。","A=[10 20;30 40]、b=[1;2]、g=[1 1]。正确为 [9 18;29 38]；直接 A−b 得 [9 19;28 38]。"],"transfer":["N=1、C=2 时，用 size(A,1)==numel(b) 检验通道数有什么后果？","会拒绝合法输入；比较的应是第二维。"],"code":"function Y = calibrate(A,b,g)\n    assert(isvector(b) && isvector(g));\n    assert(numel(b)==size(A,2) && numel(g)==size(A,2));\n    Y = (A - reshape(b,1,[])) .* reshape(g,1,[]);\nend"},"control":{"title":"检出一次事件和统计超阈样点有何区别？","theory":"一段连续的超阈样点只算一次事件，需要记住上一个有效状态。若阈值附近噪声使信号反复进出，可设不同的进入与退出阈值。两阈值之间沿用原状态，恰等于阈值时的选择必须由题意决定。","example":"以 5 为进入阈值，3 为退出阈值，初始关闭。序列 [5,4,5,3,5] 的状态为 [开,开,开,关,开]，进入共两次。仅统计大于等于 5 的样点会得到三次。","scenario":"实现 starts(x)，进入条件 x≥5，退出条件 x≤3，NaN 强制复位为关闭。返回每次进入的样点编号，初始关闭。","tasks":["为 [4 5 4 NaN 6 3 5] 手写每步状态和事件编号。","实现一次遍历的函数，预分配输出缓冲，并说明循环结束时怎样裁剪。","给出两个能分别发现边界比较错误、NaN 未复位的最小测试。"],"hint":"仅从关闭变为开启的一步记录编号，记录条数独立于当前下标。","answers":["状态依次为关、开、开、关、开、关、开。进入位置是 [2 5 7]。","用布尔量记状态，用 n 记已保存事件数；参考实现按 1:n 截取。每个样点访问一次。","[5 3 5] 应得 [1 3]；[5 NaN 5] 也应得 [1 3]。前者覆盖两个等号，后者隔离复位要求。"],"transfer":["若 NaN 表示暂时丢包且应保留先前状态，第二个测试应如何改？","应只得到 1，最后一个 5 处仍已开启，不产生新进入事件。"],"code":"function idx = starts(x)\n    idx = zeros(1,numel(x));\n    active = false; n = 0;\n    for k = 1:numel(x)\n        if isnan(x(k)) || x(k)\u003c=3\n            active = false;\n        elseif ~active && x(k)>=5\n            n = n+1; idx(n) = k; active = true;\n        end\n    end\n    idx = idx(1:n);\nend"},"functions":{"title":"用不变量写出有终止保证的函数","theory":"求解器需要明确输入前提、停止条件和输出保证。二分法保持根位于夹逼区间，单调性有助于说明根唯一。每次保留一半区间，算法效率来自区间长度的几何衰减，而非碰巧找到一个函数值很小的点。","example":"在 [1,2] 内解 x²=2。中点 1.5 太大，改留 [1,1.5]；再取 1.25 太小，保留 [1.25,1.5]。输出区间中点时，位置误差至多是区间宽的一半。","scenario":"实现 root2(tol)，只求 [1,2] 内 √2，tol 在 10⁻¹² 到 0.1 之间，返回误差有保证的中点和迭代次数。","tasks":["写出每轮更新后必须为真的夹逼关系。","实现停止条件；当 tol=0.001 时推算所需轮数，并解释为什么不能只看两次函数值之差。","用 assert 给出一个精度测试和一个输入契约测试的预期结果。"],"hint":"起始宽 1，中点误差上界是 1/(2×2ⁿ)。","answers":["保持 lo²≤2≤hi² 且 1≤lo≤hi≤2。","当 hi−lo≤2tol 即可停。tol=0.001 时 n≥log₂500，取 9。仅看函数值的差没有给出 x 方向的误差上界。","[v,n]=root2(0.001) 后可检验 abs(v−sqrt(2))≤0.001 且 n==9。传入 0 应触发输入断言。"],"transfer":["若改为返回 lo，还能沿用 2tol 的停止阈值吗？","不能据此保证同样精度。端点到根的距离最多为整个区间宽，故应要求宽≤tol。"],"code":"function [v,n] = root2(tol)\n    assert(isscalar(tol) && isreal(tol) && tol>=1e-12 && tol\u003c=0.1);\n    lo=1; hi=2; n=0;\n    while hi-lo > 2*tol\n        mid=(lo+hi)/2;\n        if mid^2 > 2\n            hi=mid;\n        else\n            lo=mid;\n        end\n        n=n+1;\n    end\n    v=(lo+hi)/2;\nend"},"testing":{"title":"最小反例怎样定位归一化故障？","theory":"一条测试要能区分正确实现与某个具体错误。只比较最大值等于 1，会放过例如对整列取绝对值造成的符号错误。输入覆盖全零列、负数列、单行与多列后，还要明确中间尺度的形状，才能区别除零、维度错和符号错。","example":"规范要求每列除以该列绝对峰值。对 [−2;1] 期望 [−1;0.5]。若错误地除以 max(A)，会得到 [−2;1]，说明故障是选错了尺度。全零列应保持零，数学上 0/0 无定义，需要单独处理。","scenario":"待修代码为 Y=A./max(A)，输入为非空、有限、实数 double 矩阵。规范要求每列独立按绝对峰值归一化，全零列保留。","tasks":["给出含负数列和零列的最小两行反例，列出预期值。","修复函数，并说明为什么显式指定第一维对单行输入尤其重要。","设计能区分按行归一化、丢失符号和除零三类错误的测试判据。"],"hint":"先检查 max(abs(A),[],1) 的形状，再看尺度为零的位置。","answers":["例如 A=[−2 0;1 0]，预期 [−1 0;0.5 0]。原代码会产生错误幅值与 NaN。","用绝对值选尺度，尺度为零时改成 1。对 [2 4]，要求输出 [1 1]；省略维度将对整行取共同最大值。","检查单行 [2 4] 的第二维独立性；检查负峰样点输出为 −1；检查零列全为零且有限。"],"transfer":["为什么只看非零列的 max(abs(Y)) 仍不够？","它不能检验样点的次序及符号；对每个元素取绝对值也可能通过。"],"code":"function Y = normalizeCols(A)\n    scale=max(abs(A),[],1);\n    scale(scale==0)=1;\n    Y=A./scale;\nend"},"types":{"title":"缺失记录和真正的零如何区分？","theory":"容器类型决定可以怎样索引；数据口径决定怎样累计。cell 的圆括号返回子容器，花括号才取出里面的标签或数值。做分组平均时必须同时保留有效项数与总和，否则一组均值为零与完全没有测量的组会混在一起。","example":"一组读数为 [−2,NaN,2]，有效和为零、有效数为二，因此均值为零。另一组只有 NaN，有效数为零，均值应报告为缺失。即使两组总和相同，含义也不同。","scenario":"输入为 cell 表 C={'A',2;'B',NaN;'A',−2;'B',6;'A',NaN}，标签只允许 A/B，读数为实标量或 NaN。输出按 A,B 顺序排列的均值与有效数。","tasks":["给出这一输入的预期输出并解释 C(1,1) 与 C{1,1}。","写一个接受任意行数的函数，拒绝未知标签，跳过缺失样本。","说明若整组全缺失或 C 为 0×2 时，输出各项怎样定义。"],"hint":"有效和与计数分别存两个位置，最后只对计数大于零的位置做除法。","answers":["均值 [0 6]，计数 [2 1]。前一种索引返回 cell，后一种取字符标签。","用 strcmp 在 {'A','B'} 中定位，先验证标签再决定是否累计。参考实现分别记录 s 和 n。","无有效数的组输出 NaN、计数 0。空输入得到 [NaN NaN] 和 [0 0]，不能补成两个零均值。"],"transfer":["若希望把真实零视为有效值，可以使用 if value 来筛选吗？","不能。零在条件判断中为假，会造成分母少计，应明确检查缺失条件。"],"code":"function [mu,n] = groupMean(C)\n    labels={'A','B'}; s=[0 0]; n=[0 0];\n    for r=1:size(C,1)\n        j=find(strcmp(labels,C{r,1}));\n        assert(isscalar(j),'Unknown label');\n        v=C{r,2};\n        if ~isnan(v)\n            s(j)=s(j)+v; n(j)=n(j)+1;\n        end\n    end\n    mu=[NaN NaN]; ok=n>0; mu(ok)=s(ok)./n(ok);\nend"},"files":{"title":"文件读进来了，时间轴还可信吗？","theory":"导入成功只说明文件能解析。若一行损坏，独立清洗时间列和读数列会破坏配对；若时间重复或倒序，后续用差分求速率会除零或得到方向颠倒的结果。先定义坏行处理规则，再对保留下来的时间序列验证顺序。","example":"原始行 (0,3)、(1,NaN)、(2,7)。整行过滤后，只剩 (0,3)、(2,7)，斜率为 (7−3)/(2−0)=2。若只删第二个读数再配上最前两个时间，斜率就错误地变成 4。","scenario":"实现 loadRate(path)，读无表头的逗号分隔数值文件，恰有两列 t、y。丢弃含非有限值的行，要求至少两个有效样点且时间严格递增。","tasks":["写出对两列共同适用的逻辑掩码。","实现函数，返回各相邻有效点之间的斜率。对 (0,2)、(1,NaN)、(2,8)、(5,2) 写出结果。","设计一个能发现静默排序或忽略重复时间的反例，说明预期行为。"],"hint":"先按行 all(...,2)，再对筛选后的 t,y 求 diff。不要假设采样间隔恒为一秒。","answers":["ok=all(isfinite(M),2)，用 M(ok,:) 整行提取，时间和读数仍成对。","保留 t=[0;2;5]、y=[2;8;2]，斜率为 [3;−2]。","例如三个有效时间 [0;2;1] 必须报错；[0;1;1] 同样必须报错。排序会隐藏记录顺序异常。"],"transfer":["若最后一个读数无穷大，算法是否应多输出一条斜率？","不应。过滤后有 N 个有效点，就只有 N−1 个相邻区间。"],"code":"function v = loadRate(path)\n    M=readmatrix(path,'Delimiter',',');\n    assert(size(M,2)==2,'Expected time and signal');\n    M=M(all(isfinite(M),2),:);\n    assert(size(M,1)>=2,'Too few valid rows');\n    dt=diff(M(:,1));\n    assert(all(dt>0),'Time must increase');\n    v=diff(M(:,2))./dt;\nend"},"design":{"title":"先划清事件边界，再拆分程序","theory":"连续事件是一段满足条件的样点。把分类和分段分开，第一层只产生逻辑向量，第二层只找连续区间，第三层才统计持续长度。这样可以用几行布尔值单测分段，不需要图形窗口、文件或阈值参数。","example":"对 [真 真 假 真]，左右补一个假，再对数值版求差。+1 在每个段首出现，−1 在第一处段外出现。把下降位置减一，得到闭区间 [1,2]、[4,4]，首尾两段都无需特殊分支。","scenario":"实现 runs(x,h,k)，返回有限样点中连续 x≥h 且长度至少 k 的区段，每行是包含端点的 [start,end]。x 为实向量，k 为正整数。","tasks":["手算 runs([5 6 NaN 7 2 5 6],5,2)。","用逻辑分类、边沿检测、长度筛选三步实现，兼容行列输入。","写出全真且恰好长 k、全假和尾部仅一项三个测试的预期结果。"],"hint":"把 x(:) 转成列再补假。闭区间的长度是 end−start+1。","answers":["区段为 [1 2;6 7]，位置 4 单独出现，长度不够。","先由有效性和阈值生成 mask，再从 diff 得段首与段末，以同一布尔索引筛选两列。","k=2 时，[5 5]→[1 2]；[1 2]→0×2；[1 5]→0×2。最后一个情况常暴露结尾或长度判定错误。"],"transfer":["若 k 代表持续秒数，能直接沿用样点数吗？","需要采样间隔并定义端点含义。非均匀采样更要用时间戳，不能把 k 秒当成 k 个样点。"],"code":"function intervals = runs(x,h,k)\n    assert(isscalar(k) && isfinite(k) && k>=1 && k==fix(k));\n    v=x(:); mask=isfinite(v) & v>=h;\n    edges=diff(double([false;mask;false]));\n    first=find(edges==1); last=find(edges==-1)-1;\n    keep=last-first+1>=k;\n    intervals=[first(keep),last(keep)];\nend"},"plotting":{"title":"时间图和相图怎样揭示同一组数据？","theory":"一张时间图保留事件发生的时刻；相图把同一时刻的两个测量配成横纵坐标，突出两者之间的关系，却可能丢掉时间方向。因此应标记起点或方向。比较两种传感器时还要明确单位与采样时间是否一致。","example":"取 t=[0 1 2]、x=[0 1 0]、y=[1 0 −1]。在时间图上两条曲线各用 t 作横轴，相图则经过 (0,1)→(1,0)→(0,−1)。若先单独排序 x 或 y，看似平滑的新曲线已不代表同一批配对样本。","scenario":"二维位移表列为 [t,x,y]，样本 (0,0,0)、(1,3,4)、(3,3,0)，时间用 s，位移用 mm。","tasks":["分别求两段速度大小，说明为何放在区间中点绘制。","写代码在两幅子图分别画轨迹及分段速度，标出起点，并给坐标单位。","指出两个会让图看起来合理却导致解释错误的绘图选择。"],"hint":"位移长度用 hypot，时间用 diff。选等比例空间坐标显示真实几何形状。","answers":["速度为 5 mm/s 与 2 mm/s，对应中点 0.5 与 2 s。每个值是该区间位移模除以时长，直线匀速段上等于速率。","左图以 x,y 为坐标并标记首点，右图以时间中点和分段速度为坐标，参考代码可直接运行。","用样点编号充当秒会掩盖不等间隔；两条空间轴比例不一致会扭曲转向角和距离的视觉关系。"],"transfer":["若两次采样间真实轨迹是弧线，从端点得到的是平均速率吗？","只能保证得到平均速度的模；它用弦长，真实平均速率使用走过的弧长。"],"code":"t=[0;1;3]; x=[0;3;3]; y=[0;4;0];\nmid=(t(1:end-1)+t(2:end))/2;\nspeed=hypot(diff(x),diff(y))./diff(t);\nsubplot(1,2,1); plot(x,y,'-o'); hold on; plot(x(1),y(1),'s');\naxis equal; xlabel('x (mm)'); ylabel('y (mm)');\nsubplot(1,2,2); plot(mid,speed,'o');\nxlabel('Time (s)'); ylabel('Speed (mm/s)');"},"efficiency":{"title":"滑动窗口如何避免重复求和？","theory":"相邻两个宽度为 w 的窗口共享 w−1 个样点。若每次从头求和，工作量随 Nw 增长。累计和 S(k) 保存前 k 项之和，区间和等于右端累计量减去左端之前的累计量。前面补零可把第一个窗口也放进同一条公式。","example":"序列 [2,1,4,3] 的前缀和含初始零为 [0,2,3,7,10]。宽度 2 时，窗口和为 3−0、7−2、10−3，即 [3,5,7]。用窗口数量 N−w+1 检查是否漏掉末窗。","scenario":"实现 winmean(x,w)，输入为长度 N 的非空有限实数 double 向量，输出每个完整窗口的均值列向量，1≤w≤N。","tasks":["计算 x=[1 4 −2 7 0]、w=3 的预期输出。","写一个 O(N) 实现，并比较与逐窗求和在 w≈N/2 时的工作量。","说明 w=1、w=N 应输出什么，以及一个累计和相减可能损失精度的情形。"],"hint":"前缀和两段切片的长度必须相同。出题要求只保留完整窗口。","answers":["三个窗口和为 3、9、5，故均值为 [1;3;5/3]。","构造 N+1 个前缀值，再作等长切片差并除 w。逐窗法约有 N/2 个窗口、每窗约 N/2 次加法，为二次量级，前缀法为线性。","w=1 返回原列，w=N 返回整体均值。两个很大的、数值接近的累计和相减时，小窗口贡献可能丢失有效数字。"],"transfer":["内存只容纳一个窗口且数据逐点流入，前缀和数组还能完整存吗？","可用长度 w 的循环缓冲和一个滚动和，每步移出最早项并加新项。首次满窗后输出。"],"code":"function m = winmean(x,w)\n    x=x(:); n=numel(x);\n    assert(isscalar(w) && w==fix(w) && w>=1 && w\u003c=n);\n    s=[0;cumsum(x)];\n    m=(s(w+1:end)-s(1:end-w))/w;\nend"},"images":{"title":"从像素掩码到实际面积","theory":"图像矩阵的第一维是行，第二维是列；显示平面上 x 往往对应列。阈值掩码回答哪些像素被选中，物理面积还要乘单个像素的实际面积。像素长宽可以不同，直接把计数乘边长会出现量纲错误。","example":"在 2×3 区域中若选中 4 个像素，像素间距分别为 0.5 mm 与 0.2 mm，则面积为 4×0.1=0.4 mm²。把单个方向的间距平方会将非方形像素误算成正方形。","scenario":"灰度阵列 I=[0 5 7 9;2 6 8 1;3 4 8 0]。只处理第 2–3 行、第 2–4 列，阈值为 ≥6，行距 0.4 mm、列距 0.25 mm。","tasks":["手写 ROI 及其逻辑掩码。","编写函数返回达标面积和达标像素在原图中的 [行,列]，坐标按 MATLAB 的 find 顺序。","阈值从 ≥6 改为 >6 时，指出删掉的原图坐标、面积差及一种单元测试。"],"hint":"对局部坐标补回起始行列偏移。用 nnz 计数，并显式测试恰等于阈值的元素。","answers":["ROI=[6 8 1;4 8 0]，mask=[1 1 0;0 1 0]。","面积为 3×0.4×0.25=0.30 mm²。坐标按列为 [2 2;2 3;3 3]。","删去 [2 2]，面积减少 0.10 mm²。可同时断言坐标列表相等和面积与 0.30 的差小于 1e−12。"],"transfer":["从 uint8 换成归一化到 [0,1] 的 double 后，还能原样用阈值 6 吗？","不能。若归一化由除以 255 实现，应使用 6/255 并维持同样的比较方向。"],"code":"function [area,rc] = roiArea(I,rows,cols,T,dy,dx)\n    mask=I(rows,cols)>=T;\n    [r,c]=find(mask);\n    rr=rows(r); cc=cols(c);\n    rc=[rr(:),cc(:)];\n    area=nnz(mask)*dy*dx;\nend"}}};
 const studyExams={"math":{"resonance":{"title":"外力频率逼近固有频率","scenario":"无阻尼理想模型满足 y″+4y=3cos(2t)，y(0)=0、y′(0)=1。","tasks":["写出齐次解，并说明为什么直接试 A cos(2t)+B sin(2t) 会失败。","构造特解，求完整初值解并回代验证。","若右端改为 3cos(ωt)，ω>0 且 ω≠2，写出同一初值下的解；说明 ω 趋近 2 时原始解为何仍有意义。"],"hint":"右端与齐次解重复时，把相应试探解乘 t。对非共振解，先合并两个余弦项再取极限。","answers":["齐次解 Ccos(2t)+Dsin(2t)，所给试探经算子 y″+4y 作用后恒为零。","令 yp=a t sin(2t)，代入得 4a cos(2t)，故 a=3/4。初值给 C=0、D=1/2，解为 (1/2+3t/4)sin(2t)；在 0 处导数为 1。","y=sin(2t)/2+3[cos(ωt)−cos(2t)]/(4−ω²)。当 ω→2，分子分母同时趋零，求导取极限得到 3t sin(2t)/4，与共振项一致。"]},"calibration":{"title":"用标定数据辨认模型是否可逆","scenario":"某传感器在 0≤x≤2 上用 s=a+bx+cx² 拟合，在 x=0,1,2 处分别测得 1,4,5。","tasks":["建立线性方程并求系数。","说明拟合函数在校准区间是否一一对应，求 s=4.75 时的有效反解和局部逆敏感度 dx/ds。","若读数变为 4.84，比较一阶预测与精确反解，并解释误差方向。"],"hint":"配方得到顶点形式。在选定支路上求反函数，再对读数微分。","answers":["a=1，b+c=3，2b+4c=4，故 b=4、c=−1。","s=5−(x−2)²，在 [0,2] 严格递增。x=2−√(5−s)，在 4.75 时为 1.5；dx/ds=1/[2√(5−s)]=1。","一阶 x≈1.59，精确 x=1.60。反函数斜率随 s 上升而增大，起点处切线低估。"]}},"physics":{"imaging":{"title":"成像系统的屏距与细节间距","scenario":"用正薄透镜把间距 0.60 mm 的两条细线投到屏上。物屏间距 1.00 m，两处能清晰成像的透镜位置相隔 0.60 m。忽略像差，近轴成像。","tasks":["求镜头焦距及两种布置的放大率大小。","选放大布置，算屏上线距；若屏探测器的像素间距为 0.50 mm，实验要求至少跨 4 个像素间距，判断是否满足。","用同一透镜把物屏距离缩到 0.64 m，重新求像距与放大率，判断像素要求并解释改变。"],"hint":"从 u+v 和 |u−v| 解出距离。距离变化后不能沿用原有放大率。","answers":["u,v 为 0.20 和 0.80 m，f=uv/(u+v)=0.16 m，放大率大小为 4 和 0.25。","放大像间距 2.40 mm，跨 4.8 个像素间距，满足题设几何准则。","D=4f 时两位置合并，u=v=0.32 m，倍率 1，线距 0.60 mm，只跨 1.2 个像素间距，无法达到要求。"]},"spectrum":{"title":"从谱线测量追到电子动能","scenario":"在真空双缝装置中，一条氢谱线在近轴屏上形成亮纹。d=0.30 mm，L=2.00 m，第 −2 至 +2 级相距 12.96 mm。同一光束照到逸出功 2.20 eV 的金属。取 hc=1240 eV·nm、氢基态能量 −13.6 eV。","tasks":["由干涉读数求波长。","若该谱线终态 n=2，反推出最可能的初态整数，并求理想截止电压。","若线距的测量值被系统性高估 2%，其他量准确，分析反推波长、光子能量及截止电压的偏差方向，估计电压偏差值。"],"hint":"先将总距离除以间隔数，再计算单个光子能量。能量误差传到截止电压时要减去固定的逸出功。","answers":["β=3.24 mm，λ=dβ/L=486 nm。","光子能量约 2.55 eV。由 13.6(1/4−1/n²)≈2.55 得 n≈4。截止电压约 0.35 V。","反推波长高估 2%，能量缩为 1/1.02，截止电压偏低约 2.55×(1−1/1.02)=0.050 V，约为原读数的 14%。"]}},"programming":{"packets":{"title":"对不等间隔信号做可验证的积分","scenario":"写函数 totalSignal(t,y)，输入为等长实数向量，t 有限、严格递增，NaN 表示缺测的 y，其他 y 有限。只累计两端均有效的相邻梯形，绝不跨缺口连线。输出积分值和纳入的时间长度。","tasks":["手算 t=[0 1 3 4 7]，y=[2 4 NaN 1 3] 的两个输出。","实现函数，兼容行列混合输入，并给出处理所有间隔都无效的结果。","给出一个先删除 NaN 再积分会失败的最短反例，以及一个会发现忽略非均匀间隔的测试。"],"hint":"一个间隔是否有效取决于两个端点。可先生成长度 N−1 的间隔向量，然后只对有效位置求和。","answers":["有效区间 [0,1] 与 [4,7]，面积 3+6=9，有效时长 1+3=4。","统一列形状并比较长度；用两端有效性的交集筛选间隔。无有效间隔时两个空和均为零。","t=[0 1 2]、y=[1 NaN 1] 应得 (0,0)，删行会错误跨两秒。t=[0 3]、y=[2 2] 应得 (6,3)。"],"code":"function [total,duration] = totalSignal(t,y)\n    assert(isvector(t) && isvector(y) && numel(t)==numel(y));\n    t=t(:); y=y(:); dt=diff(t);\n    assert(all(isfinite(t)) && all(dt>0) && all(~isinf(y)));\n    left=y(1:end-1); right=y(2:end);\n    ok=isfinite(left) & isfinite(right);\n    total=sum(dt(ok).*(left(ok)+right(ok))/2;\n    duration=sum(dt(ok));\nend"},"projection":{"title":"从差分图定位变化质心","scenario":"两幅同尺寸 uint8 灰度图 A 和 B，目标为 B 比 A 亮至少 T 个灰度级的像素，T>0。返回像素数与其 [平均行,平均列]，空掩码的质心返回 [NaN NaN]。","tasks":["对 A=[10 100;200 0]、B=[35 80;230 24]、T=25，列出掩码、计数与质心。","写函数，显式检查尺寸，并在计算有符号差值前选择适当数据类型。","若任务改成计数“变暗至少 T”的像素，指出用 uint8 相减可能造成的错误，并给出可复现的单像素测试。"],"hint":"行列坐标均从 1 开始。先在带符号或浮点类型里保留差值，再阈值。","answers":["掩码 [1 0;1 0]，计数 2，质心 [1.5,1]。","核对两者均为相同形状的二维图；对 double(B)−double(A) 阈值，用 find 获取行列分别取均值；空掩码明确定义结果。","uint8 的负差会饱和到 0，无法通过负阈值检出变暗。A=uint8(100)、B=uint8(70)、T=25，真实差 −30，应检出一个变暗像素。"],"code":"function [n,center] = brightChange(A,B,T)\n    assert(ismatrix(A) && isequal(size(A),size(B)));\n    assert(isscalar(T) && T>0);\n    delta=double(B)-double(A);\n    [r,c]=find(delta>=T); n=numel(r);\n    center=[NaN NaN];\n    if n>0\n        center=[mean(r),mean(c)];\n    end\nend"}}};
 const studySubjects = {math:"数学",physics:"物理",programming:"MATLAB"};
@@ -2389,7 +2549,10 @@ render();
 },
   planMarkup: "\u003ca class=\"skip\" href=\"#main\">跳到正文\u003c/a>\n\n\u003cmain id=\"main\" tabindex=\"-1\">\u003c/main>"
 };
-const pageGroups = new Set(["math", "physics", "programming", "plan", "training"]);
+applications.anatomy = window.KCLAnatomyApp;
+applications.notes = window.KCLNotesApp;
+window.KCLApplicationsRef = applications;
+const pageGroups = new Set(["math", "physics", "programming", "anatomy", "notes", "plan", "training"]);
 const overview = document.getElementById("overview");
 const mounts = new Map();
 let activeGroup = "home";
@@ -2397,12 +2560,13 @@ let activeGroup = "home";
 function parseHash(hash) {
   const [group, ...path] = hash.replace(/^#/, "").split("/");
   if (!pageGroups.has(group)) return { group: "home", path: "#home" };
-  const fallback = group === "plan" ? "plan" : "home";
+  const fallback = group === "plan" ? "plan" : group === "notes" ? "anatomy" : "home";
   return { group, path: "#" + (path.join("/") || fallback) };
 }
 
 function fullHash(group, path) {
   if (!path.startsWith("#") || path === "#main") return path;
+  if (path === "#hub") return "#home";
   const target = path.slice(1);
   if (pageGroups.has(target.split("/")[0])) return path;
   if (group === "plan" && target === "home") return "#plan";
@@ -2480,6 +2644,7 @@ function mount(group, path) {
     }
   });
   observer.observe(root, { childList: true, subtree: true });
+  window.KCLEnhanceMountedGroup?.(group, view);
   return view;
 }
 
@@ -2492,21 +2657,38 @@ function progress(storageKey, field, ids) {
   }
 }
 
+function setBar(barId, done, total) {
+  const el = document.getElementById(barId);
+  if (el) el.style.width = (total > 0 ? Math.min(100, Math.round((100 * done) / total)) : 0) + "%";
+}
+
 function updateOverview() {
+  const anatomy = applications.anatomy?.data?.weeks || ["w1","w2","w3","w4","w5","w6","w7","w8","w9","w10"];
   const math = applications.math.data.chapters.flatMap((chapter) =>
     chapter.points.map((_, index) => chapter.id + "-point-" + (index + 1)));
   const physics = applications.physics.data.chapters.map((chapter) => chapter.id);
   const programming = applications.programming.data.chapters.map((chapter) => chapter.id);
   const plan = applications.physics.data.studyPlan.flatMap((day) =>
     ["physics", "math", ...(day.programming ? ["programming"] : [])].map((id) => day.day + "-" + id));
-  document.getElementById("math-status").textContent =
-    "已掌握 " + progress("kcl4ccyb061-revision-20261127", "mastered", math) + " / " + math.length + " 个知识点";
-  document.getElementById("physics-status").textContent =
-    "已过首轮 " + progress("kcl-4ccyb050-v1", "done", physics) + " / " + physics.length + " 讲";
-  document.getElementById("programming-status").textContent =
-    "已过首轮 " + progress("kcl-4ccyb040-v1", "done", programming) + " / " + programming.length + " 章";
-  document.getElementById("plan-status").textContent =
-    "已完成 " + progress("kcl-bme-dec17-first-pass-v1", "done", plan) + " / " + plan.length + " 个复习块";
+
+  const anatDone = progress("kcl-4ccyb010-v1", "done", anatomy);
+  const mathDone = progress("kcl4ccyb061-revision-20261127", "mastered", math);
+  const physDone = progress("kcl-4ccyb050-v1", "done", physics);
+  const progDone = progress("kcl-4ccyb040-v1", "done", programming);
+  const planDone = progress("kcl-bme-dec17-first-pass-v1", "done", plan);
+
+  const anatEl = document.getElementById("anatomy-status");
+  if (anatEl) anatEl.textContent = "已掌握 " + anatDone + " / " + anatomy.length + " 周系统精讲";
+  document.getElementById("math-status").textContent = "已掌握 " + mathDone + " / " + math.length + " 个知识点";
+  document.getElementById("physics-status").textContent = "已过首轮 " + physDone + " / " + physics.length + " 讲";
+  document.getElementById("programming-status").textContent = "已过首轮 " + progDone + " / " + programming.length + " 章";
+  document.getElementById("plan-status").textContent = "已完成 " + planDone + " / " + plan.length + " 个复习块";
+
+  setBar("anatomy-bar", anatDone, anatomy.length);
+  setBar("math-bar", mathDone, math.length);
+  setBar("physics-bar", physDone, physics.length);
+  setBar("programming-bar", progDone, programming.length);
+  setBar("plan-bar", planDone, plan.length);
 }
 
 function navigate() {
@@ -2534,6 +2716,7 @@ function navigate() {
   view.path = path;
   view.rerender?.();
   normalizeAnchors(view.root, group);
+  window.KCLTypesetElement?.(view.root);
 }
 
 document.querySelector(".skip-link").addEventListener("click", (event) => {
