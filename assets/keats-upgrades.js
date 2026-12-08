@@ -142,6 +142,153 @@
     { name: "4MBI0001 CAD & PCB Design for BME (SEM2)", credits: "15", weight: "0", mark: "" }
   ];
 
+  // Chapter / Lab -> First-Class Bilingual Textbook Note Section Prefix Mapping
+  const CHAPTER_SECTION_MAP = {
+    math: {
+      noteId: "math",
+      decoderPrefix: "0.",
+      decoderSummary: "🔤 English Mathematical Exam Command-Word Decoder & SAQ Proof Templates（英文数学审题指令词典与证明题满分英文句式）",
+      noteHref: "#notes/math",
+      noteBtn: "打开数学完整一等笔记 →",
+      chapters: {
+        foundations: ["Topic 1:"],
+        differentiation: ["Topic 2:"],
+        vectors: ["Topic 3:"],
+        matrices: ["Topic 4:"],
+        integration: ["Topic 5:"],
+        applications: ["Topic 6:"],
+        complex: ["Topic 7:"],
+        series: ["Topic 8:"],
+        ode: ["Topic 9:"],
+        multivariable: ["Topic 10:"]
+      },
+      examPrefixes: ["Official KEATS Sample Exam Paper"],
+      examSummary: "📄 展开 KEATS 官方样卷 Exam_paper_example.pdf 全套 20 道英文 MCQ + 4 道大题完整英文题干与满分解析"
+    },
+    physics: {
+      noteId: "physics",
+      decoderPrefix: "0.",
+      decoderSummary: "🔤 14 Lethal English Physics Wording Traps, Constants & Gauss/Ampère Symmetry Sentences（物理英文审题陷阱词典与必写英文对称性假设句）",
+      noteHref: "#notes/physics",
+      noteBtn: "打开物理完整一等笔记 →",
+      chapters: {
+        intro: ["Week 1:"],
+        refract: ["Week 2"],
+        lens: ["Week 3"],
+        wave: ["Week 4"],
+        fields: ["Week 5", "Week 7"],
+        flux: ["Week 5", "Week 7"],
+        circuits: ["Week 8"],
+        nucleus: ["Week 9:"],
+        bohr: ["Week 10:"],
+        photons: ["Week 9:", "Week 11:"],
+        quantum: ["Week 11:"]
+      },
+      examPrefixes: ["0."],
+      examSummary: "🔤 展开物理英文审题 14 大高频陷阱、基本常数与高斯/安培定律必写英文对称性假设句"
+    },
+    programming: {
+      noteId: "programming",
+      decoderPrefix: "Section 0:",
+      extraDecoderPrefix: "Section 1:",
+      decoderSummary: "🔤 Official KCL English Programming Prompt Decoder & 30s Copy-Paste Templates（英文机考题干指令 → MATLAB 代码直译表 & 防错模板）",
+      noteHref: "#notes/programming",
+      noteBtn: "打开 MATLAB 开卷圣经全文 →",
+      chapters: {
+        basics: ["Ch 1:"],
+        control: ["Ch 2:"],
+        functions: ["Ch 3:"],
+        testing: ["Ch 4:"],
+        types: ["Ch 5:"],
+        files: ["Ch 6:"],
+        design: ["Ch 7:"],
+        plotting: ["Ch 8:"],
+        efficiency: ["Ch 9:"],
+        images: ["Ch 10:"]
+      },
+      examPrefixes: ["Section 11:", "Section 12:"],
+      examSummary: "📄 展开 2026–27 CW2 真题 & 历年 CW4（ECG 找错 / sinc 奇点 / 早产儿脑容量 / Dudeney 数）完整代码精解 + 英文报错 5 秒急救表"
+    }
+  };
+
+  function buildChapterDeepLectureEl(group, routePath) {
+    const cfg = CHAPTER_SECTION_MAP[group];
+    if (!cfg || !window.KCLGetNoteSections) return null;
+    const sections = window.KCLGetNoteSections(cfg.noteId);
+    if (!sections || !sections.length) return null;
+
+    const clean = (routePath || "#home").replace(/^#/, "");
+    const parts = clean.split("/");
+    const mode = parts[0];
+    const subId = parts[1];
+    const routeKey = `${mode}/${subId || ""}`;
+
+    // Case A: Chapter or Physics Lab page (#chapter/<id> or #lab/<id>)
+    if ((mode === "chapter" || mode === "lab") && subId && cfg.chapters[subId]) {
+      const prefixes = cfg.chapters[subId];
+      const matched = prefixes
+        .map((p) => sections.find((s) => s.title.startsWith(p)))
+        .filter(Boolean);
+      if (!matched.length) return null;
+
+      const dec1 = cfg.decoderPrefix ? sections.find((s) => s.title.startsWith(cfg.decoderPrefix)) : null;
+      const dec2 = cfg.extraDecoderPrefix ? sections.find((s) => s.title.startsWith(cfg.extraDecoderPrefix)) : null;
+      const decoderHtml = [dec1?.html, dec2?.html].filter(Boolean).join('<hr style="border:0;border-top:1px solid #e2e8f0;margin:1rem 0">');
+
+      const wrap = document.createElement("section");
+      wrap.className = "bilingual-deep-wrap";
+      wrap.setAttribute("data-bilingual-route", routeKey);
+      wrap.innerHTML = `
+        <div class="bilingual-deep-head">
+          <div>
+            <strong>📖 First-Class Bilingual Textbook Lecture · 本章中英双语教材级深度讲义与英文破题精讲</strong>
+            <small>完整覆盖 KCL 英文专业术语（English Academic Terms）、第一性原理公式推导与 KEATS 官方英文例题/习题课逐问详解</small>
+          </div>
+          <a href="${cfg.noteHref}">${cfg.noteBtn}</a>
+        </div>
+        ${decoderHtml ? `
+        <details class="bilingual-decoder-details">
+          <summary>${cfg.decoderSummary}</summary>
+          <div class="bilingual-decoder-body">${decoderHtml}</div>
+        </details>` : ""}
+        <div class="bilingual-lecture-sheet">
+          ${matched.map((m) => m.html).join('<hr style="border:0;border-top:2px dashed #cbd5e1;margin:1.5rem 0">')}
+        </div>
+      `;
+      return wrap;
+    }
+
+    // Case B: Mock / Exam / Papers page (#mock, #mock/b, #papers)
+    if ((mode === "mock" || mode === "papers") && cfg.examPrefixes?.length) {
+      const matched = cfg.examPrefixes
+        .map((p) => sections.find((s) => s.title.startsWith(p)))
+        .filter(Boolean);
+      if (!matched.length) return null;
+
+      const wrap = document.createElement("section");
+      wrap.className = "bilingual-deep-wrap";
+      wrap.setAttribute("data-bilingual-route", routeKey);
+      wrap.innerHTML = `
+        <div class="bilingual-deep-head">
+          <div>
+            <strong>🎯 Official KEATS English Past/Sample Exam Walkthroughs · 官方英文真题/样卷全文与满分参考答案</strong>
+            <small>建议先独立限时完成下方模拟卷，再展开核对 KEATS 官方英文题干、英文作答句式与分步给分点</small>
+          </div>
+          <a href="${cfg.noteHref}">${cfg.noteBtn}</a>
+        </div>
+        <details class="bilingual-decoder-details" ${mode === "papers" ? "open" : ""}>
+          <summary>${cfg.examSummary}</summary>
+          <div class="bilingual-lecture-sheet">
+            ${matched.map((m) => m.html).join('<hr style="border:0;border-top:2px dashed #cbd5e1;margin:1.5rem 0">')}
+          </div>
+        </details>
+      `;
+      return wrap;
+    }
+
+    return null;
+  }
+
   window.KCLEnhanceMountedGroup = function (group, view) {
     if (!view || !view.root) return;
     const root = view.root;
@@ -150,52 +297,104 @@
     if (!root.querySelector("style[data-v2-polish]")) {
       const st = document.createElement("style");
       st.setAttribute("data-v2-polish", "1");
-      st.textContent = SHADOW_POLISH_CSS;
+      st.textContent = SHADOW_POLISH_CSS + "\n" + (window.KCLDeepLectureCSS || "");
       root.appendChild(st);
+    }
+
+    // Delegated Copy-Code handler for all Shadow DOM code blocks
+    if (!root.__kclCopyBound) {
+      root.__kclCopyBound = true;
+      root.addEventListener("click", (e) => {
+        const copyBtn = e.target.closest?.("[data-copy-code]");
+        if (!copyBtn) return;
+        const code = copyBtn.getAttribute("data-copy-code");
+        navigator.clipboard?.writeText(code).then(() => {
+          const old = copyBtn.textContent;
+          copyBtn.textContent = "已复制 ✓";
+          setTimeout(() => { copyBtn.textContent = old; }, 1400);
+        });
+      });
     }
 
     syncHostTheme(view.host);
 
-    const decorateContent = () => {
-      const mainEl = root.getElementById("main");
-      if (!mainEl) return;
-
-      // Inject quick First-Class Notes banner into math / physics / programming
-      if (BANNERS[group] && !mainEl.querySelector(".keats-v2-banner")) {
-        const b = BANNERS[group];
-        const div = document.createElement("div");
-        div.className = "keats-v2-banner";
-        div.innerHTML = `<span>${b.text}</span><a href="${b.href}">${b.btn}</a>`;
-        mainEl.prepend(div);
-      }
-
-      // Inject 1-click KCL Year 1 8-module preset button into GPA calculator
-      const addBtn = root.getElementById("add-module");
-      if (addBtn && !root.getElementById("preset-kcl-y1")) {
-        const presetBtn = document.createElement("button");
-        presetBtn.type = "button";
-        presetBtn.id = "preset-kcl-y1";
-        presetBtn.className = "preset-kcl-btn";
-        presetBtn.textContent = "✨ 一键填入 KCL 生医大一全部 8 门必修课 (120 Credits · 目标 70 一等学位)";
-        presetBtn.addEventListener("click", () => {
-          try {
-            const raw = JSON.parse(window.localStorage.getItem("kcl-bme-year-targets-v1")) || {};
-            raw["1"] = { target: "70", total: "120", modules: KCL_YEAR1_MODULES };
-            window.localStorage.setItem("kcl-bme-year-targets-v1", JSON.stringify(raw));
-            window.location.hash = "#training/grades/2";
-            setTimeout(() => { window.location.hash = "#training/grades/1"; }, 20);
-          } catch {}
-        });
-        addBtn.parentElement.insertBefore(presetBtn, addBtn);
-      }
-
-      window.KCLTypesetElement(mainEl);
+    let isDecorating = false;
+    let obs = null;
+    const mainTarget = root.getElementById("main") || root;
+    const startObserving = () => {
+      if (obs) obs.observe(mainTarget, { childList: true, subtree: true });
     };
 
+    const decorateContent = () => {
+      if (isDecorating) return;
+      const mainEl = root.getElementById("main");
+      if (!mainEl) return;
+      isDecorating = true;
+      if (obs) obs.disconnect();
+      try {
+        // 1. Inject quick First-Class Notes banner into math / physics / programming
+        if (BANNERS[group] && !mainEl.querySelector(".keats-v2-banner")) {
+          const b = BANNERS[group];
+          const div = document.createElement("div");
+          div.className = "keats-v2-banner";
+          div.innerHTML = `<span>${b.text}</span><a href="${b.href}">${b.btn}</a>`;
+          mainEl.prepend(div);
+        }
+
+        // 2. Inject textbook-depth bilingual lecture & English exam decoder into chapters / labs / mock exams
+        if (CHAPTER_SECTION_MAP[group]) {
+          const cleanParts = (view.path || "#home").replace(/^#/, "").split("/");
+          const currentRouteKey = `${cleanParts[0]}/${cleanParts[1] || ""}`;
+          const existing = mainEl.querySelector(".bilingual-deep-wrap");
+          if (!existing || existing.getAttribute("data-bilingual-route") !== currentRouteKey) {
+            if (existing) existing.remove();
+            const deepEl = buildChapterDeepLectureEl(group, view.path);
+            if (deepEl) {
+              const lessonAnchor = mainEl.querySelector(".study-lesson");
+              if (lessonAnchor && lessonAnchor.parentElement) {
+                lessonAnchor.parentElement.insertBefore(deepEl, lessonAnchor);
+              } else {
+                const bannerEl = mainEl.querySelector(".keats-v2-banner");
+                if (bannerEl && bannerEl.nextSibling) {
+                  bannerEl.parentElement.insertBefore(deepEl, bannerEl.nextSibling);
+                } else {
+                  mainEl.prepend(deepEl);
+                }
+              }
+            }
+          }
+        }
+
+        // 3. Inject 1-click KCL Year 1 8-module preset button into GPA calculator
+        const addBtn = root.getElementById("add-module");
+        if (addBtn && !root.getElementById("preset-kcl-y1")) {
+          const presetBtn = document.createElement("button");
+          presetBtn.type = "button";
+          presetBtn.id = "preset-kcl-y1";
+          presetBtn.className = "preset-kcl-btn";
+          presetBtn.textContent = "✨ 一键填入 KCL 生医大一全部 8 门必修课 (120 Credits · 目标 70 一等学位)";
+          presetBtn.addEventListener("click", () => {
+            try {
+              const raw = JSON.parse(window.localStorage.getItem("kcl-bme-year-targets-v1")) || {};
+              raw["1"] = { target: "70", total: "120", modules: KCL_YEAR1_MODULES };
+              window.localStorage.setItem("kcl-bme-year-targets-v1", JSON.stringify(raw));
+              window.location.hash = "#training/grades/2";
+              setTimeout(() => { window.location.hash = "#training/grades/1"; }, 20);
+            } catch {}
+          });
+          addBtn.parentElement.insertBefore(presetBtn, addBtn);
+        }
+
+        window.KCLTypesetElement(mainEl);
+      } finally {
+        isDecorating = false;
+        startObserving();
+      }
+    };
+
+    obs = new MutationObserver(() => decorateContent());
+    window.addEventListener("hashchange", () => setTimeout(decorateContent, 0));
     decorateContent();
-    const obs = new MutationObserver(() => decorateContent());
-    const mainTarget = root.getElementById("main") || root;
-    obs.observe(mainTarget, { childList: true });
   };
 
   // 3. Theme management (Light / Dark)

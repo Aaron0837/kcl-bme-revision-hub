@@ -1,636 +1,531 @@
-# 4CCYB061 Mathematics for Biomedical Engineering — 一等学位（First-Class Honours）全考点精讲与真题解析笔记
+# 4CCYB061 Mathematics for Biomedical Engineering — First-Class Bilingual Textbook, Proofs & Official Paper Decoder
 
-> **Module Code**: `4CCYB061` (`2026–27 SEM1`, 15 Credits)
+> **Module Code & Title**: `4CCYB061` *Mathematics for Biomedical Engineering* (`2026–27 SEM1`, 15 Credits)
 > **Lecturers**: Dr. Antonios Pouliopoulos (Topics 1, 2, 3, 9, 10) · Dr. Michele Orini (Topics 4, 5, 6, 7, 8) · Dr. Elsa-Marie Otoo (Tutorials)
-> **Target Grade**: **First-Class Honours (70%+ / 冲刺 85%+)**
+> **Assessment Structure**:
+> - **Period 1 Written Examination (`70%`)**: 2-Hour **Closed-Book Pen-and-Paper** Invigilated Exam (**Part A**: 20 Compulsory `MCQs` [40 marks, ~60 mins]; **Part B/C**: `SAQs` — Structured Multi-Part Derivations [~60 mins]).
+> - **Calculator Rule**: **ONLY `Casio fx-83` or `Casio fx-85` series calculators** are permitted in the exam hall.
 
 ---
 
-## 0. 官方考核规则与一等学位考场策略（KEATS 2026–27 核准）
+## 0. English Mathematical Exam Decoder & First-Class Writing Templates (英文数学审题词典与大题英文满分作答句式)
 
-### 0.1 成绩构成与卷面结构
-- **期末笔试（70%，Exam Period 1，2027 年 1 月）**：**2 小时线下监考笔试（In-Person Invigilated Exam）**
-  - **Part A — 单项选择题（20 道 MCQs，共 40 分，每题 2 分，建议限时 55–60 分钟）**：全部必答，覆盖 Topics 1–10 全部章节，无倒扣分。
-  - **Part B & Part C — 综合推导大题（SAQs，建议限时 55–60 分钟）**：
-    - 2026–27 KEATS 课程大纲标注为 **3 道大题选做 2 道**（样卷 `Exam paper example` 历史版式为 Part B 2 选 1 [15 分] + Part C 2 选 1 [15 分]，核心总分占比一致）。每道大题由 `(a)(b)(c)(d)` 阶梯式小问组成，前一小问的结论往往直接作为后一小问的已知条件！
-- **平时考核（30%）**：Summative Coursework（已于 11 月提交）。
+> [!IMPORTANT]
+> **为什么很多中国同学明明会算微积分，遇到 KCL 全英文数学卷却无从下笔或大题被扣步骤分？**
+> 1. 看不懂英文专有指令（例如把 **`Minor`** 看成 **`Cofactor`**、漏看 **`Normalised`**、分不清 **`General solution`** 和 **`Particular solution`**、看不懂 **`Hence, or otherwise`**）；
+> 2. 笔试 `SAQ` 大题只写一串孤立算式而没有英文逻辑连接词，导致考官不给 `Reasoning / Explanation marks`（如样卷 Q22a 明确要求 *"derive the characteristic equation, **explaining the important steps**"* [3 marks]！）。
+> 熟记下方两张表，彻底打通英文读题与英文书写！
 
-> [!WARNING]
-> **考场规则特别提醒（极为重要）**：
-> 1. 根据 KEATS `4CCYB061` 官方说明，1 月线下正式考场为 **闭卷笔试（Closed-Book Pen-and-Paper Exam）**，**不允许携带纸质笔记进入正式考场**（不同于 `4CCYB040` MATLAB 机考的开卷规则）。平时在线测验、模拟自测与考前冲刺可直接使用本笔记速查，但进考场前务必用第 1 节速查表完成脱稿记忆！
-> 2. **唯一允许携带的计算器型号**：**Casio fx-83** 或 **Casio fx-85** 系列（如 fx-83GT X / CW、fx-85GT X / CW）。严禁携带具有符号微积分/编程绘图功能的计算器（如 fx-991EX 的高阶积分功能在严格监考下可能被查验，请务必备好合规 fx-83/fx-85！）。
+### 0.1 High-Frequency English Exam Command Phrases (考卷高频英文题干指令词破译表)
 
-### 0.2 Casio fx-83 / fx-85 考场合法验算黑科技
-即使没有微积分按键，Casio fx-83 / fx-85 依然能在考场上帮你**零失误验算 70% 的选择题**：
-1. **极坐标/直角坐标一键互转（复数模与幅角神器）**：
-   - 求 $z = -1 + \sqrt{3}i$ 的模和主幅角：按 `SHIFT` + `+` (`Pol(`) 输入 `Pol(-1, √3)` $\implies r = 2,\ \theta = 120^\circ = \frac{2\pi}{3}$（**自动处理第二、三象限符号，绝不会掉进 $\arctan$ 象限陷阱！**）。
-   - 极坐标转直角坐标：按 `SHIFT` + `-` (`Rec(`) 输入 `Rec(r, θ)`。
-2. **代数化简与对数合并题（特殊值代入法）**：
-   - 遇到对数化简（如样卷 Q2）或复杂混合偏导（如样卷 Q19），取互质非平凡正数如 $a=2, b=3, c=5$ 或 $x=0.3, y=0.7$（注意弧度制 `RAD`！），分别算题干与 4 个选项的数值，**15 秒锁定唯一正确项**。
-3. **导数与极限数值检验**：
-   - 检验 $\lim_{x\to 0} \frac{\cos(kx)-1}{x^2}$：令 $k=3, x=0.001$（切到 `RAD` 模式！），计算 $\frac{\cos(0.003)-1}{0.001^2} \approx -4.5 = -\frac{3^2}{2}$，瞬间锁定 $-\frac{k^2}{2}$！
-   - 检验隐函数导数 $\frac{dy}{dx}$ 在点 $(x_0, y_0)$ 的值：给 $x_0$ 加微小扰动 $\Delta x = 10^{-4}$ 估算斜率，或检查对称性。
-4. **`TABLE` 模式检验级数与积分趋势**：利用 `MODE -> TABLE` 输入 $f(x)$，步长设为 $0.2$，可用复合梯形法在 30 秒内手算近似定积分，排除数量级或正负号错误的选项！
-
----
-
-## 1. 全书十章秒杀方法决策速查表（Master Formula & Method Matrix）
-
-| 题型特征 / 关键词 | 首选核心公式 / 标准解法 | 必须核对的前提条件 | 考官高频陷阱（失分重灾区） |
-| :--- | :--- | :--- | :--- |
-| **有理式/指数无穷极限** $x \to +\infty$ | 分子分母同除**增长最快项**（如 $e^x$ 或最高次幂 $x^n$） | 区分 $x\to +\infty$（$e^x\to\infty$）与 $x\to -\infty$（$e^x\to 0$） | 把 $\frac{e^x+3}{10e^x+5}$ 错看成常数比 $3/5$（正解 $1/10$） |
-| **对数合并** $\sum c_i \ln(\dots)$ | $c\ln u = \ln(u^c)$，$\ln u + \ln v = \ln(uv)$，$\ln u - \ln v = \ln(u/v)$ | 真数严格为正 $a,b,c > 0$ | 负号后面多项未加括号：$-\frac{1}{2}\ln(ab) = \ln(a^{-1/2}b^{-1/2})$ |
-| **隐函数求导** $F(x,y)=0$ | 两边对 $x$ 求导，凡遇到 $g(y)$ 必乘链式因子 $\frac{dy}{dx}$ | 分母 $\frac{\partial F}{\partial y} \neq 0$ | 漏乘 $\frac{dy}{dx}$，或移项提取公因式时正负号翻转 |
-| **$0/0$ 或 $\infty/\infty$ 极限** | **L'Hôpital 法则** $\lim \frac{f'(x)}{g'(x)}$ 或 **Maclaurin 展开** | 每次用洛必达前**必须先验**确实是 $0/0$ 或 $\infty/\infty$ 型 | 对非不定式强行求导；$\cos(kx) \approx 1 - \frac{(kx)^2}{2}$ 忘平方 $k$ |
-| **直线与平面夹角 $\alpha$** | $\sin\alpha = \frac{|\mathbf{v}\cdot\mathbf{n}|}{\|\mathbf{v}\|\|\mathbf{n}\|}$（方向向量 $\mathbf{v}$ 与法向量 $\mathbf{n}$） | 线面角 $\alpha \in [0, \pi/2]$ 与线法角 $\theta$ **互余** | 把 $\cos\theta$ 直接当成线面角的 $\cos\alpha$（应为 $\sin\alpha$！） |
-| **2D 几何线性变换先后顺序** | 先做 $T_1$ 再做 $T_2$：**左乘** $\mathbf{v}' = T_2 (T_1 \mathbf{v}) = (T_2 T_1)\mathbf{v}$ | 逆时针旋转角 $\theta > 0$；矩阵乘法不可交换 | 顺序写反成 $T_1 T_2 \mathbf{v}$ |
-| **$3\times 3$ 余子式 Minor vs 代数余子式 Cofactor** | **Minor $M_{ij}$**：划去第 $i$ 行第 $j$ 列的 $2\times 2$ 行列式（**不带 $(-1)^{i+j}$**）；**Cofactor $C_{ij} = (-1)^{i+j}M_{ij}$** | 伴随矩阵 $\text{adj}(A) = C^T$（**必须转置！**） | 题目问 **Minor** 却多乘了 $(-1)^{i+j}$，或求逆时忘转置代数余子式矩阵 |
-| **矩阵特征值与归一化特征向量** | $\det(A - \lambda I) = 0 \implies (A-\lambda I)\mathbf{x} = \mathbf{0} \implies \hat{\mathbf{x}} = \frac{\mathbf{x}}{\|\mathbf{x}\|}$ | 特征向量必为**非零向量** $\mathbf{x} \neq \mathbf{0}$ | 忘记 **Normalised**（未除以模长 $\sqrt{x_1^2+x_2^2+x_3^2}$）痛失 2 分 |
-| **不可约二次因式积分** $\frac{Ax+B}{t^2+pt+q}$ | 先凑分母导数 $\frac{A}{2}\frac{2t+p}{t^2+pt+q} \to \ln$，余数配方 $\frac{1}{(t+a)^2+b^2} \to \frac{1}{b}\arctan\frac{t+a}{b}$ | $\Delta = p^2 - 4q < 0$ 无法实数因式分解 | $\int \frac{dt}{u^2+b^2} = \frac{1}{b}\arctan\frac{u}{b}$ 漏掉前面的系数 $\frac{1}{b}$ |
-| **信号均值 Mean vs 均方根 RMS** | $\bar{f} = \frac{1}{b-a}\int_a^b f(t)\,dt$，$\quad f_{\text{rms}} = \sqrt{\frac{1}{b-a}\int_a^b [f(t)]^2\,dt}$ | 先平方、再求积分平均、最后开根号 | 忘记除以区间长度 $(b-a)$，或先积分再平方 |
-| **复数主幅角 $\arg(z)$** | 画 Argand 复平面象限图！第二象限：$x<0,y>0 \implies \pi - \arctan\frac{|y|}{|x|}$ | 主值区间通常取 $(-\pi, \pi]$ | 直接按 $\arctan(y/x)$ 把 $-1+\sqrt{3}i$ 算成 $-\pi/3$（正解 $2\pi/3$！） |
-| **等比数列有限项求和** | $\sum_{k=0}^{N-1} a r^k = a\frac{1 - r^N}{1 - r}$（$N$ 是**总项数**，不是末项指数！） | $r \neq 1$；无穷级数收敛需 $\|r\| < 1$ | $1 + r + r^2 + \dots + r^5$ 共有 **6 项**，分子是 $1-r^6$ 而非 $1-r^5$！ |
-| **一阶线性 ODE** $y' + P(x)y = Q(x)$ | 积分因子 $\mu(x) = e^{\int P(x)\,dx} \implies \frac{d}{dx}[\mu(x)y] = \mu(x)Q(x)$ | 先把 $y'$ 系数化为 **1**！常数 $C$ 写在积分号括号内：$y = \frac{1}{\mu}\left(\int \mu Q\,dx + C\right)$ | 漏把常数 $C$ 除以 $\mu(x)$，写成 $y = y_p + C$（大错！） |
-| **二元驻点分类（Hessian 判别式）** | 令 $f_x=0, f_y=0$；算 $D = f_{xx}f_{yy} - (f_{xy})^2$ | $D>0, f_{xx}>0$ 极小；$D>0, f_{xx}<0$ 极大；**$D<0$ 鞍点 Saddle**；$D=0$ 失效 | $D = f_{xx}f_{yy} - f_{xy}^2$ 减号写反，或把 $D<0$ 误判为极小值 |
-| **极坐标二重积分** | $x = r\cos\theta,\ y = r\sin\theta,\quad dx\,dy = r\,dr\,d\theta$ | 雅可比因子 $r$；先对内层积分变量算上下限 | 忘记乘雅可比因子 $r$，或 $\int_0^\pi \sin\theta\,d\theta = 2$ 错算成 $0$ |
-
----
-
-## 2. 逐章核心定理、推导与生医工程模型深度精讲（Topics 1 – 10）
-
-### Topic 1: Introduction — 代数、指对数、三角函数与基础极限
-
-#### 1.1 指数与对数铁律（Laws of Exponentials & Logarithms）
-对于 $a, b > 0$ 且底数 $B > 0, B \neq 1$：
-$$
-\ln(ab) = \ln a + \ln b, \qquad \ln\left(\frac{a}{b}\right) = \ln a - \ln b, \qquad \ln(a^p) = p\ln a
-$$
-$$
-\log_B x = \frac{\ln x}{\ln B}, \qquad e^{\ln x} = x\ (x>0), \qquad \ln(e^x) = x\ (\forall x \in \mathbb{R})
-$$
-- **生医应用**：
-  - **pH 酸碱度**：$\text{pH} = -\log_{10}[\text{H}^+] \implies [\text{H}^+] = 10^{-\text{pH}}$。
-  - **分贝信号衰减（dB）**：超声/医学电子中幅度增益 $G_{\text{dB}} = 20\log_{10}\left(\frac{V_{\text{out}}}{V_{\text{in}}}\right)$，功率增益 $G_{\text{dB}} = 10\log_{10}\left(\frac{P_{\text{out}}}{P_{\text{in}}}\right)$。$-3\text{ dB}$ 对应功率减半（$10^{-0.3} \approx 0.501$），幅度变为 $1/\sqrt{2} \approx 0.707$。
-  - **Beer-Lambert 光吸收定律**（血氧仪 Pulse Oximetry 核心）：$I(x) = I_0 e^{-\mu x} \implies A = \ln(I_0/I) = \mu x$。
-
-#### 1.2 三角恒等式与正余弦定理（必背工具箱）
-- **毕达哥拉斯恒等式**：$\cos^2\theta + \sin^2\theta = 1$，$\quad 1 + \tan^2\theta = \sec^2\theta$，$\quad 1 + \cot^2\theta = \csc^2\theta$。
-- **和差角与倍角/降幂公式（积分高频必用！）**：
-  $$
-  \sin(A \pm B) = \sin A\cos B \pm \cos A\sin B, \qquad \cos(A \pm B) = \cos A\cos B \mp \sin A\sin B
-  $$
-  $$
-  \sin(2\theta) = 2\sin\theta\cos\theta, \qquad \cos(2\theta) = \cos^2\theta - \sin^2\theta = 2\cos^2\theta - 1 = 1 - 2\sin^2\theta
-  $$
-  $$
-  \cos^2\theta = \frac{1 + \cos(2\theta)}{2}, \qquad \sin^2\theta = \frac{1 - \cos(2\theta)}{2}
-  $$
-- **任意三角形正弦与余弦定理**（Week 1 讲义含几何证明，用于生物力学关节力矩解算）：
-  $$
-  \frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C} = 2R, \qquad c^2 = a^2 + b^2 - 2ab\cos C
-  $$
-
-#### 1.3 反函数与传感器校准区间（Calibration Uniqueness）
-- 函数 $y = f(x)$ 在区间 $I$ 上存在唯一反函数 $x = f^{-1}(y)$ 的充要条件是 $f$ 在 $I$ 上**严格单调（一对一 Injection）**。
-- **误差放大律**：局部反解敏感度 $\left|\frac{dx}{dy}\right| = \frac{1}{|f'(x)|}$。当传感器工作在极值/饱和区附近（$f'(x) \approx 0$）时，微小的读数噪声 $\Delta y$ 会导致反推浓度 $\Delta x \approx \frac{\Delta y}{f'(x)}$ 急剧发散！
-
----
-
-### Topic 2: Differentiation — 微分法则、隐函数、洛必达与极值优化
-
-#### 2.1 标准导数表与四大求导法则
-- **基本导数**（角度一律为**弧度 Radian**！）：
-  - $(x^n)' = nx^{n-1}$，$\quad (e^{kx})' = ke^{kx}$，$\quad (a^x)' = a^x \ln a$，$\quad (\ln|x|)' = \frac{1}{x}$
-  - $(\sin x)' = \cos x$，$\quad (\cos x)' = -\sin x$，$\quad (\tan x)' = \sec^2 x$
-  - $(\arcsin x)' = \frac{1}{\sqrt{1-x^2}}$，$\quad (\arccos x)' = -\frac{1}{\sqrt{1-x^2}}$，$\quad (\arctan x)' = \frac{1}{1+x^2}$
-  - 双曲函数：$(\sinh x)' = \cosh x$，$\quad (\cosh x)' = \sinh x$（其中 $\sinh x = \frac{e^x-e^{-x}}{2},\ \cosh x = \frac{e^x+e^{-x}}{2},\ \cosh^2 x - \sinh^2 x = 1$）。
-- **乘积法则（Product Rule）**：$(uv)' = u'v + uv'$
-- **商法则（Quotient Rule）**：$\left(\frac{u}{v}\right)' = \frac{u'v - uv'}{v^2}$（口诀：**子导母不导 减 母导子不导，除以分母平方**）
-- **链式法则（Chain Rule）**：$\frac{dy}{dx} = \frac{dy}{du}\cdot\frac{du}{dx}$
-
-#### 2.2 隐函数求导、对数求导与参数方程求导
-1. **隐函数求导（Implicit Differentiation — 样卷连考 2 题！）**：
-   - 步骤：方程两边逐项对 $x$ 求导 $\to$ 含 $y$ 项按链式法则写成 $\frac{d}{dy}[g(y)]\cdot\frac{dy}{dx}$ $\to$ 将所有含 $\frac{dy}{dx}$ 的项移到左边提取公因式，其余项移到右边相除。
-   - 注意乘积项如 $\frac{d}{dx}(x^2 y^3) = 2x y^3 + x^2 (3y^2 \frac{dy}{dx})$！
-2. **对数求导法（Logarithmic Differentiation）**：
-   - 适用于幂指函数 $y = [u(x)]^{v(x)}$ 或多项连乘除 $y = \frac{(x+1)^3\sqrt{x-2}}{(2x+5)^4}$：先取对数 $\ln y = v(x)\ln u(x)$，再两边求导 $\frac{1}{y}\frac{dy}{dx} = \dots$，最后把 $y$ 乘回右边。
-3. **参数方程求导（Parametric Differentiation）**：
-   - 若 $x = x(t),\ y = y(t)$，则：
-     $$
-     \frac{dy}{dx} = \frac{\dot{y}(t)}{\dot{x}(t)}, \qquad \frac{d^2 y}{dx^2} = \frac{d}{dx}\left(\frac{dy}{dx}\right) = \frac{\frac{d}{dt}\left(\frac{dy}{dx}\right)}{\dot{x}(t)} = \frac{\ddot{y}\dot{x} - \dot{y}\ddot{x}}{(\dot{x})^3}
-     $$
-     *（高危陷阱：二阶参数导数**绝不等于** $\frac{\ddot{y}}{\ddot{x}}$！必须除以 $\dot{x}$！）*
-
-#### 2.3 驻点、拐点与 L'Hôpital 法则
-- **驻点分类（Stationary Points，$f'(x_0)=0$）**：
-  - $f''(x_0) > 0 \implies$ 局部极小值（Local Minimum）；
-  - $f''(x_0) < 0 \implies$ 局部极大值（Local Maximum）；
-  - $f''(x_0) = 0 \implies$ **二阶导数判别法失效！** 必须检查 $f'(x)$ 在 $x_0$ 左右两侧是否变号（如 $y=x^4$ 在 $x=0$ 处 $f''(0)=0$ 但仍是极小值；$y=x^3$ 在 $x=0$ 处不变号，为水平拐点 Inflection Point）。
-- **拐点（Point of Inflection）**：凹凸性改变的点，必要条件（二阶可导时）$f''(x_0)=0$ **且** $f''(x)$ 在 $x_0$ 两侧变号（或 $f'''(x_0) \neq 0$）。
-- **L'Hôpital 法则**：若 $\lim_{x\to a} f(x) = \lim_{x\to a} g(x) = 0$（或 $\pm\infty$），且右侧极限存在，则 $\lim_{x\to a}\frac{f(x)}{g(x)} = \lim_{x\to a}\frac{f'(x)}{g'(x)}$。对 $0\cdot\infty$ 型先改写为 $\frac{f}{1/g}$；对 $1^\infty, 0^0, \infty^0$ 型先取对数 $\ln L$。
-
----
-
-### Topic 3: Vectors — 空间向量、点积叉积、直线与平面方程
-
-#### 3.1 点积（Scalar / Dot Product）与投影
-设 $\mathbf{a} = (a_1, a_2, a_3)$，$\mathbf{b} = (b_1, b_2, b_3)$：
-$$
-\mathbf{a}\cdot\mathbf{b} = a_1 b_1 + a_2 b_2 + a_3 b_3 = \|\mathbf{a}\|\|\mathbf{b}\|\cos\theta
-$$
-- **夹角公式**：$\theta = \arccos\left(\frac{\mathbf{a}\cdot\mathbf{b}}{\|\mathbf{a}\|\|\mathbf{b}\|}\right)$。特例：$\mathbf{a} \perp \mathbf{b} \iff \mathbf{a}\cdot\mathbf{b} = 0$（非零向量正交充要条件）。
-- **标量投影与向量投影**：$\mathbf{a}$ 在 $\mathbf{b}$ 方向上的标量投影为 $\text{comp}_{\mathbf{b}}\mathbf{a} = \mathbf{a}\cdot\hat{\mathbf{b}} = \frac{\mathbf{a}\cdot\mathbf{b}}{\|\mathbf{b}\|}$；向量投影为 $\text{proj}_{\mathbf{b}}\mathbf{a} = \left(\frac{\mathbf{a}\cdot\mathbf{b}}{\|\mathbf{b}\|^2}\right)\mathbf{b}$。
-
-#### 3.2 叉积（Vector / Cross Product）与面积体积
-$$
-\mathbf{a}\times\mathbf{b} = \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ a_1 & a_2 & a_3 \\ b_1 & b_2 & b_3 \end{vmatrix} = (a_2 b_3 - a_3 b_2)\mathbf{i} - (a_1 b_3 - a_3 b_1)\mathbf{j} + (a_1 b_2 - a_2 b_1)\mathbf{k}
-$$
-- **性质**：
-  1. **反交换律**：$\mathbf{b}\times\mathbf{a} = -(\mathbf{a}\times\mathbf{b})$；自身叉积 $\mathbf{a}\times\mathbf{a} = \mathbf{0}$。
-  2. **双向正交（一等学位做题利器！）**：$\mathbf{a}\times\mathbf{b}$ **同时垂直于 $\mathbf{a}$ 和 $\mathbf{b}$**！当题目（如样卷 Q22d）要求“找第三个向量同时垂直于已知的两个特征向量 $\mathbf{v}_1, \mathbf{v}_2$”时，直接算 $\mathbf{v}_3 = \mathbf{v}_1 \times \mathbf{v}_2$ 秒出答案！
-  3. **几何面积**：$\|\mathbf{a}\times\mathbf{b}\| = \|\mathbf{a}\|\|\mathbf{b}\|\sin\theta =$ 平行四边形面积；**三角形面积** $= \frac{1}{2}\|\mathbf{a}\times\mathbf{b}\|$。
-  4. **混合积（Scalar Triple Product）**：$V_{\text{平行六面体}} = |\mathbf{a}\cdot(\mathbf{b}\times\mathbf{c})|$；三向量共面 $\iff \mathbf{a}\cdot(\mathbf{b}\times\mathbf{c}) = 0$。
-
-#### 3.3 三维空间中的直线与平面（Lines & Planes in $\mathbb{R}^3$ — 手术导航核心）
-1. **直线方程**（过点 $\mathbf{r}_0 = (x_0, y_0, z_0)$，方向向量 $\mathbf{v} = (l, m, n)$）：
-   - 向量式：$\mathbf{r}(t) = \mathbf{r}_0 + t\mathbf{v}$
-   - 笛卡尔对称式：$\frac{x - x_0}{l} = \frac{y - y_0}{m} = \frac{z - z_0}{n} = t$
-2. **平面方程**（过点 $\mathbf{r}_0$，法向量 $\mathbf{n} = (A, B, C)$）：
-   - 点法式 / 向量式：$(\mathbf{r} - \mathbf{r}_0)\cdot\mathbf{n} = 0 \iff \mathbf{r}\cdot\mathbf{n} = d$
-   - 一般笛卡尔式：$Ax + By + Cz = D$（其中 $D = Ax_0 + By_0 + Cz_0$，**直接读出法向量 $\mathbf{n} = (A, B, C)$**！）。
-   - **已知平面上不共线三点 $P, Q, R$ 求平面方程**：取 $\mathbf{n} = \overrightarrow{PQ} \times \overrightarrow{PR}$，再代入点 $P$ 即可！
-3. **点 $P_1(x_1, y_1, z_1)$ 到平面 $Ax + By + Cz + k = 0$（或 $Ax + By + Cz = D$）的最短垂直距离**：
-   $$
-   d = \frac{|Ax_1 + By_1 + Cz_1 - D|}{\sqrt{A^2 + B^2 + C^2}}
-   $$
-4. **探针轨迹与靶平面求交（经典立体定向穿刺题）**：
-   - 将 $\mathbf{r}(t) = (x_0 + lt,\ y_0 + mt,\ z_0 + nt)$ 代入 $Ax + By + Cz = D$ 解出参数 $t^*$：
-     - 若 $\mathbf{n}\cdot\mathbf{v} \neq 0$，唯一交点对应 $t^* = \frac{D - \mathbf{n}\cdot\mathbf{r}_0}{\mathbf{n}\cdot\mathbf{v}}$；穿刺实际走过的路程为 $\|t^* \mathbf{v}\| = |t^*|\sqrt{l^2+m^2+n^2}$（注意 $t^* < 0$ 表示在反向延长线上，正向探针 $t \ge 0$ 无法命中！）。
-     - 若 $\mathbf{n}\cdot\mathbf{v} = 0$，轨迹与平面平行（若 $\mathbf{n}\cdot\mathbf{r}_0 = D$ 则整条线躺在平面内）。
-
----
-
-### Topic 4: Matrices — 线性变换、行列式、逆矩阵与特征值问题
-
-#### 4.1 2D 几何变换矩阵（Geometric Transformations — 样卷 Q7 原题考点！）
-对列向量 $\mathbf{x} = \begin{pmatrix} x \\ y \end{pmatrix}$ 进行线性变换 $\mathbf{x}' = M\mathbf{x}$：
-- **绕原点逆时针旋转 $\theta$ 角（Anticlockwise Rotation）**：
-  $$
-  R(\theta) = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}
-  $$
-  *(顺时针旋转 $\theta$ 即代入 $-\theta$：右上变 $+\sin\theta$，左下变 $-\sin\theta$；若记混，用标准基向量 $\mathbf{e}_1 = (1,0)^T$ 和 $\mathbf{e}_2 = (0,1)^T$ 画图看变换后落到哪，第 1 列就是 $T(\mathbf{e}_1)$，第 2 列就是 $T(\mathbf{e}_2)$，**永远不会错**！)*
-- **常见镜像反射（Reflections）**：
-  - 关于 **$x$ 轴反射**：$\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$；关于 **$y$ 轴反射**：$\begin{pmatrix} -1 & 0 \\ 0 & 1 \end{pmatrix}$；
-  - 关于 **$y = x$ 反射**：$\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$；关于 **$y = -x$ 反射**：$\begin{pmatrix} 0 & -1 \\ -1 & 0 \end{pmatrix}$。
-- **复合变换顺序铁律**：**先执行变换 $A$，再执行变换 $B$** $\implies$ 总变换矩阵为 **$M = BA$**（后做的变换在**左边**！）：
-  $$
-  \mathbf{x}_{\text{final}} = B(A\mathbf{x}) = (BA)\mathbf{x}
-  $$
-
-#### 4.2 行列式、子式（Minor）、代数余子式（Cofactor）与逆矩阵
-1. **$2\times 2$ 矩阵求逆秒杀公式**：
-   $$
-   A = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \implies \det(A) = ad - bc, \qquad A^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix} \quad (\det A \neq 0)
-   $$
-   *(主对角线互换，副对角线变号，除以行列式。做完立刻心算 $AA^{-1} = I$ 验算！)*
-2. **$3\times 3$ 矩阵的 Minor、Cofactor 与 Adjugate 求逆（样卷 Q8 原题考点！）**：
-   - **子式（Minor $M_{ij}$）**：删去第 $i$ 行和第 $j$ 列后剩下的 $2\times 2$ 子矩阵的行列式（**不乘符号因子**！）。
-   - **代数余子式（Cofactor $C_{ij}$）**：带棋盘正负号：
-     $$
-     C_{ij} = (-1)^{i+j} M_{ij}, \qquad \text{符号棋盘} = \begin{pmatrix} + & - & + \\ - & + & - \\ + & - & + \end{pmatrix}
-     $$
-   - **行列式按任意行/列展开**：$\det(A) = \sum_{j=1}^3 a_{ij} C_{ij}$（优先选含 `0` 最多的那一行或那一列展开！）。
-   - **伴随矩阵与逆矩阵**：
-     $$
-     \text{adj}(A) = C^T = \begin{pmatrix} C_{11} & C_{21} & C_{31} \\ C_{12} & C_{22} & C_{32} \\ C_{13} & C_{23} & C_{33} \end{pmatrix}, \qquad A^{-1} = \frac{1}{\det(A)}\text{adj}(A)
-     $$
-3. **线性方程组 $A\mathbf{x} = \mathbf{b}$ 解的存在唯一性**：
-   - $\det(A) \neq 0$（满秩）：**唯一解** $\mathbf{x} = A^{-1}\mathbf{b}$。若 $\det(A) = \varepsilon \approx 0$（病态矩阵 Ill-conditioned），测量微小误差 $\Delta\mathbf{b}$ 会被放大 $1/\varepsilon$ 倍。
-   - $\det(A) = 0$（奇异矩阵 Singular）：消元后出现 $0 = 0$ 则有**无穷多解**（相容 Consistent）；出现 $0 = c \neq 0$ 则**无解**（矛盾 Inconsistent）。
-
-#### 4.3 特征值与特征向量（Eigenvalues & Eigenvectors — 样卷 Q22 15分大题！）
-1. **定义与特征方程推导（标准 3 分答题模板）**：
-   - 由 $A\mathbf{x} = \lambda\mathbf{x}$（其中 $\mathbf{x} \neq \mathbf{0}$），改写为 $A\mathbf{x} = \lambda I\mathbf{x} \implies (A - \lambda I)\mathbf{x} = \mathbf{0}$。
-   - 因为特征向量 $\mathbf{x} \neq \mathbf{0}$，齐次线性方程组有非零解（Non-trivial solution）的充要条件是系数矩阵奇异：
-     $$
-     \det(A - \lambda I) = 0 \quad \text{（特征方程 Characteristic Equation）}
-     $$
-2. **快速自检恒等式（一等学位防错绝招！）**：
-   - 所有特征值之和等于矩阵的**迹（Trace，主对角线元素之和）**：$\sum_{i=1}^n \lambda_i = \text{tr}(A) = \sum_{i=1}^n a_{ii}$。
-   - 所有特征值之积等于矩阵的**行列式**：$\prod_{i=1}^n \lambda_i = \det(A)$。
-   - *每次解出三次特征多项式的根后，花 3 秒钟加一加看是否等于主对角线之和，100% 杜绝解方程算错根！*
-3. **归一化特征向量（Normalised Eigenvector）**：
-   - 对每个 $\lambda_k$，解 $(A - \lambda_k I)\mathbf{x} = \mathbf{0}$ 得到非零基础解向量 $\mathbf{v}_k$，再除以欧氏模长：
-     $$
-     \hat{\mathbf{v}}_k = \pm \frac{\mathbf{v}_k}{\|\mathbf{v}_k\|}
-     $$
-   - 若 $A$ 为**实对称矩阵**（$A^T = A$），不同特征值对应的特征向量**必然相互正交**（$\mathbf{v}_i \cdot \mathbf{v}_j = 0$）；若 $A$ 非对称（如样卷 Q22），不同特征值的特征向量**不一定**互相垂直！
-
----
-
-### Topic 5: Integration — 不定积分、换元、分部积分与有理分式分解
-
-#### 5.1 核心积分公式与黎曼和定义
-- **黎曼和定义定积分（样卷 Q10 原题考点！）**：
-  $$
-  \lim_{\delta x \to 0} \sum_{x=a}^{x=b} f(x)\,\delta x = \int_a^b f(x)\,dx
-  $$
-  *（看清极限是 $\delta x \to 0$ 而不是 $\delta x \to \infty$！）*
-- **高阶常考标准积分**：
-  - $\int \frac{f'(x)}{f(x)}\,dx = \ln|f(x)| + C$（看到分式积分，**第一反应永远先看分子能不能凑成分母的导数**！）
-  - $\int \frac{1}{x^2 + a^2}\,dx = \frac{1}{a}\arctan\left(\frac{x}{a}\right) + C$
-  - $\int \frac{1}{\sqrt{a^2 - x^2}}\,dx = \arcsin\left(\frac{x}{a}\right) + C$
-  - $\int \frac{1}{\sqrt{x^2 \pm a^2}}\,dx = \ln\left|x + \sqrt{x^2 \pm a^2}\right| + C$（即 $\text{arsinh}\frac{x}{a}$ 或 $\text{arcosh}\frac{x}{a}$）
-
-#### 5.2 换元积分（Substitution）与分部积分（Integration by Parts）
-1. **定积分换元铁律**：设 $u = g(x)$，**必须同步替换微元 $du = g'(x)\,dx$ 和上下限 $u(a), u(b)$**！
-   - 例（样卷 Q11）：已知 $\int_0^8 f(u)\,du = 9$，求 $I = \int_0^2 x^2 f(x^3)\,dx$。令 $u = x^3 \implies du = 3x^2\,dx \implies x^2\,dx = \frac{1}{3}du$；当 $x: 0\to 2$ 时 $u: 0\to 8$，故 $I = \frac{1}{3}\int_0^8 f(u)\,du = 3$。
-2. **分部积分与 LIATE 选 $u$ 优先级**：
-   $$
-   \int u\,dv = uv - \int v\,du
-   $$
-   - 选 $u$ 优先级：**L**ogarithmic ($\ln x$) $>$ **I**nverse trig ($\arctan x$) $>$ **A**lgebraic ($x^n$) $>$ **T**rigonometric ($\sin x, \cos x$) $>$ **E**xponential ($e^{kx}$)。
-   - 特例：求 $\int \ln x\,dx$ 或 $\int \arctan x\,dx$ 时，令 $u = \ln x,\ dv = 1\cdot dx$！
-   - 循环分部积分：$\int e^{ax}\cos(bx)\,dx$ 做两次分部积分后移项解方程，得 $\frac{e^{ax}}{a^2+b^2}(a\cos bx + b\sin bx) + C$。
-
-#### 5.3 部分分式分解（Partial Fractions — 样卷 Q24 15分大题！）
-前提：必须是**真分式**（分子次数 $<$ 分母次数；若分子次数 $\ge$ 分母次数，**先做多项式长除法**！）。
-1. **互异一次因式**：$\frac{P(x)}{(x-a)(x-b)} = \frac{A}{x-a} + \frac{B}{x-b}$（可用遮盖法 Cover-up rule 秒求 $A, B$）。
-2. **重根一次因式**：$\frac{P(x)}{(x-a)^2(x-b)} = \frac{A}{x-a} + \frac{B}{(x-a)^2} + \frac{C}{x-b}$。
-3. **不可约二次因式（Irreducible Quadratic，$t^2+pt+q$ 无实根）**：
-   $$
-   \frac{P(t)}{(t-a)(t^2 + pt + q)} = \frac{A}{t-a} + \frac{Bt + C}{t^2 + pt + q}
-   $$
-   - **分子必须设为一次式 $Bt + C$**（绝不能只设常数 $B$！）。
-   - 通分后令 $t = a$ 先秒出 $A$，再代 $t = 0$ 和比较最高次项系数秒出 $B, C$。
-   - 积分 $\int \frac{Bt+C}{(t+\alpha)^2 + \beta^2}\,dt$ 时，把分子拆成 $B(t+\alpha) + (C - B\alpha)$：第一项出 $\frac{B}{2}\ln\big((t+\alpha)^2+\beta^2\big)$，第二项出 $\frac{C-B\alpha}{\beta}\arctan\left(\frac{t+\alpha}{\beta}\right)$！
-
----
-
-### Topic 6: Applications of Integration — 几何物理量与生物信号均值/RMS（Dr. Orini 讲义原版全收录）
-
-以下是 Week 7 `Lecture 6` 与手写精讲 `Worked_examples_final.pdf` 的 **6 大必考积分应用公式**：
-
-| 应用物理/几何量 | 标准积分公式（$a \le x \le b$） | KEATS 讲义真题结论与量纲核查 |
+| Exact English Phrase on Exam Paper | 中文精确审题含义 | Mandatory Mathematical Action (看到这句话立刻做什么) |
 | :--- | :--- | :--- |
-| **1. 旋转体体积（绕 $x$ 轴）** | $V_x = \pi \int_a^b [y(x)]^2\,dx$（空心环垫圈法：$\pi\int_a^b (R_{\text{out}}^2 - R_{\text{in}}^2)\,dx$） | 绕 $y$ 轴：$V_y = \pi\int_c^d [x(y)]^2\,dy$ 或柱壳法 $2\pi\int_a^b x y(x)\,dx$ |
-| **2. 平面曲线弧长（Arc Length）** | $L = \int_a^b \sqrt{1 + \left(\frac{dy}{dx}\right)^2}\,dx$ | 讲义 Ex 3：$y=3x+2\ (1\le x\le 5) \implies L = 4\sqrt{10} \approx 12.65$ |
-| **3. 旋转曲面侧面积（Surface of Revolution）** | $A_s = \int_a^b 2\pi y(x)\sqrt{1 + \left(\frac{dy}{dx}\right)^2}\,dx$ | 讲义 Ex 4：$y=x^3\ (0\le x\le 4)$，换元 $u=1+9x^4 \implies \frac{\pi}{27}(2305^{3/2}-1)$ |
-| **4. 均匀薄板质心（Centre of Mass / Centroid）** | 总质量 $M = m\int_a^b h(x)\,dx$；$\bar{x} = \frac{M_y}{M} = \frac{\int_a^b x\cdot m h(x)\,dx}{M}$ | 讲义 Ex 1：对称三角形 $y=\pm 3x\ (0\le x\le 1) \implies (\bar{x}, \bar{y}) = (\frac{2}{3}, 0)$ |
-| **5. 转动惯量（Moment of Inertia）** | $I_y = \int x^2\,dm$（条带微元质量 $dm = m\cdot h(x)\,dx$，乘以到转轴距离平方 $x^2$） | 讲义 Ex 2：边长 $b$ 正方形薄板绕中心 $y$ 轴 $I_y = \frac{mb^4}{12} = \frac{Mb^2}{12}$ |
-| **6. 信号均值与均方根（Mean & RMS）** | $\text{Mean} = \frac{1}{b-a}\int_a^b f(t)\,dt$，$\quad \text{RMS} = \sqrt{\frac{1}{b-a}\int_a^b [f(t)]^2\,dt}$ | 讲义 Ex 5：$f(t)=t^2\ (1\le t\le 3) \implies \text{Mean}=\frac{13}{3},\ \text{RMS}=\sqrt{24.2}\approx 4.92$ |
+| **`Differentiate from first principles`** | **从第一性原理（导数极限定义）求导** | **严禁直接套求导公式（0 分）**！必须写 $f'(x) = \lim_{h\to 0}\frac{f(x+h) - f(x)}{h}$ 并化简消去分母 $h$ |
+| **`Find dy/dx by implicit differentiation`** | **用隐函数求导法求 $\frac{dy}{dx}$** | 方程两边对 $x$ 逐项求导，凡对 $y$ 的函数求导必乘链式因子 $\frac{dy}{dx}$，最后移项解出 $\frac{dy}{dx}$ |
+| **`Show that ...` / `Prove that ...`** | **证明 / 推导得出给定的目标式** | 目标结果已印在卷面上：**绝对不能跳步**！每一步代数变形都要写清依据；即使做不出本问，下一问**可直接引用这个现成结论拿满分**！ |
+| **`Hence, find ...` vs `Hence, or otherwise`** | **由此（必须用上一问结论！） vs 由此或用其他方法** | 单独 **`Hence`** 强制要求直接代入上一问刚证出的公式（往往只需 2 行就能秒出！若重头硬算费时且可能扣方法分） |
+| **`Find the stationary points and determine their nature`** | **求驻点坐标并判定其极值性质** | ① 令一阶导/梯度为零解出点坐标；② 用二阶导 $f''$ 或二元 Hessian $D = f_{xx}f_{yy} - f_{xy}^2$ 明确写出英文结论 **`local minimum` / `local maximum` / `saddle point`** |
+| **`Anticlockwise` (`Counterclockwise`) vs `Clockwise`** | **逆时针旋转（正角 $+\theta$） vs 顺时针旋转（负角 $-\theta$）** | 先执行变换 $A$ 后执行 `followed by` 变换 $B$ $\implies$ 矩阵必须**从右向左左乘** $\mathbf{v}' = B(A\mathbf{v})$！ |
+| **`Minor` vs `Cofactor` vs `Adjugate` (`Adjoint`)** | **子式（无正负号！） vs 代数余子式（带 $(-1)^{i+j}$） vs 伴随矩阵** | 问 **`Minor at row i, column j`** 只算删去第 $i$ 行第 $j$ 列后的 $2\times 2$ 行列式 $M_{ij}$；问 **`Cofactor`** 才算 $C_{ij} = (-1)^{i+j}M_{ij}$；伴随阵 $\text{adj}(A) = C^T$ |
+| **`Find the normalised eigenvector associated with the smallest/largest eigenvalue`** | **求对应最小/最大特征值的归一化（单位）特征向量** | 解出 $(A - \lambda I)\mathbf{v} = \mathbf{0}$ 的非零向量后，**最后一步必须除以模长 $\|\mathbf{v}\| = \sqrt{v_1^2+v_2^2+v_3^2}$**！ |
+| **`Express in partial fractions`** | **做部分分式分解** | 先查分子次数 $<$ 分母次数；不可约二次因式 $(t^2+pt+q)$ 分子必须设成一次式 **$Bt + C$** |
+| **`Mean value` vs `Root-mean-square (RMS) value`** | **函数区间平均值 vs 均方根值** | Mean $= \frac{1}{b-a}\int_a^b f(t)\,dt$；RMS $= \sqrt{\frac{1}{b-a}\int_a^b [f(t)]^2\,dt}$ |
+| **`Modulus` & `Principal argument` (`in radians`)** | **复数的模 $r = |z|$ 与主幅角 $\theta = \arg(z) \in (-\pi, \pi]$（弧度制）** | 必画 `Argand diagram` 标象限！第二象限（$x<0, y>0$）主幅角是 $\pi - \arctan(|y|/|x|)$ |
+| **`Maclaurin series` vs `Taylor series about x = a`** | **麦克劳林级数（在 $x=0$ 展开） vs 在 $x=a$ 处的泰勒级数** | `up to and including the term in x⁴` 意为“展开到含 $x^4$ 项为止（包含 $x^4$ 项）” |
+| **`General solution` vs `Particular solution` (`IVP`)** | **通解（保留任意积分常数 $C$） vs 特解（代入初值定出 $C$ 的具体数值）** | `Dependent variable` = 因变量（分子被求导的量）；`Independent variable` = 自变量（分母求导对谁） |
+| **`Asymptotic value` / `Steady-state value`** | **当 $t \to \infty$ 时的渐近值 / 稳态值** | 令指数衰减项 $e^{-kt} \to 0$（需注明 $k > 0$）或令稳态导数 $\frac{dy}{dt} = 0$ |
 
-- **工程快记结论**：正弦交流电或生物电信号 $v(t) = V_0\sin(\omega t)$ 在整周期 $[0, T]$ 上：**均值 $\bar{v} = 0$**，而 **均方根 $v_{\text{rms}} = \frac{V_0}{\sqrt{2}} \approx 0.707 V_0$**（因为 $\sin^2$ 的整周期平均值为 $1/2$！）。
-
----
-
-### Topic 7: Complex Numbers — 复数三种形式、象限幅角、棣莫弗定理与单位根
-
-#### 7.1 三种表示法与四象限主幅角表
-$$
-z = x + iy = r(\cos\theta + i\sin\theta) = r e^{i\theta}, \qquad r = |z| = \sqrt{x^2 + y^2}, \qquad z^* = x - iy = r e^{-i\theta}
-$$
-- **复数除法**：分子分母同乘分母共轭 $\frac{z_1}{z_2} = \frac{z_1 z_2^*}{|z_2|^2}$（分母瞬间变为实数 $x_2^2 + y_2^2$！）。
-- **主幅角 $\theta = \arg(z) \in (-\pi, \pi]$ 四象限零失误对照表**（设锐角 $\alpha = \arctan\frac{|y|}{|x|} \in (0, \frac{\pi}{2})$）：
-  - **第一象限**（$x>0, y>0$）：$\theta = +\alpha$
-  - **第二象限**（$x<0, y>0$，如 $z = -1 + \sqrt{3}i$）：**$\theta = \pi - \alpha$**（样卷 Q13：$\alpha = \pi/3 \implies \theta = 2\pi/3$！）
-  - **第三象限**（$x<0, y<0$，如 $z = -1 - i$）：**$\theta = -(\pi - \alpha) = \alpha - \pi$**（此处为 $-3\pi/4$）
-  - **第四象限**（$x>0, y<0$）：$\theta = -\alpha$
-  - **坐标轴上**：正实轴 $0$，正虚轴 $+\pi/2$，**负实轴 $+\pi$**，负虚轴 $-\pi/2$。
-
-#### 7.2 极坐标乘除、De Moivre 定理与复数开 $n$ 次方根
-- **指数式乘除**：$z_1 z_2 = r_1 r_2 e^{i(\theta_1 + \theta_2)}$，$\quad \frac{z_1}{z_2} = \frac{r_1}{r_2} e^{i(\theta_1 - \theta_2)}$（模相乘除，相位相加减；*注：样卷 Q12 印刷中把 $e^{i\theta}$ 简写漏了 $i$ 印成 $4\exp(-\pi/4)$，考场看到此类指数形式复数直接把指数相加 $-\pi/4 + \pi/2 = \pi/4$，模相乘 $4\times 3 = 12$ 即可*）。
-- **De Moivre 定理**：$(\cos\theta + i\sin\theta)^n = \cos(n\theta) + i\sin(n\theta)$。
-- **求 $z^n = w = r e^{i\theta}$ 的全部 $n$ 个复根（必加 $2\pi k$！）**：
-  $$
-  z_k = r^{1/n} \exp\left(i\,\frac{\theta + 2\pi k}{n}\right), \qquad k = 0, 1, 2, \dots, n-1
-  $$
-  在 Argand 平面上，这 $n$ 个根均匀分布在半径为 $r^{1/n}$ 的圆周上，相邻两根夹角为 $\frac{2\pi}{n}$，所有 $n$ 个单位根之和恒为 $0$。
-- **欧拉反解三角函数**：$\cos\theta = \frac{e^{i\theta} + e^{-i\theta}}{2}$，$\quad \sin\theta = \frac{e^{i\theta} - e^{-i\theta}}{2i}$。
+### 0.2 Six Copy-Ready English Proof Sentences for Written `SAQ` Full Marks (大题英文标准得分句模板)
+在答卷纸上直接套用以下 6 句地道英文数学表述，考官一眼判定为 **First-Class 严谨推导**：
+1. *特征方程推导（Q22a 模板）*：
+   > `"For a non-zero eigenvector"` $\mathbf{x} \neq \mathbf{0}$, $A\mathbf{x} = \lambda\mathbf{x} \implies (A - \lambda I)\mathbf{x} = \mathbf{0}$. `"For non-trivial solutions to exist, the matrix"` $(A - \lambda I)$ `"must be singular, hence"` $\det(A - \lambda I) = 0$.
+2. *二元驻点与 Hessian 分类（Q21b 模板）*：
+   > `"At stationary points,"` $\frac{\partial\phi}{\partial x} = 0$ `"and"` $\frac{\partial\phi}{\partial y} = 0$. `"Evaluating the Hessian discriminant"` $D = \phi_{xx}\phi_{yy} - (\phi_{xy})^2$: `"since"` $D < 0$, `"the stationary point"` $(x_0, y_0)$ `"is a saddle point."` *(若 $D > 0, \phi_{xx} > 0$: `"is a local minimum"`; 若 $D > 0, \phi_{xx} < 0$: `"is a local maximum"`)*
+3. *一阶线性 ODE 积分因子（Q23a 模板）*：
+   > `"Writing the first-order linear ODE in standard form"` $\frac{dy}{dt} + P(t)y = Q(t)$, `"the integrating factor is"` $\mu(t) = \exp\left(\int P(t)\,dt\right)$. `"Multiplying both sides by"` $\mu(t)$ `"yields"` $\frac{d}{dt}[\mu(t)y] = \mu(t)Q(t)$.
+4. *周期函数积分消去导数项（Q23b 模板）*：
+   > `"Since"` $P(t)$ `"is periodic with period"` $T$, $P(T) = P(0)$, `"so"` $\int_0^T \frac{dP}{dt}\,dt = P(T) - P(0) = 0$.
+5. *渐近指数衰减说明（Q23c 模板）*：
+   > `"Since"` $R > 0$ `"and"` $C > 0$, `"as"` $t \to \infty$, $e^{-t/(RC)} \to 0$; `"therefore"` $P(t)$ `"decays exponentially towards the asymptotic value"` $P_{\text{out}}$.
+6. *Casio fx-83 / fx-85 闭卷极速核验三招*：
+   - **复数象限防错**：按 `SHIFT` + `+` (`Pol(`) 输入 `Pol(-1, √3)` 直接读出 $r = 2,\ \theta = 120^\circ = \frac{2\pi}{3}$；
+   - **极限数值逼近**：切 `RAD` 弧度制，代 $x = 0.0005$ 秒验 $0/0$ 极限，代 $x = 50$ 秒验 $x \to +\infty$ 极限；
+   - **部分分式系数防错**：求出 $A, B, C$ 后随便代 $t = 1$ 算原分式与拆分式数值是否相等，花 8 秒钟保住后面 8 分积分不白算！
 
 ---
 
-### Topic 8: Sequences & Series — 数列求和、二项式定理与 Taylor / Maclaurin 级数
+## Topic 1: Introduction — Algebra, Functions, Exponentials, Logarithms & Trigonometry
 
-#### 8.1 求和公式与等差/等比级数（Week 9 `L8_Sequences_and_Series.pdf`）
-- **自然数幂和**：$\sum_{k=1}^n k = \frac{n(n+1)}{2}$，$\quad \sum_{k=1}^n k^2 = \frac{n(n+1)(2n+1)}{6}$，$\quad \sum_{k=1}^n k^3 = \left[\frac{n(n+1)}{2}\right]^2$。
-- **等差数列（AP）**：$a_n = a + (n-1)d$，$\quad S_n = \frac{n}{2}[2a + (n-1)d] = \frac{n}{2}(a_1 + a_n)$。
-- **等比数列（GP）**：前 $N$ 项和 $S_N = a\frac{1 - r^N}{1 - r}\ (r\neq 1)$；无穷等比级数和 $S_\infty = \frac{a}{1 - r}\ (|r| < 1)$。
+### 1.1 Essential Bilingual Vocabulary (第一章核心中英术语对照)
+- **`Domain` (定义域)** vs **`Range` / `Codomain` (值域)** · **`Injective` / `One-to-one` (单射)** · **`Monotonic increasing / decreasing` (单调递增/递减)** · **`Inverse function` $f^{-1}(x)$ (反函数，注意 $f^{-1}(x) \neq \frac{1}{f(x)}$ [`Reciprocal` 倒数]！)**
+- **`Polynomial` (多项式)** · **`Rational function` (有理分式函数)** · **`Asymptote` (`Horizontal / Vertical asymptote` 水平/垂直渐近线)**
+- **`Natural logarithm` $\ln x = \log_e x$ (自然对数)** · **`Common logarithm` $\log_{10} x$ (常用对数)** · **`Exponential growth / decay` (指数增长/衰减)** · **`Half-life` $T_{1/2} = \frac{\ln 2}{k}$ (半衰期)** · **`Time constant` $\tau = \frac{1}{k}$ (时间常数，衰减至初值的 $e^{-1} \approx 36.8\%$)**
 
-#### 8.2 广义二项式定理（Generalised Binomial Theorem）
-对任意实指数 $\alpha \in \mathbb{R}$（包括负数和分数，要求 $|x| < 1$）：
-$$
-(1 + x)^\alpha = 1 + \alpha x + \frac{\alpha(\alpha - 1)}{2!}x^2 + \frac{\alpha(\alpha - 1)(\alpha - 2)}{3!}x^3 + \cdots
-$$
-- 若为 $(a + bx)^\alpha$，**必须先提出 $a^\alpha$ 化为 $1 + u$ 的标准形式**：$(a + bx)^\alpha = a^\alpha \left(1 + \frac{b}{a}x\right)^\alpha$，收敛域为 $\left|\frac{b}{a}x\right| < 1 \iff |x| < \frac{|a|}{|b|}$！
-
-#### 8.3 五大黄金 Maclaurin 级数（$x=0$ 处展开 — 闭卷必背！）
-1. $e^x = \sum_{n=0}^\infty \frac{x^n}{n!} = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \cdots \quad (\forall x \in \mathbb{R})$
-   - *复合代换秒杀（样卷 Q16）*：将 $x$ 换为 $x^2$，立即得 $e^{x^2} = 1 + \frac{x^2}{1!} + \frac{x^4}{2!} + \frac{x^6}{3!} + \cdots$！
-2. $\sin x = \sum_{n=0}^\infty (-1)^n \frac{x^{2n+1}}{(2n+1)!} = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \cdots \quad (\forall x \in \mathbb{R} \text{，奇函数只含奇次幂})$
-3. $\cos x = \sum_{n=0}^\infty (-1)^n \frac{x^{2n}}{(2n)!} = 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \cdots \quad (\forall x \in \mathbb{R} \text{，偶函数只含偶次幂})$
-4. $\ln(1 + x) = \sum_{n=1}^\infty (-1)^{n-1}\frac{x^n}{n} = x - \frac{x^2}{2} + \frac{x^3}{3} - \frac{x^4}{4} + \cdots \quad (-1 < x \le 1 \text{，注意分母无阶乘！})$
-5. $\frac{1}{1 - x} = \sum_{n=0}^\infty x^n = 1 + x + x^2 + x^3 + \cdots \quad (|x| < 1)$
-- **一般点 $x=a$ 处的 Taylor 级数**：$f(x) = \sum_{n=0}^\infty \frac{f^{(n)}(a)}{n!}(x - a)^n$。
-- **比值审敛法（Ratio Test）**：$L = \lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|$，$L < 1$ 绝对收敛，$L > 1$ 发散，$L = 1$ 需单独检验端点。
-
----
-
-### Topic 9: Differential Equations — 一阶常微分方程、欧拉数值法与心血管 Windkessel 模型
-
-#### 9.1 基本概念（样卷 Q18 原题考点！）
-- **阶（Order）**：方程中出现的**最高阶导数**的阶数（如 $\frac{d^4 x}{dy^4}$ 为四阶 ODE）。
-- **因变量 vs 自变量辨析**：若题目指定 **“$x$ as dependent variable, $y$ as independent variable”**，则导数是 $\frac{dx}{dy}, \frac{d^2 x}{dy^2}, \dots, \frac{d^4 x}{dy^4}$！正规隐式/显式四阶一般形式写作 $\frac{d^4 x}{dy^4} + f\left(x, y, \frac{dx}{dy}, \frac{d^2 x}{dy^2}, \frac{d^3 x}{dy^3}\right) = 0$（函数 $f$ 内部不再重复包含已移出的最高阶 $\frac{d^4 x}{dy^4}$，且括号末尾绝不能有语法错误的逗号！）。
-
-#### 9.2 四类必考 ODE 求解模板（含 Week 10 `Tutorial 9` 伯努利与二阶振子）
-1. **可分离变量（Separable ODE）**：$\frac{dy}{dx} = g(x)h(y) \implies \int \frac{dy}{h(y)} = \int g(x)\,dx + C$。
-2. **一阶线性 ODE 与积分因子法（Integrating Factor — 必考大题核心！）**：
-   - 标准形式：$\frac{dy}{dx} + P(x)y = Q(x)$（**第一步必须把 $\frac{dy}{dx}$ 前面的系数除成 $1$！**）
-   - 积分因子：$\mu(x) = \exp\left(\int P(x)\,dx\right)$（此处指数积分不加常数）
-   - 两边同乘 $\mu(x)$ 后，左边**必然坍缩为乘积导数** $\frac{d}{dx}[\mu(x)y] = \mu(x)Q(x)$（做题时顺手对 $\mu y$ 求导验算，防止 $\mu$ 正负号算错！）。
-   - 通解公式：
-     $$
-     y(x) = \frac{1}{\mu(x)}\left(\int \mu(x)Q(x)\,dx + C\right)
-     $$
-3. **伯努利方程（Bernoulli Equation — `Tutorial 9` Q4 & Q6c！）**：
-   - 形式：$\frac{dy}{dx} + P(x)y = Q(x)y^n\ (n \neq 0, 1)$。
-   - **标准变量代换**：令 **$z = y^{1-n}$**，则 $\frac{dz}{dx} = (1-n)y^{-n}\frac{dy}{dx}$。原方程两边同乘 $(1-n)y^{-n}$，瞬间化为关于 $z(x)$ 的一阶线性方程：
-     $$
-     \frac{dz}{dx} + (1-n)P(x)z = (1-n)Q(x)
-     $$
-4. **欧拉数值方法（Euler's Method — Week 10 `Eulers_Method.pdf`）**：
-   - 初值问题 $y' = f(x, y),\ y(x_0) = y_0$，步长 $h = \frac{x_{\text{end}} - x_0}{N}$：
-     $$
-     x_{n+1} = x_n + h, \qquad y_{n+1} = y_n + h\,f(x_n, y_n)
-     $$
-   - 考场制表规范：画 4 列 `$n$ | $x_n$ | $y_n$ | $f(x_n, y_n)$`，每步保留 6 位有效数字，最后按题目要求四舍五入。
-   - 几何意义：用点 $(x_n, y_n)$ 处的切线斜率向前线性外推一步；当 $f$ 不含 $y$（即 $y'=f(x),\ y(a)=0$）时，$y_n = h\sum_{i=0}^{n-1} f(a+ih)$ 恰好退化为定积分的**复合左矩形法则（Composite Left Rectangle Rule）**（`Tutorial 9` Q7 原题证明！）。
-5. **二阶常系数齐次线性 ODE** $ay'' + by' + cy = 0$：
-   - 特征方程 $ar^2 + br + c = 0$：
-     - 两不等实根 $r_1 \neq r_2$：$y = C_1 e^{r_1 t} + C_2 e^{r_2 t}$
-     - 重实根 $r_1 = r_2 = r$：$y = (C_1 + C_2 t)e^{rt}$
-     - 共轭复根 $\alpha \pm i\omega$：$y = e^{\alpha t}(A\cos\omega t + B\sin\omega t)$（特例：简谐振子 $\ddot{x} + \omega^2 x = 0 \implies x = A\cos\omega t + B\sin\omega t$）。
-
----
-
-### Topic 10: Functions of Multiple Variables — 偏导、梯度、Hessian 极值与二重积分
-
-#### 10.1 一阶、二阶偏导数与全微分误差传播
-- 对 $x$ 求偏导 $\frac{\partial z}{\partial x}$ 时，将 $y$ 视为**常数**；混合偏导在光滑条件下满足 Clairaut 对称性 $\frac{\partial^2 z}{\partial x\partial y} = \frac{\partial^2 z}{\partial y\partial x}$（可先对 $y$ 求导再对 $x$ 求导做双向验算！注意乘积法则：对 $y$ 求导后若出现 $x\cos(4xy)$，再对 $x$ 求导时**必须用乘积法则**！）。
-- **全微分与对数相对误差敏感度**（Poiseuille 血管流量 $Q = C \frac{r^4 \Delta p}{L}$）：
-  $$
-  \ln Q = \ln C + 4\ln r + \ln(\Delta p) - \ln L \implies \frac{dQ}{Q} \approx 4\frac{dr}{r} + \frac{d(\Delta p)}{\Delta p} - \frac{dL}{L}
-  $$
-  最坏情况相对误差上界：$\left|\frac{\Delta Q}{Q}\right|_{\max} \approx 4\left|\frac{\Delta r}{r}\right| + \left|\frac{\Delta(\Delta p)}{\Delta p}\right| + \left|\frac{\Delta L}{L}\right|$（半径 $r$ 权重为 4 倍，是测量控制最关键变量）。
-
-#### 10.2 梯度向量、驻点与 Hessian 二阶判别式（样卷 Q21 15分大题！）
-1. **梯度向量（Gradient）**：$\nabla\phi(x, y) = \begin{pmatrix} \frac{\partial\phi}{\partial x} \\ \frac{\partial\phi}{\partial y} \end{pmatrix}$，指向函数增长最快的方向，模长 $\|\nabla\phi\| = \sqrt{\phi_x^2 + \phi_y^2}$ 为最大变化率，沿单位向量 $\hat{\mathbf{u}}$ 的方向导数为 $D_{\hat{\mathbf{u}}}\phi = \nabla\phi \cdot \hat{\mathbf{u}}$。
-   - **在驻点（Stationary Point）处**：$\phi_x = 0$ 且 $\phi_y = 0 \implies \nabla\phi = \mathbf{0}$，模长必为 $0$，方向未定义（Undefined）！
-2. **Hessian 行列式分类二元驻点 $(x_0, y_0)$**：
+### 1.2 Algebraic Manipulation, Completing the Square & Domain Restrictions
+1. **Quadratic Formula & Discriminant (`判别式`)**：
+   对 $ax^2 + bx + c = 0\ (a \neq 0)$，配方（**`Completing the square`**，Topic 5 积分与圆锥曲线核心基本功！）：
    $$
-   H(x,y) = \begin{pmatrix} \phi_{xx} & \phi_{xy} \\ \phi_{yx} & \phi_{yy} \end{pmatrix}, \qquad D = \det(H) = \phi_{xx}\phi_{yy} - (\phi_{xy})^2
+   ax^2 + bx + c = a\left[\left(x + \frac{b}{2a}\right)^2 - \frac{b^2 - 4ac}{4a^2}\right], \qquad x = \frac{-b \pm \sqrt{\Delta}}{2a}\quad (\Delta = b^2 - 4ac)
    $$
-   - $D > 0$ 且 $\phi_{xx} > 0 \implies$ **Local Minimum（局部极小值）**
-   - $D > 0$ 且 $\phi_{xx} < 0 \implies$ **Local Maximum（局部极大值）**
-   - **$D < 0 \implies$ Saddle Point（鞍点）**
-   - $D = 0 \implies$ 判别法无结论（Inconclusive），需直接考察增量 $\Delta\phi$ 符号。
+   - $\Delta > 0$: **Two distinct real roots** (两个不相等实根)；$\Delta = 0$: **One repeated real root** (重实根)；$\Delta < 0$: **Two complex conjugate roots** (一对共轭复根，在实数域内为**不可约二次式 `Irreducible quadratic`**！)。
+2. **Domain & Inverse Calibration Curves in Biomedical Sensors**：
+   - 三大实数定义域铁律：① 分母 `Denominator` $\neq 0$；② 偶次根号内 `Even root radicand` $\ge 0$；③ 对数真数 `Logarithm argument` **严格 $> 0$**（$\ln 0$ 无定义，$\lim_{x\to 0^+}\ln x = -\infty$！）。
+   - **求反函数 $f^{-1}(x)$ 三步法**：写出 $y = f(x)$（注明 $x$ 的单调定义域与 $y$ 的值域） $\to$ 代数反解出 $x = g(y)$（若开平方出现 $\pm\sqrt{\cdot}$，**必须根据原函数定义域在对称轴左侧还是右侧选定唯一正号或负号**！） $\to$ 互换符号写 $f^{-1}(x) = g(x)$，此时**原函数的值域自动成为反函数的定义域**！
 
-#### 10.3 二重积分（Double Integrals — 直角坐标与极坐标）
-- **矩形区域累次积分（Fubini 定理）**：$\int_{y=c}^{d}\left[\int_{x=a}^{b} f(x,y)\,dx\right]dy$。内层对 $x$ 积分时把 $y$ 当常数，代入 $x=a\to b$ 消去 $x$ 后，外层再对 $y$ 积分。
-- **可分离被积函数提速技巧**：若积分域为矩形 $[a,b]\times[c,d]$ 且 $f(x,y) = g(x)h(y)$，可直接拆成两个一重积分之积：$\left(\int_a^b g(x)\,dx\right)\left(\int_c^d h(y)\,dy\right)$！（如样卷 Q20：$\int_0^\pi \int_2^4 r^2\sin\theta\,dr\,d\theta = \left(\int_0^\pi \sin\theta\,d\theta\right)\left(\int_2^4 r^2\,dr\right)$！）
+### 1.3 Laws of Exponentials, Logarithms & Limits at Infinity (指对数铁律与无穷极限)
+1. **Index & Logarithm Laws ($a, b, x, y > 0$)**：
+   $$
+   a^m a^n = a^{m+n}, \qquad \frac{a^m}{a^n} = a^{m-n}, \qquad (a^m)^n = a^{mn}, \qquad a^{-n} = \frac{1}{a^n}, \qquad a^{p/q} = \sqrt[q]{a^p}
+   $$
+   $$
+   \ln(xy) = \ln x + \ln y, \qquad \ln\left(\frac{x}{y}\right) = \ln x - \ln y, \qquad \ln(x^r) = r\ln x, \qquad \log_a x = \frac{\ln x}{\ln a}
+   $$
+   - **高频代数死穴警示**：$\ln(x + y)$ **绝不能拆开**（$\ln(x+y) \neq \ln x + \ln y$）！$(\ln x)^2 \neq 2\ln x$（只有 $\ln(x^2) = 2\ln|x|$）！
+2. **Hierarchy of Growth Rates as $x \to +\infty$ (无穷大增长阶梯速判法)**：
+   $$
+   \ln x \ll x^p\ (p>0) \ll e^{kx}\ (k>0) \ll e^{x^2}
+   $$
+   - 求分式极限 $\lim_{x\to +\infty}\frac{P(x)}{Q(x)}$：**分子分母同时除以分母中增长最快的项**！
+   - **Worked English Example 1.1**：*Evaluate (i) $\lim_{x\to +\infty}\frac{3e^{2x} + 5e^x - 1}{6e^{2x} - 9}$ and (ii) $\lim_{x\to -\infty}\frac{3e^{2x} + 5e^x - 1}{6e^{2x} - 9}$.*
+     - *Solution*: (i) As $x \to +\infty$, $e^{2x}$ dominates. Dividing numerator and denominator by $e^{2x}$ gives $\lim_{x\to +\infty}\frac{3 + 5e^{-x} - e^{-2x}}{6 - 9e^{-2x}} = \frac{3 + 0 - 0}{6 - 0} = \frac{1}{2}$.
+     - (ii) **Watch the negative infinity trap!** As $x \to -\infty$, $e^{2x} \to 0$ and $e^x \to 0$ directly! Substituting the limit gives $\frac{0 + 0 - 1}{0 - 9} = +\frac{1}{9}$!
 
----
-
-## 3. KEATS 官方样卷（`Exam_paper_example.pdf`）全卷逐题满分解析
-
-> 以下完整覆盖 KEATS `Period 1 Assessment 2026-2027` 官方发布的 `Exam paper example` 全部 **20 道选择题（Part A）** 与 **4 道综合大题（Part B & Part C）**，严格按 KCL 给分点书写。
-
-### Part A: 20 MCQs 满分速解（40 Marks）
-
-1. **Q1**: $\lim_{x\to +\infty}\frac{e^x + 3}{10e^x + 5}$
-   - **解析**：分子分母同除 $e^x$ 得 $\frac{1 + 3e^{-x}}{10 + 5e^{-x}} \to \frac{1 + 0}{10 + 0} = \frac{1}{10}$。 $\implies$ **选 b (`1/10`)**。
-2. **Q2**: 化简 $\frac{2}{3}\ln\frac{a^2 b}{c^2} + \frac{3}{2}\ln\frac{c}{ab} - \frac{1}{2}\ln(ab)$
-   - **解析**：分别统计 $a, b, c$ 的指数：
-     - $a$: $\frac{2}{3}(2) + \frac{3}{2}(-1) - \frac{1}{2}(1) = \frac{4}{3} - 2 = -\frac{2}{3}$
-     - $b$: $\frac{2}{3}(1) + \frac{3}{2}(-1) - \frac{1}{2}(1) = \frac{2}{3} - 2 = -\frac{4}{3}$
-     - $c$: $\frac{2}{3}(-2) + \frac{3}{2}(1) = -\frac{4}{3} + \frac{3}{2} = +\frac{1}{6}$
-     合并为 $\ln\left(\frac{c^{1/6}}{a^{2/3}b^{4/3}}\right)$。 $\implies$ **选 b**。
-3. **Q3**: 已知 $y^3 + 2x = x^4 - 3y$，求 $\frac{dy}{dx}$
-   - **解析**：两边对 $x$ 隐函数求导：$3y^2\frac{dy}{dx} + 2 = 4x^3 - 3\frac{dy}{dx} \implies (3y^2 + 3)\frac{dy}{dx} = 4x^3 - 2 \implies \frac{dy}{dx} = \frac{4x^3 - 2}{3(y^2 + 1)}$。 $\implies$ **选 d**。
-4. **Q4**: 曲线 $x^3 + y^3 = 3$ 在点 $(1, 1)$ 处的切线斜率
-   - **解析**：$3x^2 + 3y^2\frac{dy}{dx} = 0 \implies \frac{dy}{dx} = -\frac{x^2}{y^2}$。代入 $(1,1)$ 得 $-1$。 $\implies$ **选 c (`-1`)**。
-5. **Q5**: 向量 $\mathbf{r} = 3\mathbf{i} + 2\mathbf{j} + 4\mathbf{k}$ 的模长
-   - **解析**：$\|\mathbf{r}\| = \sqrt{3^2 + 2^2 + 4^2} = \sqrt{9 + 4 + 16} = \sqrt{29} \approx 5.385$（注意选项 b 是未开方的 `29`，典型陷阱！）。 $\implies$ **选 c (`5.385`)**。
-6. **Q6**: $\mathbf{r}_1 = 2\mathbf{i} - \mathbf{k} = (2, 0, -1)$ 与 $\mathbf{r}_2 = -\mathbf{i} + 4\mathbf{j} - 2\mathbf{k} = (-1, 4, -2)$ 的夹角
-   - **解析**：算点积 $\mathbf{r}_1\cdot\mathbf{r}_2 = 2(-1) + 0(4) + (-1)(-2) = -2 + 0 + 2 = 0 \implies$ 两向量正交！ $\implies$ **选 a (`90 degrees`)**。
-7. **Q7**: 点 $(1, 2)$ 先逆时针旋转 $45^\circ$，再关于 $x$ 轴反射
-   - **解析**：第一步旋转：$R(45^\circ)\begin{pmatrix}1\\2\end{pmatrix} = \frac{\sqrt{2}}{2}\begin{pmatrix}1 & -1 \\ 1 & 1\end{pmatrix}\begin{pmatrix}1\\2\end{pmatrix} = \frac{\sqrt{2}}{2}\begin{pmatrix}-1\\3\end{pmatrix} \approx (-0.707, 2.121)$。第二步关于 $x$ 轴反射（$y \to -y$）：$(-0.707, -2.121)$。 $\implies$ **选 d**。
-8. **Q8**: 矩阵 $\begin{pmatrix} 1 & 3 & -2 \\ 6 & 2 & 3 \\ -2 & -1 & 0 \end{pmatrix}$ 在第 3 行第 2 列（row 3, col 2）的 **Minor（子式）**
-   - **解析**：删去第 3 行与第 2 列，剩下 $\begin{pmatrix} 1 & -2 \\ 6 & 3 \end{pmatrix}$，其行列式 $M_{32} = (1)(3) - (-2)(6) = 3 + 12 = 15$（注意问的是 **Minor** 而非 Cofactor，不乘 $(-1)^{3+2}$！）。 $\implies$ **选 d (`15`)**。
-9. **Q9**: 求 $\int \frac{1}{\sqrt{x(x+1)}}\,dx$
-   - **解析**：令 $u = \sqrt{x}\ (x = u^2, dx = 2u\,du)$，则 $\int \frac{2u\,du}{u\sqrt{u^2+1}} = 2\int \frac{du}{\sqrt{u^2+1}} = 2\ln\left(u + \sqrt{u^2+1}\right) + C = 2\ln\left(\sqrt{x} + \sqrt{x+1}\right) + C$。（也可直接对选项求导验算！）。 $\implies$ **选 b**。
-10. **Q10**: 哪个黎曼和极限式正确？
-    - **解析**：$\lim_{\delta\theta\to 0}\sum_{\theta=0}^{\theta=\pi}\sin(\theta)\,\delta\theta = \int_0^\pi \sin\theta\,d\theta = [-\cos\theta]_0^\pi = -(-1) - (-1) = 2$。 $\implies$ **选 a**。
-11. **Q11**: 若 $\int_0^8 f(x)\,dx = 9$，求 $\int_0^2 x^2 f(x^3)\,dx$
-    - **解析**：换元 $u = x^3, du = 3x^2\,dx$，上下限 $0\to 8$，原式 $= \frac{1}{3}\int_0^8 f(u)\,du = \frac{9}{3} = 3$。 $\implies$ **选 b (`3`)**。
-12. **Q12**: 指数形式复数 $z_1 = 4\exp(-i\pi/4)$ 与 $z_2 = 3\exp(i\pi/2)$ 相乘（原卷简写为 `exp(-π/4)`）
-    - **解析**：模相乘 $4\times 3 = 12$，相位相加 $-\frac{\pi}{4} + \frac{\pi}{2} = +\frac{\pi}{4}$。 $\implies$ **选 b (`12 exp(π/4)`)**。
-13. **Q13**: $z = -1 + \sqrt{3}i$ 的主幅角 $\arg(z)$
-    - **解析**：位于第二象限（$x=-1<0, y=\sqrt{3}>0$），参考锐角 $\arctan(\sqrt{3}/1) = \pi/3$，故 $\arg(z) = \pi - \pi/3 = \frac{2\pi}{3}\text{ radians}$。 $\implies$ **选 a (`2π/3 radians`)**。
-14. **Q14**: $\lim_{x\to 0}\frac{\cos(kx) - 1}{x^2}$
-    - **解析**：由 Maclaurin 展开 $\cos(kx) = 1 - \frac{(kx)^2}{2!} + O(x^4)$，代入得 $\lim_{x\to 0}\frac{-\frac{1}{2}k^2 x^2 + O(x^4)}{x^2} = -\frac{k^2}{2}$（或连续两次洛必达法则）。 $\implies$ **选 a (`-k²/2`)**。
-15. **Q15**: $1 + r + r^2 + r^3 + r^4 + r^5\ (r\neq 1)$
-    - **解析**：首项 $a=1$，公比 $r$，共 **$N = 6$ 项**（从 $r^0$ 到 $r^5$！），故和为 $\frac{1 - r^6}{1 - r}$。 $\implies$ **选 d (`(1-r⁶)/(1-r)`)**。
-16. **Q16**: $1 + \frac{x^2}{1!} + \frac{x^4}{2!} + \frac{x^6}{3!} + \cdots$ 是谁的 Maclaurin 展开？
-    - **解析**：对比 $e^u = 1 + \frac{u}{1!} + \frac{u^2}{2!} + \frac{u^3}{3!} + \cdots$，其中 $u = x^2 \implies e^{x^2}$。 $\implies$ **选 a (`e^(x²)`)**。
-17. **Q17**: 解 $\frac{dy}{dx} + y\cos x = \cos x$
-    - **解析**：积分因子 $\mu(x) = e^{\int \cos x\,dx} = e^{\sin x}$。两边乘 $e^{\sin x}$ 得 $\frac{d}{dx}(y e^{\sin x}) = e^{\sin x}\cos x \implies y e^{\sin x} = \int e^{\sin x}\cos x\,dx = e^{\sin x} + \tilde{C} \implies y = 1 + \tilde{C}e^{-\sin x}$。对应选项 a 中常数记为 $e^C$（正任意常数写法）：$y = 1 + e^C e^{-\sin x}$。 $\implies$ **选 a**。
-18. **Q18**: 以 $x$ 为因变量（dependent）、$y$ 为自变量（independent）的四阶常微分方程一般形式
-    - **解析**：导数均为 $x$ 对 $y$ 求导 $\frac{d^k x}{dy^k}$，最高阶为 $\frac{d^4 x}{dy^4}$，移出最高阶后 $f$ 含低阶导数：$x, y, \frac{dx}{dy}, \frac{d^2 x}{dy^2}, \frac{d^3 x}{dy^3}$。 $\implies$ **选 b**。
-19. **Q19**: $z = 2\sin(4xy) - 3\exp(2xy) + x^2 y^2$，求 $\frac{\partial^2 z}{\partial x\partial y}$
-    - **解析**：先对 $y$ 求一阶偏导：$\frac{\partial z}{\partial y} = 8x\cos(4xy) - 6x\exp(2xy) + 2x^2 y$。
-      再对 $x$ 求偏导（前两项必须用乘积法则！）：
-      $\frac{\partial^2 z}{\partial x\partial y} = [8\cos(4xy) + 8x(-4y\sin(4xy))] - [6\exp(2xy) + 6x(2y\exp(2xy))] + 4xy$
-      $= 8\cos(4xy) - 32xy\sin(4xy) - 12xy\exp(2xy) - 6\exp(2xy) + 4xy$。 $\implies$ **选 b**。
-20. **Q20**: 计算 $I = \int_0^\pi \int_2^4 r^2\sin\theta\,dr\,d\theta$
-    - **解析**：内层 $\int_2^4 r^2\,dr = \left[\frac{r^3}{3}\right]_2^4 = \frac{64 - 8}{3} = \frac{56}{3}$；外层 $\int_0^\pi \sin\theta\,d\theta = [-\cos\theta]_0^\pi = 2$。相乘得 $I = \frac{112}{3} \approx 37.33$。 $\implies$ **选 c (`37.33`)**。
+### 1.4 Trigonometry, Radian Measure & Triangle Laws (弧度制、三角恒等式与正余弦定理)
+- **弧度换算与扇形公式**：$180^\circ = \pi\text{ rad} \implies \theta_{\text{rad}} = \theta_{\text{deg}}\times\frac{\pi}{180}$；圆弧长 $s = r\theta$，扇形面积 $A = \frac{1}{2}r^2\theta$（**$\theta$ 必须用弧度！微积分中 $(\sin x)' = \cos x$ 成立的唯一前提也是 $x$ 为弧度！**）。
+- **特殊角精确值速查表**：
+  - $\theta = 0,\ \frac{\pi}{6}(30^\circ),\ \frac{\pi}{4}(45^\circ),\ \frac{\pi}{3}(60^\circ),\ \frac{\pi}{2}(90^\circ)$ 对应的 $\sin\theta$ 依次为 $\frac{\sqrt{0}}{2},\ \frac{\sqrt{1}}{2},\ \frac{\sqrt{2}}{2},\ \frac{\sqrt{3}}{2},\ \frac{\sqrt{4}}{2}$；$\cos\theta$ 倒序；$\tan\theta = \frac{\sin\theta}{\cos\theta}$。
+- **三角核心公式库（Week 1 讲义含证明，后续微积分/复数/傅里叶全程复用）**：
+  - $\sin^2\theta + \cos^2\theta = 1$；$1 + \tan^2\theta = \sec^2\theta$；$1 + \cot^2\theta = \csc^2\theta$
+  - 和差角：$\sin(A\pm B) = \sin A\cos B \pm \cos A\sin B$；$\cos(A\pm B) = \cos A\cos B \mp \sin A\sin B$
+  - 二倍角与**积分必用降幂公式（Power-reduction formulas）**：
+    $$
+    \sin(2\theta) = 2\sin\theta\cos\theta, \qquad \cos^2\theta = \frac{1 + \cos(2\theta)}{2}, \qquad \sin^2\theta = \frac{1 - \cos(2\theta)}{2}
+    $$
+  - 辅助角合成公式（生物信号幅相合成）：$a\cos(\omega t) + b\sin(\omega t) = R\cos(\omega t - \phi)$，其中振幅 $R = \sqrt{a^2 + b^2}$，相位 $\phi = \text{atan2}(b, a)$。
+  - 任意斜三角形：**`Law of Sines`** $\frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C}$；**`Law of Cosines`** $c^2 = a^2 + b^2 - 2ab\cos C$。
 
 ---
 
-### Part B & Part C: 4 道综合大题（SAQs）一等学位标准答案示范
+## Topic 2: Differentiation — First Principles, Rules, Implicit/Parametric & Optimization
 
-#### Question 21 — 二维电势场、鞍点判定与功率耗散二重积分 [15 Marks]
-已知二维电势分布 $\phi(x,y) = x^2 + 3xy - 3y$：
-- **(a) 求 $x$ 和 $y$ 方向偏导 [2 marks]**：
-  $$
-  \frac{\partial\phi}{\partial x} = 2x + 3y, \qquad \frac{\partial\phi}{\partial y} = 3x - 3
-  $$
-- **(b) 求驻点位置并用二阶导数判定性质 [6 marks]**：
-  - 令梯度为零：
-    $$
-    \begin{cases} 2x + 3y = 0 \\ 3x - 3 = 0 \end{cases} \implies x = 1,\quad y = -\frac{2}{3}
-    $$
-    唯一驻点坐标为 $\left(1,\ -\frac{2}{3}\right)$。
-  - 计算二阶偏导数与 Hessian 判别式：
-    $$
-    \phi_{xx} = 2, \qquad \phi_{yy} = 0, \qquad \phi_{xy} = 3 \implies D = \phi_{xx}\phi_{yy} - (\phi_{xy})^2 = (2)(0) - 3^2 = -9 < 0
-    $$
-    因为 $D < 0$，该驻点 $\left(1, -\frac{2}{3}\right)$ 为 **鞍点（Saddle Point）**。
-- **(c) 题面定义向量 $\mathbf{E} = \begin{pmatrix} \partial\phi/\partial x \\ \partial\phi/\partial y \end{pmatrix}$，求驻点处与原点处的模长和方向 [2 marks]**：
-  - **在驻点 $(1, -2/3)$ 处**：$\mathbf{E} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}$，故**模长 $\|\mathbf{E}\| = 0$**，零向量无特定方向（Direction is undefined）。
-  - **在原点 $(0, 0)$ 处**：代入得 $\mathbf{E}(0,0) = \begin{pmatrix} 0 \\ -3 \end{pmatrix}$，故**模长 $\|\mathbf{E}\| = 3$**，**方向沿负 $y$ 轴方向**（即 $-\mathbf{j}$ 或与正 $x$ 轴成 $-90^\circ / 270^\circ$）。
-- **(d) 单位面积耗散功率 $P = \sigma \mathbf{E}\cdot\mathbf{E}\ (\sigma = 2)$，求正方形 $[0,1]\times[0,1]$ 上的总耗散功率 [5 marks]**：
-  - 先展开被积函数：
-    $$
-    \mathbf{E}\cdot\mathbf{E} = (2x + 3y)^2 + (3x - 3)^2 = (4x^2 + 12xy + 9y^2) + (9x^2 - 18x + 9) = 13x^2 + 12xy + 9y^2 - 18x + 9
-    $$
-  - 计算总功率二重积分（$\sigma = 2$）：
-    $$
-    P_{\text{total}} = 2 \int_0^1 \int_0^1 (13x^2 + 12xy + 9y^2 - 18x + 9)\,dx\,dy
-    $$
-  - 先对 $x \in [0, 1]$ 积分：
-    $$
-    \int_0^1 (13x^2 + 12xy + 9y^2 - 18x + 9)\,dx = \left[\frac{13}{3}x^3 + 6x^2 y + 9y^2 x - 9x^2 + 9x\right]_{x=0}^{x=1} = \frac{13}{3} + 6y + 9y^2
-    $$
-  - 再对 $y \in [0, 1]$ 积分：
-    $$
-    \int_0^1 \left(\frac{13}{3} + 6y + 9y^2\right)dy = \left[\frac{13}{3}y + 3y^2 + 3y^3\right]_0^1 = \frac{13}{3} + 3 + 3 = \frac{31}{3}
-    $$
-  - 乘上 $\sigma = 2$：**$P_{\text{total}} = 2 \times \frac{31}{3} = \frac{62}{3} \approx 20.67\text{ units}$**。
+### 2.1 Essential Bilingual Vocabulary (第二章核心中英术语对照)
+- **`Derivative` / `Rate of change` (导数/变化率)** · **`Slope / Gradient of the tangent line` (切线斜率)** · **`Normal line` (法线，斜率 $m_{\text{normal}} = -\frac{1}{m_{\text{tangent}}}$！)**
+- **`Differentiable` (可导，可导必连续 `Continuous`，但连续不一定可导如 $|x|$ 在 $x=0$ 尖点)**
+- **`Product rule` (乘积法则)** · **`Quotient rule` (商法则)** · **`Chain rule` (链式复合求导法则)** · **`Implicit differentiation` (隐函数求导)** · **`Logarithmic differentiation` (对数求导法)** · **`Parametric equations` (参数方程)**
+- **`Indeterminate form` (不定式 $0/0, \infty/\infty$)** · **`Stationary point` / `Critical point` / `Turning point` (驻点/临界点/极值转折点)** · **`Point of inflection` (拐点：凹凸性 `Concavity` 改变点)**
 
----
-
-#### Question 22 — $3\times 3$ 矩阵特征值、归一化特征向量与正交检验 [15 Marks]
-已知矩阵 $A = \begin{pmatrix} 3 & 0 & 0 \\ 0 & 2 & 3 \\ 0 & 1 & 4 \end{pmatrix}$：
-- **(a) 从定义出发推导特征方程 [3 marks]**：
-  - 设非零向量 $\mathbf{x} \neq \mathbf{0}$ 满足 $A\mathbf{x} = \lambda\mathbf{x} = \lambda I\mathbf{x}$，移项得齐次线性方程组 $(A - \lambda I)\mathbf{x} = \mathbf{0}$。
-  - 若 $\det(A - \lambda I) \neq 0$，则 $(A-\lambda I)$ 可逆，仅有零解 $\mathbf{x} = \mathbf{0}$，与特征向量非零矛盾；因此必有 $\det(A - \lambda I) = 0$。
-  - 代入 $A$ 按第 1 行展开：
-    $$
-    \det\begin{pmatrix} 3-\lambda & 0 & 0 \\ 0 & 2-\lambda & 3 \\ 0 & 1 & 4-\lambda \end{pmatrix} = (3-\lambda)\big[(2-\lambda)(4-\lambda) - 3(1)\big] = (3-\lambda)(\lambda^2 - 6\lambda + 5) = 0
-    $$
-- **(b) 求全部特征值 [3 marks]**：
-  - 因式分解：$(3-\lambda)(\lambda - 1)(\lambda - 5) = 0 \implies$ 三个特征值为 **$\lambda_1 = 1,\ \lambda_2 = 3,\ \lambda_3 = 5$**。
-  - *自检*：$\lambda_1 + \lambda_2 + \lambda_3 = 1 + 3 + 5 = 9 = 3 + 2 + 4 = \text{tr}(A)$，完全吻合！
-- **(c) 求最小特征值（$\lambda = 1$）与最大特征值（$\lambda = 5$）对应的归一化特征向量 [5 marks]**：
-  - **对最小特征值 $\lambda_1 = 1$**：
-    $$
-    (A - I)\mathbf{x} = \begin{pmatrix} 2 & 0 & 0 \\ 0 & 1 & 3 \\ 0 & 1 & 3 \end{pmatrix}\begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix} = \mathbf{0} \implies x_1 = 0,\ x_2 = -3x_3
-    $$
-    取 $x_3 = 1$ 得 $\mathbf{v}_1 = (0, -3, 1)^T$，模长 $\sqrt{0 + 9 + 1} = \sqrt{10}$，故**归一化特征向量**为：
-    $$
-    \hat{\mathbf{v}}_1 = \frac{1}{\sqrt{10}}\begin{pmatrix} 0 \\ -3 \\ 1 \end{pmatrix}
-    $$
-  - **对最大特征值 $\lambda_3 = 5$**：
-    $$
-    (A - 5I)\mathbf{x} = \begin{pmatrix} -2 & 0 & 0 \\ 0 & -3 & 3 \\ 0 & 1 & -1 \end{pmatrix}\begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix} = \mathbf{0} \implies x_1 = 0,\ x_2 = x_3
-    $$
-    取 $x_3 = 1$ 得 $\mathbf{v}_3 = (0, 1, 1)^T$，模长 $\sqrt{2}$，故**归一化特征向量**为：
-    $$
-    \hat{\mathbf{v}}_3 = \frac{1}{\sqrt{2}}\begin{pmatrix} 0 \\ 1 \\ 1 \end{pmatrix}
-    $$
-- **(d) 求同时垂直于上述两个特征向量的第三个向量，并代入验证它是中间特征值（$\lambda_2 = 3$）的特征向量 [4 marks]**：
-  - 利用叉积构造公垂向量：$\mathbf{v}_1 = (0, -3, 1)^T$ 与 $\mathbf{v}_3 = (0, 1, 1)^T$ 都在 $yz$ 平面内（第 1 分量均为 $0$），计算叉积：
-    $$
-    \mathbf{w} = \mathbf{v}_1 \times \mathbf{v}_3 = \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ 0 & -3 & 1 \\ 0 & 1 & 1 \end{vmatrix} = (-3 - 1)\mathbf{i} - 0\mathbf{j} + 0\mathbf{k} = -4\mathbf{i}
-    $$
-    取单位公垂向量 $\hat{\mathbf{v}}_2 = \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}$（显然 $\hat{\mathbf{v}}_2\cdot\hat{\mathbf{v}}_1 = 0$ 且 $\hat{\mathbf{v}}_2\cdot\hat{\mathbf{v}}_3 = 0$）。
-  - 代入特征值方程检验：
-    $$
-    A\hat{\mathbf{v}}_2 = \begin{pmatrix} 3 & 0 & 0 \\ 0 & 2 & 3 \\ 0 & 1 & 4 \end{pmatrix}\begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix} = \begin{pmatrix} 3 \\ 0 \\ 0 \end{pmatrix} = 3\begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix} = \lambda_2 \hat{\mathbf{v}}_2
-    $$
-    证毕：$\hat{\mathbf{v}}_2 = (1, 0, 0)^T$ 确为中间特征值 $\lambda_2 = 3$ 对应的特征向量！
-
----
-
-#### Question 23 — 心血管二元 Windkessel 动脉血压微分方程模型 [15 Marks]
-已知体循环二元 Windkessel 方程：
+### 2.2 Differentiation from First Principles & Proofs of Rules (第一性原理导数推导 — Week 2 讲义重点)
+定义：函数 $f(x)$ 在 $x$ 处的导数为差商极限：
 $$
-\frac{dP(t)}{dt} + \frac{P(t) - P_{\text{out}}}{RC} = \frac{Q(t)}{C}, \qquad P(0) = P_0
+f'(x) = \frac{dy}{dx} = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h}
 $$
-- **(a) 求动脉血压 $P(t)$ 关于血流 $Q(t)$ 的显式解 [8 marks]**：
-  - 第一步：整理为一阶线性 ODE 标准形式（把常数项 $-\frac{P_{\text{out}}}{RC}$ 移到右端，或作平移代换 $u(t) = P(t) - P_{\text{out}}$，下面展示更优雅且零失误的平移+积分因子法）：
-    $$
-    \frac{dP}{dt} + \frac{1}{RC}P(t) = \frac{Q(t)}{C} + \frac{P_{\text{out}}}{RC}
-    $$
-  - 积分因子（时间自变量记为 $\tau \in [0, t]$ 以区分积分上限 $t$——**一等学位严谨写法！**）：
-    $$
-    \mu(\tau) = \exp\left(\int \frac{1}{RC}\,d\tau\right) = e^{\tau/(RC)}
-    $$
-  - 方程两边同乘 $e^{\tau/(RC)}$：
-    $$
-    \frac{d}{d\tau}\left[e^{\tau/(RC)} P(\tau)\right] = \frac{Q(\tau)}{C}e^{\tau/(RC)} + \frac{P_{\text{out}}}{RC}e^{\tau/(RC)}
-    $$
-  - 从 $\tau = 0$ 到 $\tau = t$ 两边定积分，并代入初值 $P(0) = P_0$：
-    $$
-    e^{t/(RC)}P(t) - P_0 = \frac{1}{C}\int_0^t Q(\tau)e^{\tau/(RC)}\,d\tau + P_{\text{out}}\left[e^{\tau/(RC)}\right]_0^t = \frac{1}{C}\int_0^t Q(\tau)e^{\tau/(RC)}\,d\tau + P_{\text{out}}\left(e^{t/(RC)} - 1\right)
-    $$
-  - 两边同乘 $e^{-t/(RC)}$ 得到完整解：
-    $$
-    P(t) = P_{\text{out}} + (P_0 - P_{\text{out}})e^{-t/(RC)} + \frac{1}{C}\int_0^t Q(\tau)e^{-(t-\tau)/(RC)}\,d\tau
-    $$
-- **(b) 对周期为 $T$ 的稳态心动周期（$P(T) = P(0),\ Q(T) = Q(0)$），证明欧姆流阻关系 $\overline{Q} = \frac{\overline{P} - P_{\text{out}}}{R}$ [4 marks]**：
-  - 将原微分方程两边在 $[0, T]$ 上积分并除以周期 $T$：
-    $$
-    \frac{1}{T}\int_0^T \frac{dP}{dt}\,dt + \frac{1}{RC}\left(\frac{1}{T}\int_0^T P(t)\,dt - \frac{1}{T}\int_0^T P_{\text{out}}\,dt\right) = \frac{1}{C}\left(\frac{1}{T}\int_0^T Q(t)\,dt\right)
-    $$
-  - 利用微积分基本定理与周期性 $P(T) = P(0)$，第一项为 $\frac{P(T) - P(0)}{T} = 0$！
-  - 代入均值定义 $\overline{P} = \frac{1}{T}\int_0^T P\,dt$ 与 $\overline{Q} = \frac{1}{T}\int_0^T Q\,dt$：
-    $$
-    0 + \frac{\overline{P} - P_{\text{out}}}{RC} = \frac{\overline{Q}}{C} \implies \text{两边同乘 } C \text{ 得 } \overline{Q} = \frac{\overline{P} - P_{\text{out}}}{R} \quad \blacksquare
-    $$
-- **(c) 舒张期（Diastole）主动脉瓣关闭，$Q(t) = 0$，证明血压指数衰减趋向渐近值 $P_{\text{out}}$ [3 marks]**：
-  - 在 (a) 的解中代入 $Q(\tau) = 0$（或直接分离变量解 $\frac{dP}{dt} = -\frac{P - P_{\text{out}}}{RC}$）：
-    $$
-    P(t) = P_{\text{out}} + (P_0 - P_{\text{out}})e^{-t/(RC)}
-    $$
-  - 因为血管外周阻力 $R > 0$ 且顺应性 $C > 0$，时间常数 $\tau_c = RC > 0$；当 $t$ 增大（$t \to \infty$）时，$e^{-t/(RC)} \to 0$，故 $P(t)$ 按时间常数 $RC$ 单调指数衰减趋近于静脉端渐近压 $P_{\text{out}}$。
+- **Worked First-Principles Proof 1 ($f(x) = \sin x$)**：
+  $$
+  \frac{d}{dx}(\sin x) = \lim_{h\to 0}\frac{\sin(x+h) - \sin x}{h} = \lim_{h\to 0}\frac{\sin x\cos h + \cos x\sin h - \sin x}{h} = \sin x\lim_{h\to 0}\frac{\cos h - 1}{h} + \cos x\lim_{h\to 0}\frac{\sin h}{h}
+  $$
+  利用基本小角极限 **$\lim_{h\to 0}\frac{\sin h}{h} = 1$** 与 **$\lim_{h\to 0}\frac{\cos h - 1}{h} = 0$**，立得 $\frac{d}{dx}(\sin x) = \cos x$。
+- **Worked First-Principles Proof 2 ($f(x) = \frac{1}{\sqrt{x}}$)**：
+  $$
+  f'(x) = \lim_{h\to 0}\frac{\frac{1}{\sqrt{x+h}} - \frac{1}{\sqrt{x}}}{h} = \lim_{h\to 0}\frac{\sqrt{x} - \sqrt{x+h}}{h\sqrt{x}\sqrt{x+h}}\cdot\frac{\sqrt{x}+\sqrt{x+h}}{\sqrt{x}+\sqrt{x+h}} = \lim_{h\to 0}\frac{-h}{h\sqrt{x}\sqrt{x+h}(\sqrt{x}+\sqrt{x+h})} = -\frac{1}{2x^{3/2}}
+  $$
+  *(根式第一性原理万能技巧：**分子有理化乘共轭根式** $\sqrt{A}+\sqrt{B}$ 消去 $h$！)*
+
+### 2.3 Complete Derivative Reference & Advanced Techniques (隐函数、对数、参数求导深度示范)
+1. **Standard Derivatives Table (闭卷必熟表)**：
+   - $\frac{d}{dx}(x^n) = nx^{n-1}$ · $\frac{d}{dx}(e^{g(x)}) = g'(x)e^{g(x)}$ · $\frac{d}{dx}(a^x) = a^x\ln a$ · $\frac{d}{dx}(\ln|g(x)|) = \frac{g'(x)}{g(x)}$
+   - $\frac{d}{dx}(\sin x) = \cos x$ · $\frac{d}{dx}(\cos x) = -\sin x$ · $\frac{d}{dx}(\tan x) = \sec^2 x$ · $\frac{d}{dx}(\sec x) = \sec x\tan x$ · $\frac{d}{dx}(\cot x) = -\csc^2 x$
+   - $\frac{d}{dx}(\arcsin x) = \frac{1}{\sqrt{1-x^2}}$ · $\frac{d}{dx}(\arccos x) = -\frac{1}{\sqrt{1-x^2}}$ · $\frac{d}{dx}(\arctan x) = \frac{1}{1+x^2}$
+   - 双曲函数：$\frac{d}{dx}(\sinh x) = \cosh x$ · $\frac{d}{dx}(\cosh x) = \sinh x$ · $\frac{d}{dx}(\tanh x) = \text{sech}^2 x$。
+2. **Tangent & Normal Line Equations at $(x_0, y_0)$**：
+   - **Tangent line (切线)**：$y - y_0 = m(x - x_0)$，其中 $m = \left.\frac{dy}{dx}\right|_{(x_0, y_0)}$；
+   - **Normal line (法线 — 垂直于切线)**：$y - y_0 = -\frac{1}{m}(x - x_0)$（当 $m \neq 0$；若 $m = 0$ 则法线为垂直线 $x = x_0$）。
+3. **Worked English Example 2.1 (Implicit Differentiation with Product Term)**：
+   *Find the equation of the tangent and normal lines to the curve $x^2 y + e^{y-1} = 2x$ at the point $(1, 1)$.*
+   - *Step 1 (Differentiate both sides w.r.t. $x$, applying Product Rule to $x^2 y$ and Chain Rule to $e^{y-1}$)*:
+     $$
+     \frac{d}{dx}(x^2)\cdot y + x^2\cdot\frac{d}{dx}(y) + \frac{d}{dy}(e^{y-1})\frac{dy}{dx} = 2 \implies 2xy + x^2\frac{dy}{dx} + e^{y-1}\frac{dy}{dx} = 2
+     $$
+   - *Step 2 (Collect $\frac{dy}{dx}$ terms — 考场提速技巧：如果只求某定点处的斜率，甚至可以先直接代入 $x=1, y=1$ 再解 $\frac{dy}{dx}$，几乎零代数失误！)*:
+     Substituting $(1, 1)$: $2(1)(1) + (1)^2\frac{dy}{dx} + e^0\frac{dy}{dx} = 2 \implies 2 + 2\frac{dy}{dx} = 2 \implies \frac{dy}{dx} = 0$.
+   - *Step 3*: Tangent line is horizontal $y = 1$; Normal line is vertical $x = 1$.
+4. **Worked English Example 2.2 (Logarithmic Differentiation for $f(x)^{g(x)}$)**：
+   *Find $\frac{dy}{dx}$ for $y = x^{\sin x}$ ($x > 0$).*
+   - *Trap*: $x^{\sin x}$ 既不是常数次幂（不能套 $nx^{n-1}$），也不是常数底指数（不能套 $a^x\ln a$）！
+   - *Solution*: Take natural logarithms of both sides: $\ln y = \sin x \cdot \ln x$. Differentiate implicitly w.r.t. $x$:
+     $$
+     \frac{1}{y}\frac{dy}{dx} = \cos x\ln x + \frac{\sin x}{x} \implies \frac{dy}{dx} = x^{\sin x}\left(\cos x\ln x + \frac{\sin x}{x}\right)
+     $$
+
+### 2.4 Optimization, Curve Sketching & L'Hôpital's Rule
+- **Complete Curve Sketching & Extremum Procedure**：
+  1. 求一阶导令 $f'(x) = 0$（以及 $f'(x)$ 不存在的不可导点）得**临界点 `Critical points`**；若求闭区间 $[a,b]$ 上的**全局最大/最小值（`Global / Absolute maximum & minimum`）**，**必须同时计算比较区间两个端点 $f(a), f(b)$ 与内部驻点函数值**！
+  2. 二阶导判据：$f'(x_0) = 0$ 且 $f''(x_0) < 0 \implies$ `Local maximum`（上凸/凹向下 `Concave down`）；$f'(x_0) = 0$ 且 $f''(x_0) > 0 \implies$ `Local minimum`（下凸/凹向上 `Concave up`）。
+  3. 生物医学药代动力学典型模型（Bateman / Gamma 脉冲响应）：$C(t) = A t^n e^{-kt}\ (t \ge 0,\ A,k,n > 0)$：
+     $$
+     C'(t) = A t^{n-1} e^{-kt}(n - kt) = 0 \implies \text{达峰时刻 } t_{\text{peak}} = \frac{n}{k}, \qquad C_{\max} = A\left(\frac{n}{ke}\right)^n
+     $$
+     *(记住这个通用公式，遇到 $n=1$ 的 $Ate^{-kt}$ 一秒看出峰时 $1/k$、峰高 $A/(ke)$！)*
+- **L'Hôpital's Rule All Indeterminate Cases**：
+  - 标准型 $\frac{0}{0}$ 或 $\frac{\pm\infty}{\pm\infty}$：直接分子分母分别求导 $\lim \frac{f'(x)}{g'(x)}$（**切记不是对整个分式用商法则求导！是分子单求导除以分母单求导！**）。
+  - 乘积型 $0 \cdot \infty$（如 $\lim_{x\to 0^+} x\ln x$）：把简单幂函数翻到分母上变 $\lim_{x\to 0^+}\frac{\ln x}{1/x}\ (\frac{-\infty}{+\infty}\text{ 型}) = \lim_{x\to 0^+}\frac{1/x}{-1/x^2} = \lim_{x\to 0^+}(-x) = 0$！
+  - 幂指型 $1^\infty, 0^0, \infty^0$（如 $\lim_{x\to 0}(1 + 3x)^{2/x}$）：令 $L = \lim y \implies \ln L = \lim \frac{2\ln(1+3x)}{x} = \lim \frac{6/(1+3x)}{1} = 6 \implies L = e^6$！
 
 ---
 
-#### Question 24 — 阶梯式不可约二次部分分式积分 [15 Marks]
-- **(a) [1 mark]**：$\int \frac{1}{t + 3}\,dt = \ln|t + 3| + C$。
-- **(b) [2 marks]**：$\int \frac{t + 1}{t^2 + 2t + 2}\,dt$
-  - 注意分母导数为 $\frac{d}{dt}(t^2 + 2t + 2) = 2t + 2 = 2(t + 1)$，故：
-    $$
-    \int \frac{t + 1}{t^2 + 2t + 2}\,dt = \frac{1}{2}\int \frac{2t + 2}{t^2 + 2t + 2}\,dt = \frac{1}{2}\ln(t^2 + 2t + 2) + C
-    $$
-    *（因 $t^2+2t+2 = (t+1)^2+1 > 0$ 恒正，可省去绝对值号）*。
-- **(c) [4 marks]**：$\int \frac{1}{t^2 + 2t + 2}\,dt$
-  - 分母配方：$t^2 + 2t + 2 = (t + 1)^2 + 1^2$。令 $u = t + 1, du = dt$：
-    $$
-    \int \frac{1}{(t + 1)^2 + 1}\,dt = \arctan(t + 1) + C
-    $$
-- **(d) [8 marks]**：利用前三问结果求 $I = \int \frac{t^2 - 2t - 5}{(t + 3)(t^2 + 2t + 2)}\,dt$
-  - 设部分分式分解（分母含一次因式与不可约二次因式）：
-    $$
-    \frac{t^2 - 2t - 5}{(t + 3)(t^2 + 2t + 2)} = \frac{A}{t + 3} + \frac{Bt + C}{t^2 + 2t + 2}
-    $$
-  - 两边同乘公分母：
-    $$
-    t^2 - 2t - 5 \equiv A(t^2 + 2t + 2) + (Bt + C)(t + 3)
-    $$
-  - 令 $t = -3$：$9 + 6 - 5 = A(9 - 6 + 2) + 0 \implies 10 = 5A \implies \mathbf{A = 2}$。
-  - 比较 $t^2$ 项系数：$1 = A + B = 2 + B \implies \mathbf{B = -1}$。
-  - 令 $t = 0$（常数项）：$-5 = 2A + 3C = 4 + 3C \implies 3C = -9 \implies \mathbf{C = -3}$。
-  - *（核验一次项 $t$：$2A + 3B + C = 4 - 3 - 3 = -2$，与左端 $-2t$ 100% 吻合！）*
-  - 将第二项分子 $-t - 3$ 拆成 (b) 的 $(t+1)$ 和 (c) 的常数组合：$-t - 3 = -(t + 1) - 2$！
-  - 直接组合 (a)(b)(c) 写出最终积分：
-    $$
-    I = 2\int \frac{dt}{t+3} - \int \frac{t+1}{t^2+2t+2}\,dt - 2\int \frac{dt}{t^2+2t+2} = 2\ln|t + 3| - \frac{1}{2}\ln(t^2 + 2t + 2) - 2\arctan(t + 1) + K
-    $$
+## Topic 3: Vectors in 2D and 3D — Products, Projections, Lines & Planes
+
+### 3.1 Essential Bilingual Vocabulary (第三章核心中英术语对照)
+- **`Scalar` (标量：仅有大小)** vs **`Vector` (向量/矢量：兼具大小 `Magnitude / Norm` $\|\mathbf{v}\|$ 与方向 `Direction`)** · **`Unit vector` $\hat{\mathbf{v}} = \frac{\mathbf{v}}{\|\mathbf{v}\|}$ (单位向量，模长恒为 $1$)**
+- **`Position vector` $\overrightarrow{OP}$ (位置向量)** · **`Displacement vector` $\overrightarrow{AB} = \mathbf{b} - \mathbf{a}$ (“终减始”！)**
+- **`Scalar (Dot) product` $\mathbf{a}\cdot\mathbf{b}$ (标量积/点积，结果是标量)** · **`Orthogonal / Perpendicular` (正交/垂直：$\mathbf{a}\cdot\mathbf{b} = 0$)**
+- **`Vector (Cross) product` $\mathbf{a}\times\mathbf{b}$ (向量积/叉积，结果是同时垂直于两者的三维向量)** · **`Collinear / Parallel` (共线/平行：$\mathbf{a}\times\mathbf{b} = \mathbf{0}$ 或 $\mathbf{a} = \lambda\mathbf{b}$)** · **`Coplanar` (共面：混合积 $\mathbf{a}\cdot(\mathbf{b}\times\mathbf{c}) = 0$)**
+- **`Direction vector` (直线方向向量)** · **`Normal vector` $\mathbf{n}$ (平面法向量，垂直于平面内一切向量)** · **`Skew lines` (异面直线：既不平行也不相交)**
+
+### 3.2 Complete 3D Line & Plane Toolkit (空间几何全部题型万能公式与完整英文例题)
+1. **Three Forms of the Equation of a Line in 3D**（过点 $P_0(x_0, y_0, z_0)$，方向向量 $\mathbf{d} = (a, b, c)$）：
+   - **`Vector equation`**：$\mathbf{r}(t) = \mathbf{r}_0 + t\mathbf{d} = (x_0\mathbf{i} + y_0\mathbf{j} + z_0\mathbf{k}) + t(a\mathbf{i} + b\mathbf{j} + c\mathbf{k}),\quad t \in \mathbb{R}$
+   - **`Parametric equations`**：$x = x_0 + at,\quad y = y_0 + bt,\quad z = z_0 + ct$
+   - **`Cartesian (Symmetric) equation`**：$\frac{x - x_0}{a} = \frac{y - y_0}{b} = \frac{z - z_0}{c}\ (= t)$（若某分量如 $b=0$，单独写出 $y = y_0,\ \frac{x-x_0}{a} = \frac{z-z_0}{c}$）。
+   - *过两点 $A$ 和 $B$ 的直线*：取方向向量 $\mathbf{d} = \overrightarrow{AB} = \mathbf{b} - \mathbf{a}$，定点取 $\mathbf{a}$。
+2. **Three Standard Ways to Find the Equation of a Plane (求平面方程三大考法)**：
+   - **考法 1（已知一点 $\mathbf{r}_0$ 与法向量 $\mathbf{n} = (A, B, C)$）**：$(\mathbf{r} - \mathbf{r}_0)\cdot\mathbf{n} = 0 \iff Ax + By + Cz = Ax_0 + By_0 + Cz_0 = D$。
+   - **考法 2（已知平面上不共线三点 $P, Q, R$）**：构造平面内两条相交向量 $\mathbf{u} = \overrightarrow{PQ},\ \mathbf{v} = \overrightarrow{PR}$，**叉积一键造法向量 $\mathbf{n} = \mathbf{u}\times\mathbf{v}$**，再代点 $P$ 得 $\mathbf{r}\cdot\mathbf{n} = \mathbf{p}\cdot\mathbf{n}$！（做完把 $Q, R$ 两点坐标代进所得平面方程，3 秒即可 100% 验证叉积有没有算错！）。
+   - **考法 3（包含一条已知直线 $\mathbf{r}_1 + t\mathbf{d}$ 和线外一点 $P$）**：取 $\mathbf{u} = \mathbf{d}$，$\mathbf{v} = \overrightarrow{R_1 P}$，法向量 $\mathbf{n} = \mathbf{d}\times\overrightarrow{R_1 P}$。
+3. **Angles & Shortest Distances in 3D Space (夹角与最短距离公式汇总)**：
+   - **两平面夹角（二面角锐角 $\theta$）**：等于两法向量 $\mathbf{n}_1, \mathbf{n}_2$ 的锐夹角：$\cos\theta = \frac{|\mathbf{n}_1\cdot\mathbf{n}_2|}{\|\mathbf{n}_1\|\|\mathbf{n}_2\|}$。
+   - **直线（方向 $\mathbf{d}$）与平面（法向量 $\mathbf{n}$）的锐夹角 $\alpha$**：注意线面角 $\alpha$ 与线法角 $\theta$ 互余（$\alpha = 90^\circ - \theta$），故**用正弦 `sin`**！
+     $$
+     \sin\alpha = \frac{|\mathbf{d}\cdot\mathbf{n}|}{\|\mathbf{d}\|\|\mathbf{n}\|}
+     $$
+   - **点 $P_1(x_1, y_1, z_1)$ 到平面 $Ax + By + Cz = D$ 的最短距离**：$d = \frac{|Ax_1 + By_1 + Cz_1 - D|}{\sqrt{A^2 + B^2 + C^2}}$。
+   - **点 $P_1$ 到三维直线 $\mathbf{r}_0 + t\mathbf{d}$ 的最短距离**：以 $\|\mathbf{d}\|$ 为底边除平行四边形面积：$d = \frac{\|\overrightarrow{P_0 P_1} \times \mathbf{d}\|}{\|\mathbf{d}\|}$！
+
+- **Worked English Example 3.1 (Surgical Needle Trajectory & Plane Intersection)**：
+  *A biopsy needle moves along the line $\mathbf{r}(t) = (1, 2, -1) + t(2, -1, 2)$ (coordinates in cm, $t \ge 0$). Find: (a) the point of intersection with the tissue plane $2x + y - 2z = 13$; (b) the distance travelled by the needle tip to reach the plane; (c) the acute angle between the needle and the plane.*
+  - *Solution*:
+    - (a) Substitute parametric coordinates $(1+2t,\ 2-t,\ -1+2t)$ into the plane equation:
+      $2(1+2t) + (2-t) - 2(-1+2t) = 13 \implies 2 + 4t + 2 - t + 2 - 4t = 13 \implies 6 - t = 13 \implies t = -7$.
+      *(Wait! Since the question specifies $t \ge 0$ forward motion, $t = -7 < 0$ means the needle is moving **away** from the plane! If $t \in \mathbb{R}$ unrestricted line, the geometric intersection point is at $t=-7 \implies (-13, 9, -15)$. Always check the parameter domain $t \ge 0$ in BME probe problems!)*
+      If the target plane is instead $2x - y + 2z = 4$: $2(1+2t) - (2-t) + 2(-1+2t) = 4 \implies -2 + 9t = 4 \implies t = \frac{2}{3} > 0$, hitting $\left(\frac{7}{3}, \frac{4}{3}, \frac{1}{3}\right)$.
+    - (b) Distance travelled along trajectory $= |t|\|\mathbf{d}\| = \frac{2}{3}\sqrt{2^2 + (-1)^2 + 2^2} = \frac{2}{3}\times 3 = 2\text{ cm}$.
+    - (c) Normal $\mathbf{n} = (2, -1, 2)$ happens to be parallel to $\mathbf{d} = (2, -1, 2)$, so $\sin\alpha = \frac{|\mathbf{d}\cdot\mathbf{n}|}{\|\mathbf{d}\|\|\mathbf{n}\|} = \frac{9}{3\times 3} = 1 \implies \alpha = 90^\circ$ (perpendicular entry!).
 
 ---
 
-## 4. 冲刺一等学位（80%+）考前最后 10 条黄金自检清单
+## Topic 4: Matrices & Linear Algebra — Transformations, Inverse & Eigenproblems
 
-1. **不定积分结尾永远检查 `+ C`**（SAQ 小问漏写积分常数会直接扣 0.5–1 分！）。
-2. **三角函数微积分计算器必切 `RAD` 弧度制**；反三角与主幅角看清题目要求 `radians` 还是 `degrees`。
-3. **看到“normalised vector / unit vector”立刻除以模长 $\|\mathbf{v}\|$**。
-4. **物理/生医背景大题（电势功率、Windkessel 血压、示踪剂浓度）写清单位与极限自检**（如 $t=0$ 是否回到初值 $P_0$，$t\to\infty$ 是否收敛到稳态 $P_{\text{out}}$）。
-5. **分段开关输入 ODE（如前 4 min 给药、4 min 后停药）**：状态量连续 $M(4^-) = M(4^+)$，第二段用平移时间 $(t - 4)$ 最不易算错系数。
-6. **矩阵乘法与几何变换**：先 $T_1$ 后 $T_2$ 写作 $T_2 T_1 \mathbf{x}$；求逆后花 10 秒乘回原矩阵验证是否等于单位阵 $I$。
-7. **部分分式核验**：解出 $A, B, C$ 后随便代一个简单整数（如 $t = 1$）验证左右分式数值相等再开始积分，避免一步错步步错。
-8. **极坐标二重积分**：写下 $dr\,d\theta$ 的同一秒立刻补上雅可比因子 **$r$**！
-9. **SAQ 选做策略**：先花 2 分钟通读 3 道大题全部小问，挑自己能 100% 拿满前 3 问且最后一问思路最清晰的两道；若前一小问卡住，可直接引用上一问“Show that...”给出的目标公式继续做下一问，依然拿满后续步骤分！
-10. **步骤分（Method Marks）最大化**：即使数值复杂，也要先把通用定理方程（如 $\det(A-\lambda I)=0$、$\mu(t)=e^{\int P\,dt}$、$D = f_{xx}f_{yy}-f_{xy}^2$）完整写出来——在 KCL 评分标准中，通用公式与推理说明占 40–50% 的分数！
+### 4.1 Essential Bilingual Vocabulary (第四章核心中英术语对照)
+- **`Dimension / Order of a matrix` $m \times n$ ($m$ rows 行 $\times$ $n$ columns 列)** · **`Square matrix` (方阵 $n\times n$)** · **`Identity matrix` $I$ (单位矩阵)** · **`Diagonal / Upper-triangular / Symmetric matrix` (对角/上三角/对称矩阵 $A^T = A$)**
+- **`Transpose` $A^T$ (转置：行列互换，且 $(AB)^T = B^T A^T$ 倒序！)** · **`Determinant` $\det(A)$ or $|A|$ (行列式)**
+- **`Singular` ($\det A = 0$, 奇异/不可逆) vs `Non-singular / Invertible` ($\det A \neq 0$, 非奇异/可逆，且 $(AB)^{-1} = B^{-1}A^{-1}$ 倒序！)**
+- **`Minor` $M_{ij}$ (子式) vs `Cofactor` $C_{ij} = (-1)^{i+j}M_{ij}$ (代数余子式) vs `Adjugate` $\text{adj}(A) = C^T$ (伴随矩阵)**
+- **`Consistent` (方程组相容有解) vs `Inconsistent` (矛盾无解)** · **`Homogeneous system` $A\mathbf{x} = \mathbf{0}$ (齐次方程组) vs `Trivial solution` $\mathbf{x}=\mathbf{0}$ (平凡零解) / `Non-trivial solution` $\mathbf{x}\neq\mathbf{0}$ (非零解)**
+- **`Characteristic polynomial / equation` $\det(A - \lambda I) = 0$ (特征多项式/特征方程)** · **`Eigenvalue` $\lambda$ (特征值)** · **`Normalised eigenvector` $\hat{\mathbf{x}}$ (归一化单位特征向量)**
+
+### 4.2 2D Linear Geometric Transformations & Complete Worked $3\times 3$ Matrix Inverse
+1. **Complete 2D Transformation Matrix Atlas**（作用于列向量 $\begin{pmatrix}x\\y\end{pmatrix}$）：
+   - **Anticlockwise rotation by angle $\theta$ about origin**: $R(\theta) = \begin{pmatrix}\cos\theta & -\sin\theta \\ \sin\theta & \cos\theta\end{pmatrix}$ *(Clockwise by $\theta$: swap minus sign to $\begin{pmatrix}\cos\theta & \sin\theta \\ -\sin\theta & \cos\theta\end{pmatrix}$)*
+   - **Reflection in the $x$-axis** ($y \to -y$): $\begin{pmatrix}1 & 0 \\ 0 & -1\end{pmatrix}$ · **Reflection in the $y$-axis** ($x \to -x$): $\begin{pmatrix}-1 & 0 \\ 0 & 1\end{pmatrix}$
+   - **Reflection in the line $y = x$** ($x \leftrightarrow y$): $\begin{pmatrix}0 & 1 \\ 1 & 0\end{pmatrix}$ · **Scaling by $(s_x, s_y)$**: $\begin{pmatrix}s_x & 0 \\ 0 & s_y\end{pmatrix}$
+   - **Composition Rule**: *"Transformation $A$ followed by Transformation $B$"* $\implies$ **$M_{\text{total}} = B A$** (apply $A$ closest to vector $\mathbf{v}$, then left-multiply by $B$: $\mathbf{v}' = B(A\mathbf{v})$!).
+2. **Worked Full $3\times 3$ Matrix Inverse via Minors, Cofactors & Adjugate (必练标准全流程)**：
+   *Find the inverse $A^{-1}$ of $A = \begin{pmatrix} 1 & 2 & -1 \\ 0 & 3 & 1 \\ 2 & -1 & 2 \end{pmatrix}$.*
+   - *Step 1 (Determinant — expand along Row 2 because it has a zero!)*:
+     $C_{21} = -M_{21} = -\begin{vmatrix}2 & -1 \\ -1 & 2\end{vmatrix} = -(4 - 1) = -3$;
+     $C_{22} = +M_{22} = +\begin{vmatrix}1 & -1 \\ 2 & 2\end{vmatrix} = 2 - (-2) = 4$;
+     $C_{23} = -M_{23} = -\begin{vmatrix}1 & 2 \\ 2 & -1\end{vmatrix} = -(-1 - 4) = +5$.
+     $\det(A) = 0\cdot C_{21} + 3\cdot C_{22} + 1\cdot C_{23} = 0 + 12 + 5 = \mathbf{17 \neq 0}$ (Non-singular $\implies$ invertible!).
+   - *Step 2 (Remaining Cofactors with checkerboard signs $\begin{smallmatrix}+&-&+\\-&+&-\\+&-&+\end{smallmatrix}$)*:
+     $C_{11} = +\begin{vmatrix}3 & 1 \\ -1 & 2\end{vmatrix} = 7$, $\quad C_{12} = -\begin{vmatrix}0 & 1 \\ 2 & 2\end{vmatrix} = 2$, $\quad C_{13} = +\begin{vmatrix}0 & 3 \\ 2 & -1\end{vmatrix} = -6$;
+     $C_{31} = +\begin{vmatrix}2 & -1 \\ 3 & 1\end{vmatrix} = 5$, $\quad C_{32} = -\begin{vmatrix}1 & -1 \\ 0 & 1\end{vmatrix} = -1$, $\quad C_{33} = +\begin{vmatrix}1 & 2 \\ 0 & 3\end{vmatrix} = 3$.
+   - *Step 3 (Form Cofactor matrix $C$, **TRANSPOSE** to get $\text{adj}(A) = C^T$, and divide by $\det A = 17$)*:
+     $$
+     C = \begin{pmatrix} 7 & 2 & -6 \\ -3 & 4 & 5 \\ 5 & -1 & 3 \end{pmatrix} \implies \text{adj}(A) = C^T = \begin{pmatrix} 7 & -3 & 5 \\ 2 & 4 & -1 \\ -6 & 5 & 3 \end{pmatrix} \implies A^{-1} = \frac{1}{17}\begin{pmatrix} 7 & -3 & 5 \\ 2 & 4 & -1 \\ -6 & 5 & 3 \end{pmatrix}
+     $$
+   - *Step 4 (5-Second Sanity Check)*: Multiply Row 1 of $A$ $(1, 2, -1)$ by Col 1 of $\text{adj}(A)$ $(7, 2, -6)^T$: $7 + 4 + 6 = 17 \div 17 = 1$ ✓! Multiply Row 1 of $A$ by Col 2 $(-3, 4, 5)^T$: $-3 + 8 - 5 = 0$ ✓! **100% guaranteed correct!**
+
+---
+
+## Topic 5: Integration — Antiderivatives, Substitution, Parts & Partial Fractions
+
+### 5.1 Essential Bilingual Vocabulary (第五章核心中英术语对照)
+- **`Indefinite integral` / `Antiderivative` (不定积分/原函数，必带 `+ C` `Constant of integration`)** vs **`Definite integral` $\int_a^b f(x)\,dx$ (定积分，结果是数值，表示带符号净面积 `Signed net area`)**
+- **`Riemann sum` (黎曼和 $\lim_{\delta x \to 0}\sum f(x)\,\delta x$)** · **`Fundamental Theorem of Calculus` (微积分基本定理)** · **`Integrand` (被积函数)** · **`Limits / Bounds of integration` (积分上下限)**
+- **`Integration by substitution` (换元积分法)** · **`Integration by parts` (分部积分法)** · **`Partial fraction decomposition` (部分分式分解)** · **`Improper rational function` (假分式：分子次数 $\ge$ 分母次数，必先做 `Polynomial long division` 多项式长除)** · **`Irreducible quadratic factor` (不可约二次因式)**
+
+### 5.2 Complete Integration Strategy Decision Flowchart (考场看到积分题 5 秒选法指南)
+1. **第一眼看是不是“分子恰为分母（或内层函数）的导数倍数”**：
+   - $\int \frac{g'(x)}{g(x)}\,dx = \ln|g(x)| + C$（例：$\int \tan x\,dx = \int \frac{\sin x}{\cos x}\,dx = -\ln|\cos x| + C = \ln|\sec x| + C$；$\int \frac{x}{x^2+5}\,dx = \frac{1}{2}\ln(x^2+5) + C$）。
+   - $\int g'(x)[g(x)]^n\,dx = \frac{[g(x)]^{n+1}}{n+1} + C\ (n \neq -1)$；$\int g'(x)e^{g(x)}\,dx = e^{g(x)} + C$。
+2. **第二眼看是不是两个不同族函数的乘积（如 $x^n e^{ax}, x^n\sin ax, x^n\ln x, \arctan x$） $\implies$ `Integration by Parts` ($\int u\,dv = uv - \int v\,du$)**：
+   - 按 **`LIATE`** 顺序选 $u$（Log $>$ Inverse trig $>$ Algebraic $>$ Trig $>$ Exp）：
+   - **Worked English Example 5.1**：*Evaluate $\int_1^e x^2 \ln x\,dx$.*
+     - Choose $u = \ln x$ (**L** comes before **A**!), $dv = x^2\,dx \implies du = \frac{1}{x}dx,\ v = \frac{x^3}{3}$:
+       $$
+       \int_1^e x^2\ln x\,dx = \left[\frac{x^3}{3}\ln x\right]_1^e - \int_1^e \frac{x^3}{3}\cdot\frac{1}{x}\,dx = \left(\frac{e^3}{3}\cdot 1 - 0\right) - \frac{1}{3}\left[\frac{x^3}{3}\right]_1^e = \frac{e^3}{3} - \frac{e^3 - 1}{9} = \frac{2e^3 + 1}{9}
+       $$
+3. **第三眼看是不是有理分式 $\frac{P(x)}{Q(x)}$**：
+   - 若分母是单一二次式 $x^2 + bx + c$（无实根）：**配方 `Complete the square`** 化为 $(x + \alpha)^2 + \beta^2$，分子拆成一次导数项（出 $\ln$）+ 常数项（出 $\frac{1}{\beta}\arctan\frac{x+\alpha}{\beta}$）！
+   - 若分母可因式分解为多个因子：**`Partial Fractions`**（互异一次 $\frac{A}{x-a}$；重根 $\frac{A}{x-a} + \frac{B}{(x-a)^2}$；不可约二次 $\frac{Bx+C}{x^2+px+q}$）。
+4. **第四眼看是不是根号下二次式或三角偶次幂**：
+   - $\int \sin^2(kx)\,dx$ 或 $\int \cos^2(kx)\,dx$：**绝不能用分部积分硬绕**，直接用降幂公式 $\sin^2(kx) = \frac{1-\cos(2kx)}{2}$ 一行积出 $\frac{x}{2} - \frac{\sin(2kx)}{4k} + C$！
+   - $\sqrt{a^2 - x^2} \implies$ 三角换元 $x = a\sin\theta$；$\sqrt{x^2 + a^2} \implies x = a\tan\theta$ 或 $x = a\sinh u$（双曲换元最快：$\int \frac{dx}{\sqrt{x^2+a^2}} = \text{arsinh}\frac{x}{a} + C = \ln\left(x + \sqrt{x^2+a^2}\right) + C$）。
+
+---
+
+## Topic 6: Applications of Integration — Volumes, Arc Length, Centroids, Inertia & Signal RMS
+
+### 6.1 Essential Bilingual Vocabulary (第六章核心中英术语对照)
+- **`Area bounded by / enclosed between two curves` (两曲线围成区域的面积：$\int_a^b [y_{\text{upper}}(x) - y_{\text{lower}}(x)]\,dx$)**
+- **`Solid / Volume of revolution` (`about the x-axis / y-axis` 绕 $x$ 轴或 $y$ 轴旋转生成的旋转体体积)** · **`Disc method` vs `Washer (Annulus) method` (圆盘法 vs 空心垫圈环法)**
+- **`Arc length` / `Length of a plane curve` (平面曲线弧长)** · **`Area of a surface of revolution` (旋转曲面侧面积)**
+- **`Uniform planar lamina` (均匀平面薄板，面质量密度 `Mass per unit area` $\rho$ or $m$)** · **`First moment of mass` ($M_y, M_x$ 一阶质量矩)** · **`Centre of mass` / `Centroid` $(\bar{x}, \bar{y})$ (质心/形心)**
+- **`Second moment of mass` / `Moment of inertia` $I$ (`about an axis` 绕某轴的转动惯量)** · **`Mean value` (函数平均值)** · **`Root-Mean-Square (RMS / r.m.s.) value` (均方根有效值)**
+
+### 6.2 First-Principles Element Derivations & Complete Worked KEATS Examples (Dr. Orini 讲义全推导)
+1. **Volumes of Revolution (`Disc` & `Washer` Methods)**：
+   - 绕 $x$ 轴旋转实心区域 $0 \le y \le f(x),\ x \in [a,b]$：垂直于 $x$ 轴切薄圆盘，半径 $R = f(x)$，厚 $dx$，微元体积 $dV = \pi [f(x)]^2\,dx \implies V_x = \pi\int_a^b [f(x)]^2\,dx$。
+   - **空心旋转体（`Washer method` — 外半径 $R_{\text{out}}(x)$，内孔半径 $R_{\text{in}}(x)$）**：
+     $$
+     V_x = \pi \int_a^b \left([R_{\text{out}}(x)]^2 - [R_{\text{in}}(x)]^2\right)dx \quad \text{（**切记是平方之差 $R_{\text{out}}^2 - R_{\text{in}}^2$，绝不是差的平方 $(R_{\text{out}} - R_{\text{in}})^2$！**）}
+     $$
+   - 绕 $y$ 轴旋转：反解 $x = g(y)$ 对 $dy$ 积分 $V_y = \pi\int_c^d [g(y)]^2\,dy$，或柱壳法 `Cylindrical shells` $V_y = 2\pi\int_a^b x f(x)\,dx$。
+2. **Arc Length & Surface Area of Revolution (微元勾股定理 $ds = \sqrt{dx^2 + dy^2}$)**：
+   $$
+   ds = \sqrt{1 + \left(\frac{dy}{dx}\right)^2}\,dx \implies L = \int_a^b \sqrt{1 + \left(\frac{dy}{dx}\right)^2}\,dx, \qquad A_{\text{surface (about }x\text{-axis)}} = \int_a^b 2\pi y(x)\sqrt{1 + \left(\frac{dy}{dx}\right)^2}\,dx
+   $$
+   - **Worked KEATS Lecture Example (`Worked_examples_final.pdf` Ex 4)**：*Calculate the area of the surface generated by revolving $y = x^3$ for $0 \le x \le 4$ about the $x$-axis.*
+     - $\frac{dy}{dx} = 3x^2 \implies 1 + \left(\frac{dy}{dx}\right)^2 = 1 + 9x^4$.
+     - $A = \int_0^4 2\pi x^3 \sqrt{1 + 9x^4}\,dx$. Let $u = 1 + 9x^4 \implies du = 36x^3\,dx \implies x^3\,dx = \frac{du}{36}$; limits $x=0 \to u=1$, $x=4 \to u = 1 + 9(256) = 2305$:
+       $$
+       A = \frac{2\pi}{36}\int_1^{2305} u^{1/2}\,du = \frac{\pi}{18}\left[\frac{2}{3}u^{3/2}\right]_1^{2305} = \frac{\pi}{27}\left(2305^{3/2} - 1\right)
+       $$
+3. **Centre of Mass $(\bar{x}, \bar{y})$ & Moment of Inertia $I_y$ of a Uniform Lamina (`Ex 1 & Ex 2`)**：
+   - 对夹在上下边界 $y_2(x) \ge y_1(x)$（条带高度 $h(x) = y_2(x) - y_1(x)$）、面密度为常数 $\rho$ 的均匀薄板（$a \le x \le b$）：
+     - 总质量 $M = \rho \int_a^b h(x)\,dx = \rho A$；
+     - 绕 $y$ 轴一阶质量矩（力臂是水平坐标 **$x$**！）：$M_y = \rho\int_a^b x\,h(x)\,dx \implies \bar{x} = \frac{M_y}{M} = \frac{\int_a^b x[y_2(x)-y_1(x)]\,dx}{\int_a^b [y_2(x)-y_1(x)]\,dx}$；
+     - 绕 $x$ 轴一阶质量矩（竖直条带自身质心在高度中点 $\frac{y_1+y_2}{2}$！）：$M_x = \rho\int_a^b \left(\frac{y_1+y_2}{2}\right)(y_2 - y_1)\,dx = \frac{\rho}{2}\int_a^b \left([y_2(x)]^2 - [y_1(x)]^2\right)dx \implies \bar{y} = \frac{M_x}{M}$。
+     - 绕 $y$ 轴**转动惯量 `Moment of Inertia`**：每个竖直条带 $dm = \rho h(x)\,dx$ 到 $y$ 轴的距离均为 $x$，故：
+       $$
+       I_y = \int x^2\,dm = \rho \int_a^b x^2 h(x)\,dx
+       $$
+       *(讲义 Ex 2 结论：边长 $b$、总质量 $M = \rho b^2$ 的正方形薄板绕中心对称轴 $y$ 轴转动惯量：$I_y = \rho\int_{-b/2}^{b/2} x^2 b\,dx = \frac{\rho b^4}{12} = \frac{1}{12}Mb^2$！)*
+4. **Mean Value & Root-Mean-Square (`RMS`) Value of Biomedical Signals (`Ex 5`)**：
+   $$
+   f_{\text{mean}} = \frac{1}{b - a}\int_a^b f(t)\,dt, \qquad f_{\text{rms}} = \sqrt{\frac{1}{b - a}\int_a^b [f(t)]^2\,dt}
+   $$
+   - **Worked English Example 6.1**：*Find the mean value and RMS value of the pulsed voltage $v(t) = V_0 \sin(\omega t)$ over one half-cycle $0 \le t \le \frac{\pi}{\omega}$.*
+     - Interval length $T_{1/2} = \frac{\pi}{\omega}$.
+     - $v_{\text{mean}} = \frac{\omega}{\pi}\int_0^{\pi/\omega} V_0\sin(\omega t)\,dt = \frac{\omega V_0}{\pi}\left[-\frac{\cos(\omega t)}{\omega}\right]_0^{\pi/\omega} = \frac{V_0}{\pi}(1 - (-1)) = \frac{2V_0}{\pi} \approx 0.637 V_0$.
+     - $v_{\text{rms}}^2 = \frac{\omega}{\pi}\int_0^{\pi/\omega} V_0^2\sin^2(\omega t)\,dt = \frac{\omega V_0^2}{\pi}\int_0^{\pi/\omega}\frac{1 - \cos(2\omega t)}{2}\,dt = \frac{\omega V_0^2}{2\pi}\left[t - \frac{\sin(2\omega t)}{2\omega}\right]_0^{\pi/\omega} = \frac{V_0^2}{2} \implies v_{\text{rms}} = \frac{V_0}{\sqrt{2}} \approx 0.707 V_0$.
+
+---
+
+## Topic 7: Complex Numbers — Rectangular/Polar/Euler Forms, De Moivre & Roots
+
+### 7.1 Essential Bilingual Vocabulary (第七章核心中英术语对照)
+- **`Real part` $\text{Re}(z) = x$ (实部)** · **`Imaginary part` $\text{Im}(z) = y$ (虚部 — 注意虚部 $y$ 本身是实数，不含字母 $i$！)**
+- **`Complex conjugate` $z^* = \bar{z} = x - iy$ (共轭复数，$z z^* = x^2 + y^2 = |z|^2$)** · **`Argand diagram / Complex plane` (阿冈图/复平面)**
+- **`Cartesian / Rectangular form` $x + iy$ (直角坐标式)** · **`Polar / Trigonometric form` $r(\cos\theta + i\sin\theta)$ (极坐标三角式)** · **`Exponential / Euler form` $r e^{i\theta}$ (欧拉指数式)**
+- **`Modulus` $r = |z| = \sqrt{x^2 + y^2}$ (模)** · **`Argument` $\arg(z)$ vs `Principal argument` $\text{Arg}(z) \in (-\pi, \pi]$ (幅角 vs 主幅角)**
+- **`De Moivre's Theorem` (棣莫弗定理)** · **`n-th roots of unity` ($z^n = 1$ 的 $n$ 次单位根)** · **`Complex impedance / Phasor` (复阻抗/相量)**
+
+### 7.2 Complete Roots & De Moivre Worked Walkthrough (Week 8 `complexNumbers_WorkedSolutions.pdf` 核心题型)
+- **Worked English Example 7.1 (Finding All Cube Roots in Polar & Cartesian Form)**：
+  *Find all complex solutions to $z^3 = -8i$, expressing each root in exponential form $re^{i\theta}$ and Cartesian form $x + iy$.*
+  - *Step 1 (Write RHS in exponential form with general $+2\pi k$ period)*:
+    $-8i$ lies on the negative imaginary axis: modulus $r = 8$, principal argument $\theta = -\frac{\pi}{2}$. Thus $-8i = 8 e^{i(-\pi/2 + 2\pi k)}$.
+  - *Step 2 (Take cube root for $k = 0, 1, 2$)*:
+    $z_k = 8^{1/3} \exp\left(i\,\frac{-\pi/2 + 2\pi k}{3}\right) = 2 \exp\left(i\left(-\frac{\pi}{6} + \frac{2\pi k}{3}\right)\right)$:
+    - $k = 0$: $z_0 = 2 e^{-i\pi/6} = 2\left(\cos\frac{\pi}{6} - i\sin\frac{\pi}{6}\right) = \sqrt{3} - i$;
+    - $k = 1$: $z_1 = 2 e^{i\pi/2} = 2(0 + i\cdot 1) = 2i$ *(Check: $(2i)^3 = 8i^3 = -8i$ ✓!)*;
+    - $k = 2$: $z_2 = 2 e^{i 7\pi/6} = 2 e^{-i 5\pi/6} = -\sqrt{3} - i$.
+- **De Moivre Multiple-Angle Trig Expansion Pattern**：
+  *Express $\cos(3\theta)$ in terms of powers of $\cos\theta$*:
+  By De Moivre, $\cos(3\theta) + i\sin(3\theta) = (\cos\theta + i\sin\theta)^3 = \cos^3\theta + 3i\cos^2\theta\sin\theta - 3\cos\theta\sin^2\theta - i\sin^3\theta$. Equating real parts and using $\sin^2\theta = 1 - \cos^2\theta$:
+  $\cos(3\theta) = \cos^3\theta - 3\cos\theta(1 - \cos^2\theta) = 4\cos^3\theta - 3\cos\theta$.
+
+---
+
+## Topic 8: Sequences and Series — Progressions, Binomial, Maclaurin/Taylor & Convergence
+
+### 8.1 Essential Bilingual Vocabulary (第八章核心中英术语对照)
+- **`Sequence` $\{a_n\}$ (数列：有序列表)** vs **`Series` $\sum a_n$ (级数：各项累加和)** · **`Partial sum` $S_N$ (前 $N$ 项部分和)**
+- **`Arithmetic progression (AP)` (`Common difference` $d$ 公差)** · **`Geometric progression (GP)` (`Common ratio` $r$ 公比)**
+- **`Convergent` (收敛：部分和趋于有限极限) vs `Divergent` (发散)** · **`Radius of convergence` $R$ & `Interval of convergence` (收敛半径与收敛区间)**
+- **`Binomial expansion` (二项式展开)** · **`Maclaurin series` (在 $x=0$ 展开) vs `Taylor polynomial of degree n about x = a` ($n$ 阶泰勒多项式)** · **`Truncation error / Remainder term` (截断误差/余项)**
+
+### 8.2 Worked Taylor / Binomial / Ratio Test Exam Problems (Week 9 `L8` 核心题型)
+- **Worked English Example 8.1 (Fractional Binomial Expansion & Validity Domain)**：
+  *Find the first three non-zero terms in the binomial expansion of $f(x) = \frac{1}{\sqrt{4 - 3x}}$, and state the range of values of $x$ for which the expansion is valid.*
+  - *Step 1 (Factor out the constant $4$ so the bracket begins with **$1 + u$**!)*:
+    $$
+    (4 - 3x)^{-1/2} = 4^{-1/2}\left(1 - \frac{3}{4}x\right)^{-1/2} = \frac{1}{2}\left(1 + u\right)^{\alpha}, \quad \text{where } \alpha = -\frac{1}{2},\ u = -\frac{3}{4}x
+    $$
+  - *Step 2 (Apply $(1+u)^\alpha = 1 + \alpha u + \frac{\alpha(\alpha-1)}{2!}u^2 + \dots$)*:
+    $$
+    \frac{1}{2}\left[1 + \left(-\frac{1}{2}\right)\left(-\frac{3}{4}x\right) + \frac{(-\frac{1}{2})(-\frac{3}{2})}{2}\left(-\frac{3}{4}x\right)^2 + \cdots\right] = \frac{1}{2}\left[1 + \frac{3}{8}x + \frac{27}{128}x^2 + \cdots\right] = \frac{1}{2} + \frac{3}{16}x + \frac{27}{256}x^2 + \cdots
+    $$
+  - *Step 3 (Convergence condition $|u| < 1$)*: $\left|-\frac{3}{4}x\right| < 1 \iff |x| < \frac{4}{3}$ (i.e. $-\frac{4}{3} < x < \frac{4}{3}$).
+- **Worked English Example 8.2 (Ratio Test for Radius of Convergence)**：
+  *Determine the radius of convergence of $\sum_{n=1}^\infty \frac{(-1)^n (x - 2)^n}{n \cdot 3^n}$.*
+  - $L = \lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right| = \lim_{n\to\infty}\left|\frac{(x-2)^{n+1}}{(n+1)3^{n+1}} \cdot \frac{n\cdot 3^n}{(x-2)^n}\right| = \frac{|x - 2|}{3}\lim_{n\to\infty}\frac{n}{n+1} = \frac{|x - 2|}{3}$.
+  - Series converges absolutely when $L < 1 \iff \frac{|x - 2|}{3} < 1 \iff |x - 2| < 3 \implies$ **Radius of convergence $R = 3$** (centred at $x = 2$).
+
+---
+
+## Topic 9: Differential Equations — First/Second-Order ODEs, Euler's Method & BME Models
+
+### 9.1 Essential Bilingual Vocabulary (第九章核心中英术语对照)
+- **`Ordinary Differential Equation (ODE)` (常微分方程：仅含单一自变量导数) vs `Partial Differential Equation (PDE)` (偏微分方程)**
+- **`Order` (阶：最高阶导数的阶数)** · **`Linear` vs `Non-linear` (线性：因变量 $y$ 及其各阶导数均为一次幂且互不相乘；如含 $y^2$ 或 $y y'$ 则为非线性)** · **`Homogeneous` ($Q(x)=0$ 齐次) vs `Non-homogeneous / Inhomogeneous` (非齐次)**
+- **`Separable equation` (可分离变量方程)** · **`Integrating factor` $\mu(x)$ (积分因子)** · **`Bernoulli equation` (伯努利方程)**
+- **`Initial Value Problem (IVP)` / `Boundary condition` (初值问题/边界条件)** · **`Step size` $h$ (`Euler's numerical method` 欧拉法步长)** · **`Compartmental pharmacokinetic model` / `Windkessel haemodynamic model` (房室药代动力学模型/弹性腔血流模型)**
+
+### 9.2 Worked KEATS `Tutorial 9` Solutions (RL Circuit, Bernoulli & Euler Table)
+1. **Worked KEATS Tutorial 9 Q3 (RL Electrical Circuit Initial Value Problem)**：
+   *Solve $iR + L\frac{di}{dt} = E$ ($R, L, E$ constants) subject to $i(0) = 0$.*
+   - Divide by $L$ to get standard linear form: $\frac{di}{dt} + \frac{R}{L}i = \frac{E}{L}$.
+   - Integrating factor: $\mu(t) = e^{\int (R/L)dt} = e^{(R/L)t}$.
+   - Multiply through: $\frac{d}{dt}\left[i(t)e^{(R/L)t}\right] = \frac{E}{L}e^{(R/L)t} \implies i(t)e^{(R/L)t} = \frac{E}{L}\cdot\frac{L}{R}e^{(R/L)t} + C = \frac{E}{R}e^{(R/L)t} + C$.
+   - Apply $i(0) = 0$: $0 = \frac{E}{R}(1) + C \implies C = -\frac{E}{R}$. Divide by $e^{(R/L)t}$:
+     $$
+     i(t) = \frac{E}{R}\left(1 - e^{-(R/L)t}\right) \quad \left(\text{steady-state current } i_\infty = \frac{E}{R},\ \text{time constant } \tau = \frac{L}{R}\right)
+     $$
+2. **Worked KEATS Tutorial 9 Q4a (Bernoulli ODE)**：
+   *Find the general solution of $y' - y = x y^2$.*
+   - Bernoulli with $n = 2$: substitute $z = y^{1-2} = y^{-1} \implies \frac{dz}{dx} = -y^{-2}\frac{dy}{dx}$.
+   - Multiply original ODE by $-y^{-2}$: $-y^{-2}y' + y^{-1} = -x \implies \frac{dz}{dx} + z = -x$.
+   - Integrating factor $\mu(x) = e^{\int 1\,dx} = e^x \implies \frac{d}{dx}(z e^x) = -x e^x$.
+   - Integrate by parts ($\int (-x)e^x\,dx = -xe^x + e^x + C$): $z e^x = (1 - x)e^x + C \implies z = 1 - x + Ce^{-x} \implies y(x) = \frac{1}{1 - x + Ce^{-x}}$ (plus trivial solution $y \equiv 0$).
+3. **Worked KEATS Lecture Handout (`Eulers_Method.pdf` Exact Table)**：
+   *Use Euler's method with step size $h = 0.1$ to approximate $y(1.3)$ for $\frac{dy}{dx} = \frac{x}{y},\ y(1) = 2$, and compare with the analytical solution.*
+   - Analytical separable solution: $\int y\,dy = \int x\,dx \implies \frac{y^2}{2} = \frac{x^2}{2} + C$; $y(1)=2 \implies 2 = 0.5 + C \implies y(x) = \sqrt{x^2 + 3}$, so $y_{\text{exact}}(1.3) = \sqrt{1.69 + 3} = \sqrt{4.69} \approx \mathbf{2.165641}$.
+   - Euler iteration $y_{n+1} = y_n + 0.1\left(\frac{x_n}{y_n}\right)$:
+     - $n=0$: $x_0 = 1.0,\ y_0 = 2.000000,\ f(x_0, y_0) = 1.0/2.0 = 0.500000$;
+     - $n=1$: $x_1 = 1.1,\ y_1 = 2.0 + 0.1(0.5) = \mathbf{2.050000},\ f(x_1, y_1) = 1.1/2.05 \approx 0.536585$;
+     - $n=2$: $x_2 = 1.2,\ y_2 = 2.05 + 0.1(0.536585) = \mathbf{2.103659},\ f(x_2, y_2) = 1.2/2.103659 \approx 0.570435$;
+     - $n=3$: $x_3 = 1.3,\ y_3 = 2.103659 + 0.1(0.570435) = \mathbf{2.160702}$ (underestimates convex curve slightly, absolute error $\approx 0.0049$).
+
+---
+
+## Topic 10: Functions of Multiple Variables — Partials, Gradient, Hessian & Double Integrals
+
+### 10.1 Essential Bilingual Vocabulary (第十章核心中英术语对照)
+- **`Scalar field` $\phi(x, y)$ (标量场)** · **`Level curves / Contours` $\phi(x, y) = c$ (等值线/等势线：梯度向量 $\nabla\phi$ 处处垂直于等值线！)**
+- **`First-order partial derivatives` $\phi_x = \frac{\partial\phi}{\partial x},\ \phi_y = \frac{\partial\phi}{\partial y}$ (一阶偏导数)** · **`Mixed second-order partial derivative` $\phi_{xy} = \frac{\partial^2\phi}{\partial x\partial y}$ (混合二阶偏导数)**
+- **`Total differential` $df = \frac{\partial f}{\partial x}dx + \frac{\partial f}{\partial y}dy$ (全微分)** · **`Gradient vector` $\nabla f = \left(\frac{\partial f}{\partial x}, \frac{\partial f}{\partial y}\right)^T$ (梯度向量)** · **`Directional derivative` $D_{\hat{\mathbf{u}}}f = \nabla f \cdot \hat{\mathbf{u}}$ (沿**单位**向量 $\hat{\mathbf{u}}$ 的方向导数！)**
+- **`Tangent plane` (切平面：$z - z_0 = f_x(x_0, y_0)(x - x_0) + f_y(x_0, y_0)(y - y_0)$)**
+- **`Hessian matrix / Discriminant` $D = f_{xx}f_{yy} - (f_{xy})^2$** · **`Local maximum / Local minimum / Saddle point` (极大值点/极小值点/鞍点)**
+- **`Iterated double integral` (累次二重积分)** · **`Polar coordinates Jacobian` $dx\,dy = r\,dr\,d\theta$ (极坐标面积微元)**
+
+### 10.2 Directional Derivative, Tangent Plane & Changing to Polar Double Integrals
+1. **Directional Derivative Trap**: If a question asks *"Find the directional derivative of $f(x,y)$ at $(1,2)$ in the direction of $\mathbf{v} = 3\mathbf{i} - 4\mathbf{j}$"*, you **MUST normalise $\mathbf{v}$ to a unit vector $\hat{\mathbf{u}} = \frac{\mathbf{v}}{\|\mathbf{v}\|} = \left(\frac{3}{5}, -\frac{4}{5}\right)$ FIRST**, then compute $\nabla f(1,2)\cdot\hat{\mathbf{u}}$! The maximum rate of increase at $(1,2)$ is $\|\nabla f(1,2)\|$, occurring in the direction of $\nabla f(1,2)$.
+2. **Converting Cartesian Double Integrals to Polar Coordinates ($x^2 + y^2 = r^2$)**：
+   - 凡看到积分域是**圆盘、圆环、半圆或扇形**，或者被积函数含 **$x^2 + y^2$**（如 $e^{-(x^2+y^2)}$）：
+     - 第一象限四分之一圆：$0 \le \theta \le \frac{\pi}{2}$；上半平面半圆（$y \ge 0$）：**$0 \le \theta \le \pi$**；整圆：**$0 \le \theta \le 2\pi$**；
+     - 替换 $x = r\cos\theta,\ y = r\sin\theta$，面积元替换为 **$dx\,dy = r\,dr\,d\theta$**！
+
+---
+
+## Official KEATS Sample Exam Paper (`Exam_paper_example.pdf`) — Verbatim English Stems & Full First-Class Model Solutions
+
+### Part A: All 20 Compulsory MCQs (40 Marks)
+- **Q1.** *What value does $\frac{e^x + 3}{10e^x + 5}$ approach as $x$ becomes large and positive?*
+  Divide by $e^x$: $\frac{1 + 3e^{-x}}{10 + 5e^{-x}} \to \mathbf{\frac{1}{10}}$ (**Option b**).
+- **Q2.** *Simplify $\frac{2}{3}\ln\frac{a^2 b}{c^2} + \frac{3}{2}\ln\frac{c}{ab} - \frac{1}{2}\ln(ab)$ to a single log term.*
+  Powers: $a^{4/3 - 3/2 - 1/2} = a^{-2/3}$, $b^{2/3 - 3/2 - 1/2} = b^{-4/3}$, $c^{-4/3 + 3/2} = c^{1/6} \implies \mathbf{\ln\frac{c^{1/6}}{a^{2/3}b^{4/3}}}$ (**Option b**).
+- **Q3.** *Find $\frac{dy}{dx}$ given $y^3 + 2x = x^4 - 3y$.*
+  Implicitly differentiate: $3y^2\frac{dy}{dx} + 2 = 4x^3 - 3\frac{dy}{dx} \implies (3y^2+3)\frac{dy}{dx} = 4x^3 - 2 \implies \mathbf{\frac{dy}{dx} = \frac{4x^3 - 2}{3(y^2 + 1)}}$ (**Option d**).
+- **Q4.** *Calculate the slope of the tangent to the curve $x^3 + y^3 = 3$ at the point $(1, 1)$.*
+  $3x^2 + 3y^2\frac{dy}{dx} = 0 \implies \frac{dy}{dx} = -\frac{x^2}{y^2} = \mathbf{-1}$ at $(1,1)$ (**Option c**).
+- **Q5.** *What is the magnitude of the vector $\mathbf{r} = 3\mathbf{i} + 2\mathbf{j} + 4\mathbf{k}$?*
+  $\|\mathbf{r}\| = \sqrt{9 + 4 + 16} = \sqrt{29} \approx \mathbf{5.385}$ (**Option c**; beware Option b `29` forgot square root!).
+- **Q6.** *What is the angle between $\mathbf{r}_1 = 2\mathbf{i} - \mathbf{k}$ and $\mathbf{r}_2 = -\mathbf{i} + 4\mathbf{j} - 2\mathbf{k}$?*
+  $\mathbf{r}_1\cdot\mathbf{r}_2 = (2)(-1) + (0)(4) + (-1)(-2) = 0 \implies$ orthogonal = **`90 degrees`** (**Option a**).
+- **Q7.** *A point $(1, 2)$ is transformed by first a rotation of $45^\circ$ in an anticlockwise direction, followed by a reflection in the $x$-axis. What are the new coordinates?*
+  $\begin{pmatrix}1 & 0 \\ 0 & -1\end{pmatrix}\frac{1}{\sqrt{2}}\begin{pmatrix}1 & -1 \\ 1 & 1\end{pmatrix}\begin{pmatrix}1\\2\end{pmatrix} = \begin{pmatrix}1 & 0 \\ 0 & -1\end{pmatrix}\begin{pmatrix}-1/\sqrt{2} \\ 3/\sqrt{2}\end{pmatrix} = \left(-\frac{1}{\sqrt{2}}, -\frac{3}{\sqrt{2}}\right) \approx \mathbf{(-0.707, -2.121)}$ (**Option d**).
+- **Q8.** *What is the **minor** at location row 3, column 2 in $\begin{pmatrix}1 & 3 & -2 \\ 6 & 2 & 3 \\ -2 & -1 & 0\end{pmatrix}$?*
+  Delete row 3 & col 2: $M_{32} = \det\begin{pmatrix}1 & -2 \\ 6 & 3\end{pmatrix} = 3 - (-12) = \mathbf{15}$ (**Option d**; asks for *minor*, NOT cofactor!).
+- **Q9.** *Find $\int \frac{1}{\sqrt{x(x+1)}}\,dx$.*
+  Substitute $u = \sqrt{x}\ (dx = 2u\,du) \implies \int \frac{2\,du}{\sqrt{u^2+1}} = 2\ln(u + \sqrt{u^2+1}) + C = \mathbf{2\ln(\sqrt{x} + \sqrt{x+1}) + C}$ (**Option b**).
+- **Q10.** *Which Riemann sum limit is correct?*
+  $\mathbf{\lim_{\delta\theta\to 0}\sum_{\theta=0}^{\theta=\pi}\sin(\theta)\delta\theta = \int_0^\pi \sin\theta\,d\theta = 2}$ (**Option a**).
+- **Q11.** *What is $\int_0^2 x^2 f(x^3)\,dx$ equal to if $\int_0^8 f(x)\,dx = 9$?*
+  Let $u = x^3,\ du = 3x^2\,dx,\ u: 0\to 8 \implies \frac{1}{3}\int_0^8 f(u)\,du = \frac{9}{3} = \mathbf{3}$ (**Option b**).
+- **Q12.** *Multiply $z_1 = 4\exp(-i\pi/4)$ and $z_2 = 3\exp(i\pi/2)$ (printed with shorthand exponent).*
+  Moduli multiply $4\times 3 = 12$, arguments add $-\pi/4 + \pi/2 = +\pi/4 \implies \mathbf{12\exp(\pi/4)}$ (**Option b**).
+- **Q13.** *If $z = -1 + \sqrt{3}i$, what is the argument of $z$?*
+  Quadrant II ($x<0, y>0$): $\theta = \pi - \arctan(\sqrt{3}) = \pi - \frac{\pi}{3} = \mathbf{\frac{2\pi}{3}\text{ radians}}$ (**Option a**).
+- **Q14.** *Evaluate $\lim_{x\to 0}\frac{\cos(kx) - 1}{x^2}$.*
+  $\cos(kx) = 1 - \frac{k^2 x^2}{2} + \dots \implies \mathbf{-\frac{k^2}{2}}$ (**Option a**).
+- **Q15.** *What is $1 + r + r^2 + r^3 + r^4 + r^5$ equal to if $r \neq 1$?*
+  6 terms ($N = 6$) of GP $\implies \mathbf{\frac{1 - r^6}{1 - r}}$ (**Option d**).
+- **Q16.** *The series $1 + \frac{x^2}{1!} + \frac{x^4}{2!} + \frac{x^6}{3!} + \dots$ is the Maclaurin expansion of:*
+  Substitute $u = x^2$ into $e^u \implies \mathbf{e^{x^2}}$ (**Option a**).
+- **Q17.** *Solve $\frac{dy}{dx} + y\cos x = \cos x$.*
+  $\mu(x) = e^{\sin x} \implies \frac{d}{dx}(ye^{\sin x}) = e^{\sin x}\cos x \implies ye^{\sin x} = e^{\sin x} + e^C \implies \mathbf{y = 1 + e^C e^{-\sin x}}$ (**Option a**).
+- **Q18.** *General form of a 4th-order ODE using $x$ as dependent variable and $y$ as independent variable:*
+  $\mathbf{\frac{d^4 x}{dy^4} + f\left(x, y, \frac{dx}{dy}, \frac{d^2 x}{dy^2}, \frac{d^3 x}{dy^3}\right) = 0}$ (**Option b**).
+- **Q19.** *Given $z = 2\sin(4xy) - 3\exp(2xy) + x^2 y^2$, find $\frac{\partial^2 z}{\partial x\partial y}$.*
+  $z_y = 8x\cos(4xy) - 6x\exp(2xy) + 2x^2 y$; differentiate w.r.t. $x$ using Product Rule: $\mathbf{8\cos(4xy) - 32xy\sin(4xy) - 12xy\exp(2xy) - 6\exp(2xy) + 4xy}$ (**Option b**).
+- **Q20.** *Evaluate $I = \int_0^\pi \int_2^4 r^2\sin\theta\,dr\,d\theta$.*
+  $\left[\frac{r^3}{3}\right]_2^4 \cdot [-\cos\theta]_0^\pi = \frac{56}{3}\times 2 = \frac{112}{3} \approx \mathbf{37.33}$ (**Option c**).
+
+---
+
+### Part B & Part C: All 4 Long Structured SAQs (15 Marks Each — Complete English Model Scripts)
+
+#### Question 21 (Multivariable Potential, Hessian Saddle Point & 2D Power Integral — 15 Marks)
+*Given $\phi(x, y) = x^2 + 3xy - 3y$:*
+- **(a) [2 marks]**: $\frac{\partial\phi}{\partial x} = 2x + 3y$ and $\frac{\partial\phi}{\partial y} = 3x - 3$.
+- **(b) [6 marks]**: At a stationary point, $\frac{\partial\phi}{\partial x} = 0$ and $\frac{\partial\phi}{\partial y} = 0$:
+  $3x - 3 = 0 \implies x = 1$; substituting into $2(1) + 3y = 0$ gives $y = -\frac{2}{3}$. Thus the unique stationary point is $\left(1, -\frac{2}{3}\right)$.
+  Second-order partial derivatives: $\phi_{xx} = 2$, $\phi_{yy} = 0$, $\phi_{xy} = 3$.
+  Hessian discriminant: $D = \phi_{xx}\phi_{yy} - (\phi_{xy})^2 = (2)(0) - 3^2 = -9 < 0$.
+  **Since $D < 0$, $\left(1, -\frac{2}{3}\right)$ is a saddle point.**
+- **(c) [2 marks]**: Given $\mathbf{E} = \begin{pmatrix}\partial\phi/\partial x \\ \partial\phi/\partial y\end{pmatrix} = \begin{pmatrix}2x + 3y \\ 3x - 3\end{pmatrix}$:
+  - At the stationary point $\left(1, -\frac{2}{3}\right)$: $\mathbf{E} = \begin{pmatrix}0\\0\end{pmatrix}$, so **magnitude $\|\mathbf{E}\| = 0$** (direction is undefined).
+  - At the origin $(0, 0)$: $\mathbf{E} = \begin{pmatrix}0\\-3\end{pmatrix}$, so **magnitude $\|\mathbf{E}\| = 3$**, **pointing in the negative $y$-direction ($-\mathbf{j}$)**.
+- **(d) [5 marks]**: Power per unit area $P = \sigma(\mathbf{E}\cdot\mathbf{E})$ with $\sigma = 2$:
+  $\mathbf{E}\cdot\mathbf{E} = (2x+3y)^2 + (3x-3)^2 = 13x^2 + 12xy + 9y^2 - 18x + 9$.
+  Total power over $[0,1]\times[0,1]$:
+  $$
+  P_{\text{tot}} = 2\int_0^1 \left[\int_0^1 (13x^2 + 12xy + 9y^2 - 18x + 9)\,dx\right]dy = 2\int_0^1 \left(\frac{13}{3} + 6y + 9y^2\right)dy = 2\left[\frac{13}{3}y + 3y^2 + 3y^3\right]_0^1 = \mathbf{\frac{62}{3} \approx 20.67\text{ units}}
+  $$
+
+#### Question 22 ($3\times 3$ Eigenvalues & Orthogonal Normalised Eigenvectors — 15 Marks)
+*Given $A = \begin{pmatrix}3 & 0 & 0 \\ 0 & 2 & 3 \\ 0 & 1 & 4\end{pmatrix}$:*
+- **(a) [3 marks]**: Starting from $A\mathbf{x} = \lambda\mathbf{x}$ for a non-zero eigenvector $\mathbf{x} \neq \mathbf{0}$, rewrite as $(A - \lambda I)\mathbf{x} = \mathbf{0}$. For non-trivial solutions $\mathbf{x} \neq \mathbf{0}$ to exist, the matrix $(A - \lambda I)$ must be singular, requiring $\det(A - \lambda I) = 0$:
+  $(3 - \lambda)[(2 - \lambda)(4 - \lambda) - 3] = (3 - \lambda)(\lambda^2 - 6\lambda + 5) = 0$.
+- **(b) [3 marks]**: Factorising $(3 - \lambda)(\lambda - 1)(\lambda - 5) = 0$ yields the three eigenvalues **$\lambda_1 = 1,\ \lambda_2 = 3,\ \lambda_3 = 5$**.
+- **(c) [5 marks]**:
+  - Smallest eigenvalue $\lambda_1 = 1$: $(A - I)\mathbf{x} = \mathbf{0} \implies 2x_1 = 0,\ x_2 + 3x_3 = 0 \implies \mathbf{v}_1 = (0, -3, 1)^T$, $\|\mathbf{v}_1\| = \sqrt{10} \implies \mathbf{\hat{\mathbf{v}}_1 = \frac{1}{\sqrt{10}}(0, -3, 1)^T}$.
+  - Largest eigenvalue $\lambda_3 = 5$: $(A - 5I)\mathbf{x} = \mathbf{0} \implies -2x_1 = 0,\ x_2 - x_3 = 0 \implies \mathbf{v}_3 = (0, 1, 1)^T$, $\|\mathbf{v}_3\| = \sqrt{2} \implies \mathbf{\hat{\mathbf{v}}_3 = \frac{1}{\sqrt{2}}(0, 1, 1)^T}$.
+- **(d) [4 marks]**: Taking the cross product $\mathbf{v}_1 \times \mathbf{v}_3 = (0, -3, 1)^T \times (0, 1, 1)^T = (-4, 0, 0)^T$, choose perpendicular unit vector $\mathbf{v}_2 = (1, 0, 0)^T$. Substituting into $A\mathbf{v}_2$:
+  $A\begin{pmatrix}1\\0\\0\end{pmatrix} = \begin{pmatrix}3\\0\\0\end{pmatrix} = 3\begin{pmatrix}1\\0\\0\end{pmatrix}$, confirming $\mathbf{v}_2 = (1, 0, 0)^T$ is an eigenvector with middle eigenvalue $\lambda_2 = 3$.
+
+#### Question 23 (Two-Element Windkessel Cardiovascular ODE — 15 Marks)
+*Given $\frac{dP(t)}{dt} + \frac{P(t) - P_{\text{out}}}{RC} = \frac{Q(t)}{C},\ P(0) = P_0$:*
+- **(a) [8 marks]**: Rearrange into standard linear form $\frac{dP}{d\tau} + \frac{1}{RC}P(\tau) = \frac{Q(\tau)}{C} + \frac{P_{\text{out}}}{RC}$.
+  Integrating factor $\mu(\tau) = e^{\tau/(RC)}$. Multiply through and integrate from $\tau = 0$ to $\tau = t$:
+  $$
+  \left[e^{\tau/(RC)}P(\tau)\right]_0^t = \frac{1}{C}\int_0^t Q(\tau)e^{\tau/(RC)}\,d\tau + P_{\text{out}}\left(e^{t/(RC)} - 1\right)
+  $$
+  $$
+  \implies P(t) = P_{\text{out}} + (P_0 - P_{\text{out}})e^{-t/(RC)} + \frac{1}{C}\int_0^t Q(\tau)e^{-(t-\tau)/(RC)}\,d\tau
+  $$
+- **(b) [4 marks]**: Integrate Eq. (1) over one period $[0, T]$ and divide by $T$:
+  $\frac{P(T) - P(0)}{T} + \frac{\overline{P} - P_{\text{out}}}{RC} = \frac{\overline{Q}}{C}$. By periodicity $P(T) = P(0)$, the first term vanishes; multiplying by $C$ gives $\overline{Q} = \frac{\overline{P} - P_{\text{out}}}{R}$.
+- **(c) [3 marks]**: Setting $Q(\tau) = 0$ during diastole gives $P(t) = P_{\text{out}} + (P_0 - P_{\text{out}})e^{-t/(RC)}$. Since $R, C > 0$, $e^{-t/(RC)} \to 0$ exponentially as $t$ increases, so $P(t) \to P_{\text{out}}$.
+
+#### Question 24 (Scaffolded Partial Fractions Integration — 15 Marks)
+- **(a) [1 mark]**: $\int \frac{1}{t+3}\,dt = \ln|t+3| + C$.
+- **(b) [2 marks]**: $\int \frac{t+1}{t^2+2t+2}\,dt = \frac{1}{2}\int \frac{2t+2}{t^2+2t+2}\,dt = \frac{1}{2}\ln(t^2+2t+2) + C$.
+- **(c) [4 marks]**: $\int \frac{1}{t^2+2t+2}\,dt = \int \frac{1}{(t+1)^2 + 1}\,dt = \arctan(t+1) + C$.
+- **(d) [8 marks]**: Set $\frac{t^2 - 2t - 5}{(t+3)(t^2+2t+2)} = \frac{A}{t+3} + \frac{Bt+C}{t^2+2t+2} \implies t^2 - 2t - 5 = A(t^2+2t+2) + (Bt+C)(t+3)$.
+  $t = -3 \implies 10 = 5A \implies A = 2$; $t^2$ coeff $\implies 1 = A + B \implies B = -1$; $t = 0 \implies -5 = 4 + 3C \implies C = -3$.
+  Rewrite $-t - 3 = -(t + 1) - 2$ and combine (a)–(c):
+  $$
+  I = 2\ln|t+3| - \frac{1}{2}\ln(t^2+2t+2) - 2\arctan(t+1) + K
+  $$

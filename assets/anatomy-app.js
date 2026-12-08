@@ -385,11 +385,19 @@ a.card:hover { transform: translateY(-2px); border-color: var(--accent); }
         `;
       }
 
+      function getAnatomyNoteSection(prefix) {
+        const secs = window.KCLGetNoteSections ? window.KCLGetNoteSections("anatomy") : [];
+        return secs.find((s) => s.title.startsWith(prefix)) || null;
+      }
+
       function renderWeek(week) {
         const weekMcqs = OFFICIAL_MCQS.filter((m) => m.week === week.num);
         const idx = WEEKS.indexOf(week);
         const prev = WEEKS[idx - 1];
         const next = WEEKS[idx + 1];
+        const decoderSec = getAnatomyNoteSection("0.");
+        const weekSec = getAnatomyNoteSection(`Week ${week.num}:`);
+        const drSec = week.num === 10 ? getAnatomyNoteSection("Dissection Room") : null;
         return subnav("week") + `
           <div class="week-layout">
             <aside class="week-nav">
@@ -415,6 +423,27 @@ a.card:hover { transform: translateY(-2px); border-color: var(--accent); }
                 </div>
               </div>
 
+              ${weekSec ? `
+              <section class="bilingual-deep-wrap">
+                <div class="bilingual-deep-head">
+                  <div>
+                    <strong>📖 First-Class Bilingual Textbook Lecture · 本周中英双语教材级深度讲义与英文术语全解</strong>
+                    <small>所有专业名词均标注 KCL 原版英文学术术语（English Term）+ 生理机制推导 + 临床定量计算</small>
+                  </div>
+                  <a href="#notes/anatomy">打开 A&amp;P 完整一等笔记 →</a>
+                </div>
+                ${decoderSec ? `
+                <details class="bilingual-decoder-details">
+                  <summary>🔤 Medical English Word-Root Decoder &amp; 12 Lethal Confusable Term Pairs（医学英文词根拆词表与 12 组必考易混英文词辨析）</summary>
+                  <div class="bilingual-decoder-body">${decoderSec.html}</div>
+                </details>` : ""}
+                <div class="bilingual-lecture-sheet">
+                  ${weekSec.html}
+                  ${drSec ? `<hr style="border:0;border-top:1px solid #e2e8f0;margin:1.2rem 0">${drSec.html}` : ""}
+                </div>
+              </section>` : ""}
+
+              <h2 style="margin:1.15rem 0 .65rem;font-size:1.22rem">⚡ 高频核心公式与速记卡片（Quick Formula Cards）</h2>
               ${week.points.map((p) => `
                 <article class="point-box">
                   <h3>${esc(p.title)}</h3>
@@ -490,6 +519,7 @@ a.card:hover { transform: translateY(-2px); border-color: var(--accent); }
 
         const totalAns = OFFICIAL_MCQS.filter((m) => state.answers[m.id] !== undefined).length;
         const totalRight = OFFICIAL_MCQS.filter((m) => state.answers[m.id] === m.ans).length;
+        const sbaBankSec = getAnatomyNoteSection("Official KEATS Lecture SBA");
 
         return subnav("bank") + `
           <div class="card" style="margin-bottom:1rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.8rem">
@@ -506,6 +536,13 @@ a.card:hover { transform: translateY(-2px); border-color: var(--accent); }
               <button type="button" class="btn" id="bank-clear">清空答题记录</button>
             </div>
           </div>
+          ${sbaBankSec ? `
+          <section class="bilingual-deep-wrap" style="margin-top:0">
+            <details class="bilingual-decoder-details">
+              <summary>📄 展开全套 56 道 KEATS 官方英文原题题干与干扰项逐一排雷（Verbatim English SBA Stems &amp; Distractor Elimination）</summary>
+              <div class="bilingual-lecture-sheet">${sbaBankSec.html}</div>
+            </details>
+          </section>` : ""}
           ${filtered.length ? filtered.map(renderMcqCard).join("") : '<div class="card"><p style="margin:0">当前筛选下暂无题目（错题已全部清空！）。</p></div>'}
         `;
       }

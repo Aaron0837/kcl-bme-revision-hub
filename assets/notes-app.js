@@ -562,6 +562,209 @@ mark.hl { background: #fde047; color: #111827; padding: 0 2px; border-radius: 3p
     }));
   }
 
+  const globalParsedCache = new Map();
+  window.KCLParseNoteSections = renderMarkdownToSections;
+  window.KCLGetNoteSections = function (noteId) {
+    if (globalParsedCache.has(noteId)) return globalParsedCache.get(noteId);
+    const note = (window.KCL_BME_NOTES || []).find((n) => n.id === noteId);
+    if (!note) return [];
+    const parsed = renderMarkdownToSections(note.markdown);
+    globalParsedCache.set(noteId, parsed);
+    return parsed;
+  };
+
+  window.KCLDeepLectureCSS = `
+.bilingual-deep-wrap {
+  margin: 1rem 0 1.35rem;
+  border: 1.5px solid #99f6e4;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(12, 35, 64, 0.06);
+  overflow: hidden;
+}
+:host([data-dark="1"]) .bilingual-deep-wrap {
+  background: #131f33;
+  border-color: #1f4e58;
+}
+.bilingual-deep-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem 1rem;
+  padding: .85rem 1.25rem;
+  background: linear-gradient(90deg, #0c2340 0%, #0f766e 100%);
+  color: #ffffff;
+}
+.bilingual-deep-head strong {
+  font-size: .96rem;
+  letter-spacing: -.01em;
+}
+.bilingual-deep-head small {
+  display: block;
+  color: #ccfbf1;
+  font-size: .79rem;
+  margin-top: .12rem;
+}
+.bilingual-deep-head a {
+  display: inline-flex;
+  align-items: center;
+  padding: .34rem .75rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff !important;
+  text-decoration: none;
+  font-size: .8rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.bilingual-deep-head a:hover { background: rgba(255, 255, 255, 0.28); }
+.bilingual-decoder-details {
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+:host([data-dark="1"]) .bilingual-decoder-details {
+  background: #0e1829;
+  border-bottom-color: #263a5c;
+}
+.bilingual-decoder-details > summary {
+  cursor: pointer;
+  padding: .75rem 1.25rem;
+  font-weight: 800;
+  font-size: .9rem;
+  color: #0f766e;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+:host([data-dark="1"]) .bilingual-decoder-details > summary { color: #5eead4; }
+.bilingual-decoder-details > summary::-webkit-details-marker { display: none; }
+.bilingual-decoder-details > summary::after {
+  content: "展开英文审题词典 ▾";
+  font-size: .78rem;
+  padding: .18rem .55rem;
+  border-radius: 6px;
+  background: rgba(15, 118, 110, 0.12);
+}
+.bilingual-decoder-details[open] > summary::after { content: "收起词典 ▴"; }
+.bilingual-decoder-body, .bilingual-lecture-sheet {
+  padding: 1.15rem clamp(16px, 2.5vw, 28px) 1.35rem;
+  line-height: 1.7;
+  font-size: .95rem;
+}
+.bilingual-lecture-sheet h2 {
+  font-size: 1.28rem;
+  margin: .3rem 0 .75rem;
+  color: #0f4c5c;
+  padding-bottom: .38rem;
+  border-bottom: 2px solid #e0f2fe;
+}
+.bilingual-lecture-sheet h3, .bilingual-decoder-body h3 {
+  font-size: 1.07rem;
+  margin: 1.1rem 0 .48rem;
+  color: #1e3a5f;
+}
+.bilingual-lecture-sheet h4, .bilingual-decoder-body h4 {
+  font-size: .96rem;
+  margin: .85rem 0 .35rem;
+}
+:host([data-dark="1"]) .bilingual-lecture-sheet h2 { color: #5eead4; border-bottom-color: #1e3a5f; }
+:host([data-dark="1"]) .bilingual-lecture-sheet h3, :host([data-dark="1"]) .bilingual-decoder-body h3 { color: #93c5fd; }
+.bilingual-deep-wrap p { margin: 0 0 .72rem; }
+.bilingual-deep-wrap ul, .bilingual-deep-wrap ol { margin: .35rem 0 .85rem; padding-left: 1.45rem; }
+.bilingual-deep-wrap li { margin: .28rem 0; }
+.bilingual-deep-wrap code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: .88em;
+  background: #eef3f9;
+  color: #0f3f6e;
+  padding: .13rem .36rem;
+  border-radius: 5px;
+}
+:host([data-dark="1"]) .bilingual-deep-wrap code { background: #1e2f4d; color: #93c5fd; }
+.bilingual-deep-wrap .code-wrap {
+  position: relative;
+  margin: .8rem 0 1.05rem;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0d1b2a;
+  border: 1px solid #233a54;
+}
+.bilingual-deep-wrap .code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .38rem .8rem;
+  background: #15283d;
+  color: #9ab3cc;
+  font-size: .76rem;
+  font-family: ui-monospace, Consolas, monospace;
+}
+.bilingual-deep-wrap .copy-btn {
+  border: 1px solid #355270;
+  background: #1c3550;
+  color: #e0f2fe;
+  border-radius: 6px;
+  padding: .18rem .55rem;
+  font-size: .75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.bilingual-deep-wrap .copy-btn:hover { background: #0f766e; border-color: #14b8a6; }
+.bilingual-deep-wrap .code-wrap pre {
+  margin: 0;
+  padding: .9rem 1rem;
+  overflow-x: auto;
+  color: #e6f1ff;
+}
+.bilingual-deep-wrap .code-wrap pre code {
+  background: transparent !important;
+  color: inherit !important;
+  padding: 0;
+  font-size: .86rem;
+  line-height: 1.55;
+}
+.bilingual-deep-wrap .table-scroll {
+  overflow-x: auto;
+  margin: .75rem 0 1.05rem;
+  border: 1px solid #d7e2f0;
+  border-radius: 11px;
+}
+:host([data-dark="1"]) .bilingual-deep-wrap .table-scroll { border-color: #283b5c; }
+.bilingual-deep-wrap table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.bilingual-deep-wrap th, .bilingual-deep-wrap td {
+  padding: .55rem .75rem;
+  border-bottom: 1px solid #e3ebf5;
+  text-align: left;
+  vertical-align: top;
+}
+:host([data-dark="1"]) .bilingual-deep-wrap th, :host([data-dark="1"]) .bilingual-deep-wrap td { border-bottom-color: #223453; }
+.bilingual-deep-wrap th { background: #f1f6fc; font-weight: 800; color: #153252; }
+:host([data-dark="1"]) .bilingual-deep-wrap th { background: #1a2942; color: #bae6fd; }
+.bilingual-deep-wrap tr:last-child td { border-bottom: 0; }
+.bilingual-deep-wrap blockquote, .bilingual-deep-wrap .alert {
+  margin: .8rem 0;
+  padding: .78rem 1rem;
+  border-left: 4px solid #0f766e;
+  background: #f0fdfa;
+  border-radius: 0 10px 10px 0;
+}
+:host([data-dark="1"]) .bilingual-deep-wrap blockquote, :host([data-dark="1"]) .bilingual-deep-wrap .alert {
+  background: rgba(15, 118, 110, 0.14);
+}
+.bilingual-deep-wrap .alert-title { font-weight: 850; font-size: .84rem; margin-bottom: .22rem; text-transform: uppercase; }
+.bilingual-deep-wrap .alert-warning { border-left-color: #d97706; background: #fffbeb; color: #78350f; }
+.bilingual-deep-wrap .alert-important { border-left-color: #4f46e5; background: #eef2ff; color: #312e81; }
+.bilingual-deep-wrap .alert-caution { border-left-color: #e11d48; background: #fff1f2; color: #881337; }
+:host([data-dark="1"]) .bilingual-deep-wrap .alert-warning { background: rgba(217, 119, 6, 0.16); color: #fde68a; }
+:host([data-dark="1"]) .bilingual-deep-wrap .alert-important { background: rgba(79, 70, 229, 0.18); color: #c7d2fe; }
+:host([data-dark="1"]) .bilingual-deep-wrap .alert-caution { background: rgba(225, 29, 72, 0.18); color: #fecdd3; }
+.bilingual-deep-wrap .math-display { overflow-x: auto; padding: .35rem 0; margin: .45rem 0; }
+`;
+
   window.KCLNotesApp = {
     css: NOTES_CSS,
     markup: `<div class="wrap" id="main" tabindex="-1"></div>`,
