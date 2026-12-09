@@ -563,7 +563,28 @@ mark.hl { background: #fde047; color: #111827; padding: 0 2px; border-radius: 3p
   }
 
   const globalParsedCache = new Map();
+  const fragmentCache = new Map();
   window.KCLParseNoteSections = renderMarkdownToSections;
+  window.KCLRenderMarkdownFragment = function (md) {
+    if (!md) return "";
+    if (fragmentCache.has(md)) return fragmentCache.get(md);
+    const html = renderMarkdownToSections(String(md)).map((s) => s.html).join("\n");
+    fragmentCache.set(md, html);
+    return html;
+  };
+  window.KCLGetDeepPoint = function (subject, chapterId, index) {
+    const bucket = window.KCL_DEEP_POINTS && window.KCL_DEEP_POINTS[subject];
+    if (!bucket) return null;
+    const raw = bucket[`${chapterId}:${index}`];
+    if (!raw) return null;
+    if (typeof raw === "string") {
+      return { english: "", html: window.KCLRenderMarkdownFragment(raw) };
+    }
+    return {
+      english: raw.english || "",
+      html: window.KCLRenderMarkdownFragment(raw.md || "")
+    };
+  };
   window.KCLGetNoteSections = function (noteId) {
     if (globalParsedCache.has(noteId)) return globalParsedCache.get(noteId);
     const note = (window.KCL_BME_NOTES || []).find((n) => n.id === noteId);
@@ -762,7 +783,70 @@ mark.hl { background: #fde047; color: #111827; padding: 0 2px; border-radius: 3p
 :host([data-dark="1"]) .bilingual-deep-wrap .alert-warning { background: rgba(217, 119, 6, 0.16); color: #fde68a; }
 :host([data-dark="1"]) .bilingual-deep-wrap .alert-important { background: rgba(79, 70, 229, 0.18); color: #c7d2fe; }
 :host([data-dark="1"]) .bilingual-deep-wrap .alert-caution { background: rgba(225, 29, 72, 0.18); color: #fecdd3; }
-.bilingual-deep-wrap .math-display { overflow-x: auto; padding: .35rem 0; margin: .45rem 0; }
+.bilingual-deep-wrap .math-display, .deep-point-body .math-display { overflow-x: auto; padding: .35rem 0; margin: .45rem 0; }
+.deep-point-body { margin-top: .55rem; line-height: 1.72; font-size: .95rem; }
+.deep-point-body ul, .deep-point-body ol { margin: .35rem 0 .75rem; padding-left: 1.38rem; }
+.deep-point-body li { margin: .32rem 0; }
+.deep-point-body p { margin: 0 0 .62rem; }
+.deep-point-body code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: .87em;
+  background: #eef3f9;
+  color: #0f3f6e;
+  padding: .12rem .36rem;
+  border-radius: 5px;
+}
+:host([data-dark="1"]) .deep-point-body code { background: #1e2f4d; color: #93c5fd; }
+.deep-point-body .code-wrap {
+  position: relative;
+  margin: .65rem 0 .85rem;
+  border-radius: 11px;
+  overflow: hidden;
+  background: #0d1b2a;
+  border: 1px solid #233a54;
+}
+.deep-point-body .code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .35rem .78rem;
+  background: #15283d;
+  color: #9ab3cc;
+  font-size: .75rem;
+  font-family: ui-monospace, Consolas, monospace;
+}
+.deep-point-body .copy-btn {
+  border: 1px solid #355270;
+  background: #1c3550;
+  color: #e0f2fe;
+  border-radius: 6px;
+  padding: .16rem .52rem;
+  font-size: .74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.deep-point-body .copy-btn:hover { background: #0f766e; border-color: #14b8a6; }
+.deep-point-body .code-wrap pre {
+  margin: 0;
+  padding: .82rem .95rem;
+  overflow-x: auto;
+  color: #e6f1ff;
+}
+.deep-point-body .code-wrap pre code {
+  background: transparent !important;
+  color: inherit !important;
+  padding: 0;
+  font-size: .85rem;
+  line-height: 1.54;
+}
+.deep-point-subtitle {
+  margin: .15rem 0 .45rem !important;
+  font-size: .86rem;
+  font-weight: 650;
+  color: #0f766e;
+  letter-spacing: .01em;
+}
+:host([data-dark="1"]) .deep-point-subtitle { color: #5eead4; }
 `;
 
   window.KCLNotesApp = {

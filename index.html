@@ -304,6 +304,9 @@ a { color: #215b50; text-underline-offset: .2em; }
 
 <noscript>请在浏览器中启用 JavaScript，以打开课程、一等学位笔记、模拟卷和每日计划。</noscript>
 <script src="assets/notes-data.js"></script>
+<script src="assets/points-deep-math.js"></script>
+<script src="assets/points-deep-physics.js"></script>
+<script src="assets/points-deep-programming.js"></script>
 <script src="assets/notes-app.js"></script>
 <script src="assets/anatomy-app.js"></script>
 <script src="assets/keats-upgrades.js"></script>
@@ -341,7 +344,7 @@ function studyExercise(item,key,exam=false) {
 }
 function studyLesson(subject,id) {
   const item = studyData[subject][id];
-  return '<section class="study-lesson"><p class="study-meta">章节精讲</p><h2>'+studyEsc(item.title)+'</h2><p>'+studyEsc(item.theory)+'</p><div class="study-example"><h3>跟着算一次</h3><p>'+studyEsc(item.example)+'</p></div>'+
+  return '<section class="study-lesson"><p class="study-meta">🎯 本章工程应用主练题 · Applied Engineering Case Study</p><h2>'+studyEsc(item.title)+'</h2><p>'+studyEsc(item.theory)+'</p><div class="study-example"><h3>跟着算一次</h3><p>'+studyEsc(item.example)+'</p></div>'+
     studyExercise(item,subject+"/"+id)+'<a href="#training/home">查看进阶目录和待复练题</a></section>';
 }
 function studySave(event) {
@@ -569,10 +572,11 @@ function renderChapter(chapter) {
     <div class="list-stack">
     ${chapter.points.map((point, index) => {
       const key = pointKey(chapter, index);
+      const deep = globalThis.KCLGetDeepPoint?.("math", chapter.id, index);
       return `<article class="note" id="${key}">
         <div class="note-top"><div><h3>${escapeText(point.title)}</h3><p class="english" lang="en">${escapeText(point.english)}</p></div>
         <label class="check"><input class="mastered" type="checkbox" data-point="${key}" aria-label="已掌握 ${escapeText(point.title)}" ${revision.mastered[key] ? "checked" : ""}>已掌握</label></div>
-        <p>${escapeText(point.body)}</p>
+        ${deep ? `<div class="deep-point-body">${deep.html}</div>` : `<p>${escapeText(point.body)}</p>`}
         <p class="math">${escapeText(point.formula)}</p>
         <p class="tip"><strong>易错提醒</strong>${escapeText(point.tip)}</p>
       </article>`;
@@ -1623,9 +1627,12 @@ function renderLab(chapter) {
       </div>
       ${studyLesson("physics",chapter.id)}
 <div class="section-head"><h2>知识点与公式</h2></div>
-      <div class="stack">${chapter.points.map((p) => `<article class="card note">
-        <h3>${safe(p.title)}</h3><p>${safe(p.body)}</p><p class="formula">${safe(p.formula)}</p>
-      </article>`).join("")}</div>
+      <div class="stack">${chapter.points.map((p, idx) => {
+        const deep = globalThis.KCLGetDeepPoint?.("physics", chapter.id, idx);
+        return `<article class="card note">
+        <h3>${safe(p.title)}</h3>${deep?.english ? `<p class="deep-point-subtitle" lang="en">${safe(deep.english)}</p>` : ""}${deep ? `<div class="deep-point-body">${deep.html}</div>` : `<p>${safe(p.body)}</p>`}<p class="formula">${safe(p.formula)}</p>
+      </article>`;
+      }).join("")}</div>
       <div class="section-head"><h2>分步例题</h2></div>
       <article class="card example"><h3>${safe(chapter.example.question)}</h3>
         <details><summary>展开计算与结论</summary><p>${safe(chapter.example.answer)}</p></details>
@@ -1965,8 +1972,10 @@ function chapterView(chapter) {
       ${external(manualLink, "KEATS 课本")}</div>
     ${studyLesson("programming",chapter.id)}
 ${section("知识点与 MATLAB 示例")}
-    <div class="stack">${chapter.points.map((point) =>
-      `<article class="card note"><h3>${esc(point.title)}</h3><p>${esc(point.body)}</p>${code(point.sample)}</article>`).join("")}</div>
+    <div class="stack">${chapter.points.map((point, idx) => {
+      const deep = globalThis.KCLGetDeepPoint?.("programming", chapter.id, idx);
+      return `<article class="card note"><h3>${esc(point.title)}</h3>${deep?.english ? `<p class="deep-point-subtitle" lang="en">${esc(deep.english)}</p>` : ""}${deep ? `<div class="deep-point-body">${deep.html}</div>` : `<p>${esc(point.body)}</p>${code(point.sample)}`}</article>`;
+    }).join("")}</div>
     ${section("先独立写，再核对")}
     <article class="card"><h3>${esc(chapter.exercise.question)}</h3>
       <details><summary>查看示例与验证</summary>${code(chapter.exercise.answer)}</details></article>

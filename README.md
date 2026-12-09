@@ -74,12 +74,15 @@ kcl-bme-revision-hub/
 │   ├── 4CCYB061-Mathematics-First-Class-Notes.md           # 生医数学：10 章完整推导 + KEATS 官方样卷 24 题满分示范
 │   ├── 4CCYB050-Physics-First-Class-Notes.md               # 生医物理：2026 最新 10 讲对齐 + 电磁/量子习题课真题全解
 │   └── 4CCYB090-Computational-Statistics-And-SEM2-Notes.md # 计算统计：10 章检验决策树与代码 + 下学期三科先修导图
-├── assets/                                                 # 模块化前端样式、应用组件与离线笔记数据包
+├── assets/                                                 # 模块化前端样式、应用组件与离线笔记/逐点精讲数据包
 │   ├── hub-v2.css                                          # 现代学术风 UI 设计系统、深色模式与响应式布局
-│   ├── notes-data.js                                       # 由 scripts/build-notes-data.js 自动同步的离线笔记数据
-│   ├── notes-app.js                                        # 一等学位笔记查看器（章节秒筛、代码一键复制、A4 打印模式）
-│   ├── anatomy-app.js                                      # 4CCYB010 解剖生理 10 周交互学习、3 大生理仿真器与官方题库
-│   └── keats-upgrades.js                                   # 全站 KaTeX 公式自动渲染、Ctrl+K 全局搜索、倒计时与进度备份
+│   ├── notes-data.js                                       # 由 scripts/build-notes-data.js 自动同步的五科完整笔记包
+│   ├── points-deep-math.js                                 # 4CCYB061 数学全部 67 张独立知识点卡片逐卡深度双语讲义
+│   ├── points-deep-physics.js                              # 4CCYB050 物理全部 44 张独立知识点卡片逐卡深度双语讲义
+│   ├── points-deep-programming.js                          # 4CCYB040 MATLAB 全部 40 张独立知识点卡片底层机制与防错代码
+│   ├── notes-app.js                                        # 一等学位笔记与逐卡富格式渲染引擎（KaTeX、代码复制、A4 打印）
+│   ├── anatomy-app.js                                      # 4CCYB010 解剖生理 10 周 30 张逐点卡片、3 大生理仿真器与题库
+│   └── keats-upgrades.js                                   # 全站 KaTeX 自动渲染、Ctrl+K 双语全局搜索、倒计时与进度备份
 ├── scripts/
 │   └── build-notes-data.js                                 # 将 notes/*.md 一键同步编译至 assets/notes-data.js 的构建脚本
 └── .github/workflows/

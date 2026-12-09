@@ -159,83 +159,431 @@ a.card:hover { transform: translateY(-2px); border-color: var(--accent); }
   const WEEKS = [
     {
       id: "w1", num: 1, cw3: false, title: "解剖术语、稳态与生命大分子", english: "Intro, A&P Terminology & Molecules of Life",
-      goal: "掌握标准解剖姿势、三大切面、方位术语、正负反馈稳态，以及糖原/脂质/蛋白质四级结构。",
+      goal: "掌握标准解剖姿势、三大切面、成对方位/体表分区英文词，以及稳态正负反馈与四大生物大分子。",
       points: [
-        { title: "标准解剖学姿势与三大切面", body: "直立、平视、双足平放地面、双臂垂于体侧、前臂旋后掌心向前（Mouth closed 不是必需条件！）。正中矢状面（Midsagittal）经胸骨-脐-耻骨分左右；冠状面（Coronal）分前后；横断面（Transverse）分上下。", formula: "$\\text{Proximal (近端)} \\leftrightarrow \\text{Distal (远端)}$（例：踝部 Tarsal 在膝后腘窝 Popliteal 的 Distal 远端；肘前窝为 Cubital，颈后项区为 Nuchal）" },
-        { title: "稳态（Homeostasis）正负反馈", body: "99% 生理调节为负反馈（体温、血糖、血压反射）。四大必背正反馈：分娩催产素（Oxytocin）宫缩、凝血与血小板聚集、排卵前 LH 峰、动作电位上升支 $\\text{Na}^+$ 通道再生性开放。", formula: "$\\text{pH} = -\\log_{10}[\\text{H}^+] \\quad (\\text{动脉血正常 pH } 7.35\\text{–}7.45)$" },
-        { title: "碳水化合物、脂质与蛋白质", body: "糖原（Glycogen）是人体唯一自主合成的多糖（贮于肝与骨骼肌）。脂质区别于糖类的核心特征是氧氢比极低（lower O:H ratio），单位质量储能更高。蛋白质分一至四级结构（血红蛋白含 $2\\alpha+2\\beta$ 四亚基）。", formula: "$\\text{Carbohydrate } \\text{C}:\\text{H}:\\text{O} \\approx 1:2:1 \\quad \\text{vs} \\quad \\text{Lipid O:H } \\ll 1:2$" }
+        {
+          title: "标准解剖学姿势、三大切面与方位/体表分区词",
+          english: "Anatomical position, planes (sagittal/coronal/transverse) & directional/regional terms",
+          md: `
+- **英文核心术语**：\`Anatomical position\`（标准解剖姿势）· \`Midsagittal / Median plane\`（正中矢状面：经胸骨 \`Sternum\` - 脐 \`Umbilicus\` - 耻骨阜 \`Mons pubis\` 等分左右）· \`Coronal / Frontal plane\`（冠状面：分前后）· \`Transverse / Axial plane\`（横断面 CT/MRI 轴位：分上下）。
+- **原理彻底讲透**：
+  1. **解剖姿势必背定义（KEATS Q1a.1 真题！）**：身体直立、双眼平视前方、双足并拢平放地面（\`Feet together & flat\`）、双臂自然下垂于体侧、**前臂旋后掌心向前（\`Forearms supinated, palms facing anteriorly\`）**！注意：**闭嘴（\`Mouth closed\`）不是解剖姿势的必需条件**！而且无论病人躺着还是侧卧，所有“上下前后左右”一律以病人自己处于标准解剖姿势为准！
+  2. **四肢 vs 躯干方位词死穴**：在四肢上比较远近必须用 **\`Proximal\`（近端：靠近躯干根部）vs \`Distal\`（远端：远离躯干根部）**，绝不用 \`Superior/Inferior\`！例如踝部（\`Tarsal\`）在膝后腘窝（\`Popliteal\`）的 **\`Distal\`（远端）**（Q1a.2）！高频体表分区：肘前抽血窝 = **\`Cubital / Antecubital\`**，颈后项部 = **\`Nuchal\`**，腋窝 = \`Axillary\`，腹股沟 = \`Inguinal\`。
+`
+        },
+        {
+          title: "内环境稳态（Homeostasis）：负反馈三环路 vs 四大必背正反馈",
+          english: "Negative feedback (Receptor -> Integrating centre -> Effector) vs Positive feedback loops",
+          md: `
+- **英文核心术语**：\`Dynamic equilibrium\`（动态平衡，非死水静止！）· \`Set point\`（调定点）· \`Receptor / Sensor\`（感受器，走传入 \`Afferent\` 通路）$\\to$ \`Control / Integrating centre\`（整合中枢，如下丘脑）$\\to$ \`Effector\`（效应器，走传出 \`Efferent\` 通路）。
+- **原理彻底讲透**：
+  - **负反馈（\`Negative feedback\`，占人体调节 99%）**：输出效应与原始偏离方向**相反**以纠偏归位（体温出汗/寒战、胰岛素/胰高血糖素调血糖、颈动脉窦压力感受器反射 \`Baroreceptor reflex\` 调血压）。
+  - **正反馈（\`Positive feedback\`，考试最爱考“以下哪个属于正反馈”！）**：输出效应不断**自我放大**原始刺激直至爆发性终点事件完成——**闭眼背熟四大特例**：① **分娩宫缩**（胎头压宫颈 $\\to$ 垂体后叶释催产素 \`Oxytocin\` $\\to$ 宫缩更强）；② **凝血级联与血小板栓形成**（\`Blood clotting / Haemostasis\`）；③ **排卵前雌激素触发 LH 峰**；④ **动作电位上升支 $\\text{Na}^+$ 通道再生性爆发开放**。
+  - **酸碱缓冲**：$\\text{pH} = -\\log_{10}[\\text{H}^+]$（动脉血正常 **$\\text{pH } 7.35\\text{–}7.45$**，$<7.35$ 酸中毒 \`Acidosis\`，$>7.45$ 碱中毒 \`Alkalaemia\`；$\\text{pH}$ 每降 $1$ 个单位，$[\\text{H}^+]$ 浓度暴增 **$10$ 倍**！）。
+`
+        },
+        {
+          title: "四大生命大分子：糖原、脂质低氧氢比与蛋白质四级结构",
+          english: "Glycogen, lipid O:H ratio, protein primary-quaternary structure & ATP",
+          md: `
+- **英文核心术语**：\`Dehydration synthesis / Condensation\`（脱水缩合建聚合物）vs \`Hydrolysis\`（水解拆单体）· \`Glycogen\`（糖原）· \`Triglyceride\` & \`Amphipathic phospholipid\`（双亲性磷脂）· \`Denaturation\`（蛋白质变性）。
+- **原理彻底讲透（Q1b.1 & Q1b.2 原题排雷！）**：
+  1. **碳水化合物（Carbohydrates，$\\text{C}:\\text{H}:\\text{O} \\approx 1:2:1$）**：**糖原（\`Glycogen\`）是人体唯一自主合成的多糖**（贮存于肝脏维持血糖 + 骨骼肌供自身收缩；淀粉 \`Starch\` 与纤维素 \`Cellulose\` 是植物多糖！）。
+  2. **为什么脂质（Lipids）与糖类最本质的化学组成区别是“氧氢比极低”？** 糖类里 $\\text{O}:\\text{H} = 1:2$，而脂肪酸长烃链几乎全是 $\\text{C}$ 和 $\\text{H}$、只含极少两个氧原子（**\`much lower ratio of oxygen to hydrogen\`**），还原度高，故每克脂肪氧化释放 $9\\text{ kcal}$ 能量（糖/蛋白仅 $4\\text{ kcal/g}$）！
+  3. **蛋白质四级结构**：一级 = 氨基酸肽键序列；二级 = 氢键维系的 $\\alpha$-螺旋与 $\\beta$-折叠；三级 = 二硫键/疏水作用折叠成的单条多肽 3D 构象；**四级（\`Quaternary\`）** = **两条及以上独立多肽亚基**组装（如血红蛋白 \`Haemoglobin\` 含 $2\\alpha + 2\\beta$ 共 4 条链，肌红蛋白只有 1 条链故无四级结构！）。
+`
+        }
       ]
     },
     {
       id: "w2", num: 2, cw3: false, title: "细胞生物学与跨膜转运", english: "Cell Biology & Membrane Transport",
-      goal: "区分原核与真核细胞器分工、DNA/mRNA 碱基互补配对，以及渗透张力与主动/被动转运。",
+      goal: "区分原核与真核细胞器分工、DNA/mRNA 转录互补配对，以及渗透张力与主动/被动跨膜转运。",
       points: [
-        { title: "细胞器核心考点", body: "原核细胞无细胞核（No Nucleus，仅拟核 Nucleoid）。真核细胞核仁（Nucleolus）合成 rRNA 并组装核糖体（Ribosomes）；线粒体氧化磷酸化产 ATP；粗面内质网合成膜/分泌蛋白，滑面内质网合成类固醇并贮 $\\text{Ca}^{2+}$。", formula: "$\\text{DNA 互补: A}\\leftrightarrow\\text{T},\\ \\text{G}\\leftrightarrow\\text{C} \\quad | \\quad \\text{mRNA 转录: A}\\to\\text{U},\\ \\text{T}\\to\\text{A},\\ \\text{G}\\leftrightarrow\\text{C}$" },
-        { title: "跨膜转运与红细胞渗透", body: "$\\text{Na}^+/\\text{K}^+\\text{-ATPase}$ 每耗 1 ATP 泵出 $3\\text{ Na}^+$、泵入 $2\\text{ K}^+$。红细胞在低渗液（Hypotonic）吸水溶血，在高渗液（Hypertonic）失水皱缩（Crenation）。", formula: "$3\\,\\text{Na}^+_{\\text{out}} : 2\\,\\text{K}^+_{\\text{in}} \\text{ per ATP hydrolysed}$" }
+        {
+          title: "原核 vs 真核细胞器精准分工（核仁造核糖体！）",
+          english: "Prokaryotes vs Eukaryotes, Nucleolus -> Ribosomes, RER vs SER & Mitochondria",
+          md: `
+- **英文核心术语**：\`Prokaryote\`（原核生物：无核膜细胞核 \`No Nucleus\`，DNA 裸露在拟核区 \`Nucleoid\`，但**有核糖体 \`Ribosomes\` 和质膜**！Q2.1）· \`Nucleolus\`（核仁）· \`Rough / Smooth ER\`（粗面/滑面内质网）· \`Golgi apparatus\` · \`Lysosome\` vs \`Peroxisome\`。
+- **原理彻底讲透**：
+  - **Q2.3 高频坑：“核糖体（Ribosomes）在哪里制造组装？”** 答案是细胞核里面的**核仁（\`Nucleolus\`）**！（核仁转录 rRNA 并组装大小亚基运出核孔；千万别误选内质网 ER——粗面内质网只是核糖体附着上去合成**分泌蛋白与跨膜蛋白**的工位！游离核糖体则合成胞质自用蛋白）。
+  - **滑面内质网（SER）三大功能**：合成类固醇激素/磷脂、肝细胞解毒、**骨骼肌/心肌肌浆网贮存 $\\text{Ca}^{2+}$**！
+  - **溶酶体（Lysosome）vs 过氧化物酶体（Peroxisome）**：溶酶体含酸性水解酶（自噬消化衰老细胞器与吞噬细菌）；过氧化物酶体氧化脂肪酸并用过氧化氢酶（\`Catalase\`）分解有毒 $\\text{H}_2\\text{O}_2$。
+`
+        },
+        {
+          title: "DNA 复制 vs mRNA 转录碱基配对与细胞周期",
+          english: "Complementary DNA replication vs mRNA transcription (U replaces T!) & Mitosis",
+          md: `
+- **英文核心术语**：\`Transcription\`（核内 DNA $\\to$ mRNA）· \`Translation\`（核糖体 mRNA 密码子 \`Codon\` $\\leftrightarrow$ tRNA 反密码子 $\\to$ 多肽）· \`Uracil (U)\` vs \`Thymine (T)\` · \`Interphase (G1, S, G2)\` & \`Mitosis (PMAT)\`。
+- **原理彻底讲透（Q2.4 vs Q2.5 连环套！）**：
+  做碱基互补题**第一眼先圈出题干问的是 \`DNA strand\` 还是 \`mRNA strand\`**！
+  - **RNA 中绝对没有胸腺嘧啶 \`T\`，一律用尿嘧啶 \`U\` 代替 \`T\` 去配对模板上的 \`A\`**！而模板上的 \`T\` 依然配对出 \`A\`！
+  - 实例对照：给定模板链 \`ATGCAT\` $\\implies$ **互补 DNA 链**为 \`TACGTA\`；**互补 mRNA 链**为 **\`UACGUA\`**！
+  - **细胞周期**：间期 **S 期（Synthesis）** 完成 DNA 半保留复制；有丝分裂四期口诀 **PMAT**：前期 \`Prophase\`（染色质凝集、核膜崩解）$\\to$ 中期 \`Metaphase\`（着丝粒排赤道板）$\\to$ 后期 \`Anaphase\`（姐妹染色单体分离拉向两极）$\\to$ 末期 \`Telophase\` + 胞质分裂 \`Cytokinesis\`。
+`
+        },
+        {
+          title: "跨膜转运家族、Na⁺/K⁺-ATPase 化学计量与红细胞渗透张力",
+          english: "Passive vs Active transport, Na+/K+ pump (3 out : 2 in) & Osmolarity vs Tonicity",
+          md: `
+- **英文核心术语**：\`Simple diffusion\`（脂溶性 $\\text{O}_2, \\text{CO}_2$, 类固醇直接穿脂双层）· \`Facilitated diffusion\`（经通道或载体顺梯度，不耗 ATP，有饱和极限 $V_{\\max}$！）· \`Primary vs Secondary active transport\`（原发耗 ATP vs 继发借 $\\text{Na}^+$ 梯度如小肠/肾小管 \`SGLT\` 同向转运葡萄糖）· \`Hypotonic / Isotonic / Hypertonic\`。
+- **原理彻底讲透**：
+  1. **钠钾泵（$\\text{Na}^+/\\text{K}^+\\text{-ATPase}$）**：每水解 **1 分子 ATP**，逆浓度梯度**泵出 $3$ 个 $\\text{Na}^+$、泵入 $2$ 个 $\\text{K}^+$**（净移出 $+1$ 正电荷，属**生电泵 \`Electrogenic pump\`**，维持胞内高钾胞外高钠并防止细胞渗透肿胀！）。
+  2. **理化渗透压浓度（\`Osmolarity\`）vs 生理有效张力（\`Tonicity\`）**：
+     水永远从**低溶质浓度（高水势）流向高不可穿透溶质浓度**！正常血浆约 $290\\text{–}300\\text{ mOsm/L}$（$0.9\\%\\text{ NaCl}$ 生理盐水等张 \`Isotonic\`）：
+     - 红细胞放入**低张液（\`Hypotonic\`，如纯水或 $0.2\\%\\text{ NaCl}$）**：水涌入胞内 $\\implies$ 膨胀破裂**溶血（\`Haemolysis\`）**；
+     - 放入**高张液（\`Hypertonic\`，如 $3\\%\\text{ NaCl}$）**：水被抽干流出 $\\implies$ **皱缩呈棘刺状（\`Crenation\`）**！（注意：$300\\text{ mOsm/L}$ 尿素溶液虽是 \`Iso-osmotic\` 等渗，但尿素能自由穿入红细胞带水进去，生理上却是 \`Hypotonic\` 低张照样溶血！）。
+`
+        }
       ]
     },
     {
       id: "w3", num: 3, cw3: false, title: "骨骼系统与关节分类", english: "The Skeletal System & Joints",
-      goal: "掌握骨复合材料力学、四类骨细胞起源与功能、长骨骺板生长及滑膜关节运动学。",
+      goal: "掌握骨复合材料抗拉/抗压分工、破骨细胞血细胞起源与盐酸溶骨、长骨骺板生长及关节分类运动学。",
       points: [
-        { title: "骨基质力学与破骨细胞起源", body: "I 型胶原纤维（Collagen fibres）提供抗拉韧性防碎裂；羟基磷灰石晶体提供抗压硬度。破骨细胞（Osteoclasts）与血细胞同源（单核-巨噬细胞系），具皱褶缘（Ruffled border），分泌盐酸（HCl）溶骨释钙！", formula: "$\\text{Osteoblasts (造骨沉积)} \\leftrightarrow \\text{Osteoclasts (HCl 溶骨吸收)}$" },
-        { title: "长骨结构与关节活动度", body: "青春期身高突增靠透明软骨骺板（Epiphyseal plate）；两长骨在骨骺（Epiphysis）处构成关节。骨性结合（Synostosis）完全不动；膝关节含前/后交叉韧带（ACL/PCL）；足踝特有背屈与内翻（Dorsiflexion & Inversion），向后仰腰为过伸（Hyperextension）。", formula: "$\\text{活动度: Synostosis (不动)} < \\text{Symphysis (微动)} < \\text{Diarthrosis / Synovial (自由活动)}$" }
+        {
+          title: "骨基质复合材料力学与四类骨细胞谱系（破骨细胞源自血细胞！）",
+          english: "Collagen (tensile toughness) + Hydroxyapatite (compressive stiffness) & Osteoclast lineage",
+          md: `
+- **英文核心术语**：\`Type I Collagen fibres\`（I 型胶原纤维）· \`Hydroxyapatite\` $\\text{Ca}_{10}(\\text{PO}_4)_6(\\text{OH})_2$（羟基磷灰石矿盐）· \`Osteogenic cells\` $\\to$ \`Osteoblasts\`（成骨细胞：造骨）$\\to$ \`Osteocytes\`（骨细胞：陷窝 \`Lacunae\` 内力学感受器，经骨小管 \`Canaliculi\` 缝隙连接通讯）· \`Osteoclasts\`（破骨细胞）。
+- **原理彻底讲透（Q3.1, Q3.3, Q3.4 连考三题！）**：
+  1. **钢筋混凝土生物复合材料**：约 1/3 有机**胶原纤维相当于“钢筋”**，提供**抗拉强度与抗冲击韧性**（儿童骨骼胶原比例高，跳下不会像粉笔一样脆碎 Q3.4；缺胶原得成骨不全脆骨病！）；约 2/3 无机**羟基磷灰石相当于“混凝土”**，提供**抗压刚度**（缺钙/维 D 矿化不足致儿童佝偻病 \`Rickets\` / 成人骨软化症 \`Osteomalacia\`）。
+  2. **破骨细胞（Osteoclasts）三大独门标志**：① **起源完全不同**——它不是由骨祖细胞变来的，而是由**骨髓造血干细胞（单核-巨噬细胞系，即与血细胞 \`Blood cells\` 同源 Q3.3！）**多核融合而成；② 贴近骨面有巨大折叠的**皱褶缘（\`Ruffled border\`）**；③ 质子泵分泌**盐酸（\`Hydrochloric acid, HCl\`）**溶解无机钙盐，再释蛋白酶消化胶原（Q3.1）！
+`
+        },
+        {
+          title: "密质骨哈弗斯系统（Osteon）与长骨骺板（Epiphyseal plate）纵向生长",
+          english: "Osteon / Haversian system, Volkmann's canals, Diaphysis/Epiphysis & Endochondral ossification",
+          md: `
+- **英文核心术语**：\`Osteon\`（骨单位：中央管 \`Haversian canal\` + 同心骨板 \`Concentric lamellae\`；横向穿通管叫 \`Volkmann's / Perforating canals\`）· \`Diaphysis\`（骨干，内含黄骨髓髓腔）· \`Epiphysis\`（骨端骨骺，外覆透明关节软骨，两骨在 \`Epiphysis\` 处构成关节 Q3.5；内部松质骨小梁 \`Trabeculae\` 顺主应力方向排列并含造血**红骨髓 Red bone marrow**）· \`Epiphyseal plate\` $\\to$ \`Epiphyseal line\`。
+- **原理彻底讲透（Q3.2）**：
+  儿童与青春期身高突增（长骨变长 \`Interstitial longitudinal growth\`）靠的是骨干与骨骺之间那层**透明软骨构成的骺板（\`Epiphyseal plate\`）**——软骨细胞在朝骨骺侧不断增殖肥大，朝骨干侧不断钙化成骨；成年后软骨全部骨化闭合留下骨性残迹**骺线（\`Epiphyseal line\`）**，此后骨只能靠骨外膜（\`Periosteum\`）下增粗（\`Appositional growth\`）而不能再长长！
+`
+        },
+        {
+          title: "关节活动度三级分类、膝交叉韧带与滑膜关节解剖动作词",
+          english: "Synostosis / Synarthrosis / Amphiarthrosis / Diarthrosis, Knee ACL/PCL & Joint movements",
+          md: `
+- **英文核心术语**：\`Synostosis\`（骨性结合：两骨彻底骨化焊死，**活动度最低 LEAST movable** Q3.6！）· \`Synarthrosis\`（不动关节，如颅缝 \`Suture\`）· \`Amphiarthrosis\`（微动关节，如耻骨联合/椎间盘纤维软骨 \`Symphysis\`）· \`Diarthrosis / Synovial joint\`（自由活动的滑膜关节）。
+- **原理彻底讲透**：
+  - **膝关节（Knee joint）四大稳定结构**：**前交叉韧带 \`ACL\`**（防胫骨向前抽屉滑脱）、**后交叉韧带 \`PCL\`**（防胫骨向后滑脱 Q3.8）、内外侧副韧带及C形纤维软骨**半月板（\`Menisci\`）**缓冲减震。
+  - **必考关节动作英文成对词**：① \`Flexion\`（屈：减小关节角）vs \`Extension\`（伸）/ **\`Hyperextension\`**（超过 $180^\\circ$ 解剖位继续向后仰头或后仰弯腰 Q3.9！）；② \`Abduction\`（外展：远离身体中线抬臂）vs \`Adduction\`（内收：**Add** 拉回身体中线）；③ \`Supination\`（旋后：端汤碗 \`Soup\` 掌心朝前/上，尺桡骨平行）vs \`Pronation\`（旋前：掌心翻向后/下，桡骨斜跨尺骨）；④ 足踝专有：**\`Dorsiflexion\`（背屈勾脚尖）vs \`Plantarflexion\`（跖屈踩油门踮脚尖）**，**\`Inversion\`（足底朝内翻，最易崴脚！）vs \`Eversion\`（足底朝外翻）**（Q3.10）。
+`
+        }
       ]
     },
     {
       id: "w4", num: 4, cw3: false, title: "肌肉系统与兴奋-收缩耦联", english: "The Muscular System & EC Coupling",
-      goal: "掌握三级肌膜、肌节明暗带滑行规律、NMJ 接合褶 ACh 传递以及 Ca²⁺-肌钙蛋白与 ATP 横桥循环。",
+      goal: "掌握三级肌结缔组织鞘膜、肌节明暗带滑行规律、NMJ 接合褶传递与 Ca²⁺-肌钙蛋白及 ATP 横桥循环。",
       points: [
-        { title: "肌膜包裹与肌束构型", body: "单根肌纤维包肌内膜（Endomysium），肌束包肌束膜（Perimysium），整肌包肌外膜（Epimysium）。固定端为起点（Origin），活动端为止点（Insertion）；两侧斜入中央肌腱称双羽状肌（Bipennate）；吹气吐水原动肌为颊肌（Buccinator）。", formula: "$\\text{Sarcomere (肌节: Z disc } \\to \\text{ Z disc)：收缩时 A 带不变，I 带与 H 带缩短！}$" },
-        { title: "兴奋-收缩耦联与 ATP 作用", body: "ACh 受体集中在终板接合褶（Junctional folds）；T 小管 DHPR 激活肌浆网 RyR1 释放 $\\text{Ca}^{2+}$ 结合肌钙蛋白（Troponin），拉开原肌球蛋白。收缩前 ATP 必须先结合肌球蛋白头（Myosin head）水解蓄能，做功后新 ATP 结合使其解离（缺 ATP 致尸僵）。", formula: "$\\text{AP} \\to \\text{ACh (Junctional folds)} \\to \\text{DHPR/RyR1} \\to \\text{Ca}^{2+} + \\text{Troponin} \\to \\text{Myosin-Actin Power Stroke}$" }
+        {
+          title: "三级肌膜包裹、肌束构型与起止点/协同拮抗分工",
+          english: "Endomysium / Perimysium / Epimysium, Bipennate fascicles & Prime mover / Antagonist",
+          md: `
+- **英文核心术语**：\`Endomysium\`（肌内膜：包**单根肌纤维细胞** Q4.1！）$\\subset$ \`Perimysium\`（肌束膜：包一束肌纤维 \`Fascicle\`）$\\subset$ \`Epimysium\`（肌外膜：包整块肌肉，外接深筋膜 \`Fascia\` 与肌腱 \`Tendon\`）· \`Origin\`（起点/定点）vs \`Insertion\`（止点/动点：跨过关节附着在被拉动的骨上 Q4.2）。
+- **原理彻底讲透**：
+  - **肌束排列构型与力量对比**：肌纤维从两侧像羽毛一样斜向汇入中央肌腱称**双羽状肌（\`Bipennate\`，如股直肌 Q4.3；多羽状 \`Multipennate\` 如三角肌）**——羽状肌在有限体积内塞进了最多数量的短肌纤维（生理横截面积最大），故**爆发收缩力最大**（而平行肌 \`Parallel\` 收缩幅度行程最大）。
+  - **动作角色**：主要发力肌叫**原动肌（\`Prime mover / Agonist\`**，如屈肘时的肱二头肌；吹喇叭/吐水压扁脸颊的原动肌是**颊肌 \`Buccinator\`** Q4.4！）；反向放松配速的是**拮抗肌（\`Antagonist\`，肱三头肌）**；固定肩胛骨底座防晃动的是**固定肌（\`Fixator\`）**。
+`
+        },
+        {
+          title: "肌节（Sarcomere）超微结构与肌丝滑行明暗带变化铁律",
+          english: "Sarcomere (Z disc to Z disc), Thick (Myosin) & Thin (Actin) filaments — A band stays CONSTANT!",
+          md: `
+- **英文核心术语**：\`Sarcomere\`（肌节：**相邻两个 Z 盘 \`Z discs\` 之间的最小收缩功能单位** Q4.5！）· \`A band\`（暗带：整根粗肌丝 \`Thick myosin filament\` 长度）· \`I band\`（明带：仅含细肌丝 \`Thin actin\`，中央被 Z 盘平分）· \`H zone\`（A 带中央仅含粗肌丝无重叠区）· \`M line\`（中央固定线）。
+- **原理彻底讲透（肌丝滑行理论 \`Sliding Filament Theory\` 头号必考陷阱！）**：
+  **肌肉收缩变短时，粗肌丝和细肌丝本身的物理长度一根微米都没有变短**！只是细肌丝在横桥拉动下向中央 M 线滑入重叠：
+  - **绝对不变（CONSTANT）**：**暗带 \`A band\` 的宽度严格不变**（因为 A 带宽度定义就是粗肌丝自身的长度）！
+  - **显著变窄/消失（SHORTEN）**：① 相邻两 **Z 盘间距（肌节总长）变短**；② **明带 \`I band\` 变窄**；③ **中央 \`H zone\` 变窄乃至完全重叠消失**！
+`
+        },
+        {
+          title: "神经肌肉接头（NMJ）、兴奋-收缩耦联与 ATP 双重生死作用",
+          english: "NMJ junctional folds (ACh), T-tubule DHPR -> SR RyR1 -> Ca2+-Troponin & Myosin ATPase cycle",
+          md: `
+- **英文核心术语**：\`Neuromuscular Junction (NMJ)\` · \`Motor end-plate junctional folds\`（终板接合褶）· \`Nicotinic ACh receptor\` · \`T-tubules\`（横小管）· \`Sarcoplasmic Reticulum (SR) terminal cisternae\`（肌浆网终池）· \`Troponin & Tropomyosin\`（肌钙蛋白与原肌球蛋白）。
+- **原理彻底讲透（串联 Q4.6, Q4.7, Q4.8 三道必考真题！）**：
+  1. **电-化-电兴奋传递**：运动神经元末梢 $\\text{Ca}^{2+}$ 内流触发囊泡释 **乙酰胆碱（\`ACh\`）** $\\to$ 结合肌膜**接合褶（\`Junctional folds\`，受体最集中处 Q4.7！）**上的烟碱型阳离子通道 $\\to$ $\\text{Na}^+$ 内流产生终板电位触发肌膜动作电位（随后 \`AChE\` 酶迅速降解 ACh 防痉挛）。
+  2. **兴奋-收缩耦联（EC Coupling）**：动作电位沿 **T 小管**深入肌芯 $\\to$ 激活电压感受器 \`DHPR\` 机械拉开肌浆网终池 \`RyR1\` 通道释放海量 **$\\text{Ca}^{2+}$** $\\to$ **$\\text{Ca}^{2+}$ 必须结合在细肌丝的【肌钙蛋白 \`Troponin\`】上**（Q4.8，绝不是直接绑原肌球蛋白或肌球蛋白！），使肌钙蛋白变形拉走挡路的原肌球蛋白（\`Tropomyosin\`），暴露出肌动蛋白（\`Actin\`）上的结合位点！
+  3. **ATP 在横桥循环中的两步关键角色**：① 收缩开始前，**ATP 必须先结合到【肌球蛋白头部 \`Myosin head\`】上**（Q4.6）并水解为 $\\text{ADP}+\\text{P}_i$ 把头扳回高能待发状态（Cocking）；② 释放 $\\text{P}_i$ 完成做功拉动（Power stroke）后，**必须有新一分子 ATP 再次结合到肌球蛋白头上，横桥才能与肌动蛋白松开解离**！（人死后缺 ATP 横桥锁死解不开，即为**尸僵 \`Rigor mortis\`**！）。
+`
+        }
       ]
     },
     {
       id: "w5", num: 5, cw3: false, title: "呼吸系统、肺容量与血气运输", english: "The Respiratory System",
-      goal: "掌握气道解剖、II 型肺泡细胞表面活性物质、波义耳/查理气体定律、肺活量及 CO₂ 碳酸氢盐运输。",
+      goal: "掌握上下呼吸道解剖、II 型肺泡细胞表面活性物质、波义耳/查理通气定律、肺活量计算及 CO₂ 碳酸氢盐运输与 Bohr 效应。",
       points: [
-        { title: "气道结构与通气物理定律", body: "鼻中隔分左右鼻腔窝（Fossae），会厌（Epiglottis）守卫喉口，肺内形成支气管树（Bronchial tree）。II 型大肺泡细胞分泌表面活性物质（Surfactant）降表面张力防塌陷。吸气时肺内压必须低于大气压（波义耳定律），吸入气升温膨胀助充盈（查理定律）。", formula: "$P_{\\text{alveolar}} = \\frac{2T}{r} \\ (\\text{Laplace}), \\qquad P_1 V_1 = P_2 V_2 \\ (\\text{Boyle}), \\qquad \\frac{V_1}{T_1} = \\frac{V_2}{T_2} \\ (\\text{Charles})$" },
-        { title: "肺活量与血气 Bohr 效应", body: "肺活量 $\\text{VC} = \\text{TV} + \\text{IRV} + \\text{ERV} \\approx 4700\\text{ mL}$。70% $\\text{CO}_2$ 经碳酸（$\\text{H}_2\\text{CO}_3$）解离为 $\\text{HCO}_3^-$ 运输，故肺泡呼出的 $\\text{CO}_2$ 主要源自碳酸（Carbonic acid）。高温、高酸、高 $\\text{CO}_2$、2,3-DPG 使氧解离曲线右移（Bohr 效应）释氧。", formula: "$\\text{CO}_2 + \\text{H}_2\\text{O} \\xleftrightarrow{\\text{Carbonic anhydrase}} \\text{H}_2\\text{CO}_3 \\rightleftharpoons \\text{H}^+ + \\text{HCO}_3^-$" }
+        {
+          title: "呼吸道解剖层级、呼吸膜与 II 型肺泡表面活性物质",
+          english: "Nasal fossae, epiglottis, bronchial tree & Type II pneumocyte Surfactant (Laplace's Law)",
+          md: `
+- **英文核心术语**：\`Nasal septum & left/right nasal fossae\`（鼻中隔分左右鼻腔窝 Q5.6）· \`Epiglottis\`（弹性软骨**会厌**：吞咽时盖住喉口防食物误入气管 Q5.1！）· \`Conducting zone\`（解剖无效腔 $\\approx 150\\text{ mL}$）vs \`Respiratory zone\`（呼吸性细支气管 $\\to$ 肺泡管 $\\to$ 肺泡 \`Alveoli\`）· \`Type I vs Type II alveolar cells\`。
+- **原理彻底讲透**：
+  - **右主支气管比左主支气管更宽、更短、走向更陡直** $\\implies$ 误吸异物 80% 掉进**右肺**！（右肺 3 叶，左肺因给心脏让出心切迹仅 2 叶）。
+  - **肺泡两类细胞分工（Q5.7）**：**I 型扁平细胞**占表面积 95%，与毛细血管内皮及融合基膜构成仅 $0.5\\ \\mu\\text{m}$ 厚的血气交换屏障；**II 型大肺泡细胞（Great alveolar cells）**分泌磷脂蛋白混合物**肺表面活性物质（\`Surfactant\`）**！由拉普拉斯定律 $P = \\frac{2T}{r}$，若无表面活性物质降低水层表面张力 $T$，半径 $r$ 越小的小肺泡内压越高，会把气全挤进大肺泡而自身塌陷（早产儿肺透明膜病 \`NRDS\` 死因！）。
+`
+        },
+        {
+          title: "呼吸力学气压梯度与四大气体物理定律（Boyle / Charles / Dalton / Henry）",
+          english: "Intrapulmonary vs Intrapleural pressure & Boyle's / Charles's / Dalton's / Henry's laws",
+          md: `
+- **英文核心术语**：\`Atmospheric pressure\` $P_{\\text{atm}} = 760\\text{ mmHg}$ · \`Intrapulmonary / Intra-alveolar pressure\` $P_{\\text{alv}}$（肺内压）· \`Intrapleural pressure\` $P_{\\text{ip}} \\approx -4\\text{ mmHg}$（胸膜腔负压；刺破胸壁空气涌入负压消失肺回缩塌陷称**气胸 \`Pneumothorax\`**！）。
+- **原理彻底讲透（Q5.3 & Q5.8 必辨！）**：
+  1. **波义耳定律（\`Boyle's Law\`，恒温 $P_1 V_1 = P_2 V_2$）——安静吸气动力链**：膈肌（\`Diaphragm\`）与肋间外肌收缩 $\\to$ 胸廓容积 $V \\uparrow$ $\\to$ **肺内压 $P_{\\text{alv}}$ 降至低于大气压 $P_{\\text{atm}}$**（约 $-1\\text{ mmHg}$，Q5.8！）$\\to$ 空气顺压力差流入肺泡！（平静呼气则是弹性回缩纯被动过程）。
+  2. **查理定律（\`Charles's Law\`，恒压 $V_1/T_1 = V_2/T_2$）**：冷空气吸入呼吸道后被体温加热升温（$T \\uparrow$），体积膨胀协助充盈肺部（Q5.3 原题！）。
+  3. **道尔顿分压定律**（$P_{\\text{O}_2} = 0.209 \\times 760 \\approx 159\\text{ mmHg}$，肺泡内水汽饱和稀释后 $P_{A\\text{O}_2} \\approx 104\\text{ mmHg}$）与**亨利溶解定律**（$\\text{CO}_2$ 在血浆中的溶解度是 $\\text{O}_2$ 的 20 倍！）。
+`
+        },
+        {
+          title: "肺容量计算公式、血红蛋白氧解离曲线（Bohr 效应）与 CO₂ 碳酸氢盐运输",
+          english: "Spirometry (VC = TV + IRV + ERV), Oxyhaemoglobin Bohr shift & Carbonic anhydrase CO2 transport",
+          md: `
+- **英文核心术语**：\`Tidal Volume (TV)\` ($500\\text{ mL}$) · \`Inspiratory / Expiratory Reserve Volume (IRV 3000 / ERV 1200 mL)\` · \`Residual Volume (RV 1200 mL)\`（残气量：用力呼到底也吐不出的气体，普通肺量计测不出！）· \`Vital Capacity (VC)\`（肺活量）。
+- **原理彻底讲透（Q5.2 & Q5.4 原题！）**：
+  1. **四个基础容积加和成四大肺容量**：
+     $$
+     \\mathbf{\\text{VC (肺活量)} = \\text{TV} + \\text{IRV} + \\text{ERV} \\approx 4700\\text{ mL}}, \\qquad \\text{TLC (肺总量)} = \\text{VC} + \\text{RV} \\approx 5900\\text{ mL}
+     $$
+     （在常见单测指标中 **\`Vital Capacity\` 数值最高** Q5.2！**肺泡有效通气量** $= (\\text{TV} - 150\\text{ mL 无效腔}) \\times \\text{呼吸频率}$——浅快呼吸大半在无效腔来回倒腾，有效通气反而极低！）。
+  2. **$\\text{O}_2$ 运输与 Bohr 效应右移口诀（“运动组织又热又酸又多碳，急需血红蛋白松手放氧！”）**：98.5% $\\text{O}_2$ 绑在血红蛋白 $\\text{Fe}^{2+}$ 上；**$\\uparrow P_{\\text{CO}_2}$、$\\uparrow [\\text{H}^+]$（低 $\\text{pH}$）、$\\uparrow$ 温度、$\\uparrow\\text{ 2,3-BPG}$** 均使 S 形氧解离曲线**向右移（\`Rightward Bohr shift\`，$P_{50}$ 升高，亲和力下降，促进向缺氧组织释放 $\\text{O}_2$）**！
+  3. **$\\text{CO}_2$ 三种运输比例与 Q5.4 陷阱**：**70% 以碳酸氢根 $\\text{HCO}_3^-$ 形式**（红细胞内碳酸酐酶催化 $\\text{CO}_2 + \\text{H}_2\\text{O} \\rightleftharpoons \\mathbf{\\text{H}_2\\text{CO}_3\\text{ (碳酸)}} \\rightleftharpoons \\text{H}^+ + \\text{HCO}_3^-$，与 $\\text{Cl}^-$ 氯转移交换）+ 23% 氨基甲酰血红蛋白（绑在珠蛋白氨基上，不抢 $\\text{Fe}^{2+}$；一氧化碳 $\\text{CO}$ 才以 210 倍亲和力死抢 $\\text{Fe}^{2+}$ 成樱桃红碳氧血红蛋白！）+ 7% 物理溶解。到达肺泡时逆反应由**碳酸（\`Carbonic acid\`）**裂解变回 $\\text{CO}_2$ 呼出（Q5.4）！
+`
+        }
       ]
     },
     {
       id: "w6", num: 6, cw3: false, title: "内分泌系统与血糖/血钙稳态", english: "The Endocrine System",
-      goal: "区分下丘脑-前叶门脉系统与后叶神经束、膜受体 vs 核受体，以及胰腺/甲状腺 C 细胞激素调控。",
+      goal: "掌握下丘脑-垂体前叶门脉轴与后叶神经束、脂溶性核受体 vs 水溶性膜受体，以及血糖/血钙拮抗稳态。",
       points: [
-        { title: "下丘脑-垂体前后叶双通路", body: "前叶经门脉受控合成 6 大肽类激素（FSH, LH, ACTH, TSH, Prolactin, GH；CRH 升 ACTH/皮质醇/血糖，不升甲状腺素 Thyroxine！）。后叶经下丘脑-垂体神经束释放催产素（Oxytocin）和 ADH（神经束损毁阻断 Oxytocin/ADH；ADH 受体缺陷致尿崩脱水 Dehydration）。", formula: "$\\text{TBG (甲状腺素结合球蛋白) 是血浆载体蛋白而非激素；Insulin 受体位于靶细胞质膜表面！}$" },
-        { title: "胰腺与钙稳态", body: "胰腺（Pancreas）98% 为外分泌消化腺，仅 1–2% 为内分泌胰岛（$\\beta$ 细胞胰岛素降糖，$\\alpha$ 细胞胰高血糖素升糖）。甲状腺滤泡旁 C 细胞（C cells）分泌降钙素刺激骨钙沉积（Bone deposition），拮抗 PTH。", formula: "$\\text{High } [\\text{Ca}^{2+}] \\to \\text{Thyroid C cells (Calcitonin)} \\to \\text{Bone deposition} \\quad \\text{vs} \\quad \\text{Low } [\\text{Ca}^{2+}] \\to \\text{PTH}$" }
+        {
+          title: "下丘脑-垂体前叶（门脉血管 6 激素）vs 垂体后叶（神经束 2 激素）",
+          english: "Hypothalamo-hypophyseal portal system (Anterior FLAT PiG) vs Neural tract (Posterior Oxytocin & ADH)",
+          md: `
+- **英文核心术语**：\`Adenohypophysis / Anterior pituitary\`（腺垂体/前叶）· \`Hypophyseal portal system\`（垂体门脉系统：两级毛细血管网直达前叶）· \`Neurohypophysis / Posterior pituitary\`（神经垂体/后叶）· \`Hypothalamo-hypophyseal tract\`（下丘脑-垂体神经轴突束）。
+- **原理彻底讲透（Q6.1 & Q6.3 精准打击！）**：
+  1. **垂体后叶自己根本不合成任何激素！** 下丘脑室旁核与视上核神经元胞体造好 **催产素（\`Oxytocin\`）** 和 **抗利尿激素（\`ADH / Vasopressin\`）**，顺着**下丘脑-垂体神经束（\`Hypothalamo-hypophyseal tract\`）**轴突运到后叶末梢储存释放——因此**一旦切断这条神经束，\`Oxytocin\` 和 \`ADH\` 立刻断供**（Q6.3），而走血管门脉的前叶 6 大激素照常分泌！
+  2. **垂体前叶 6 大激素轴向严格独立（口诀 \`FLAT PiG\`）**：
+     - \`TRH\` $\\to$ \`TSH\` $\\to$ 甲状腺分泌 **甲状腺素 \`Thyroxine (T4/T3)\`**；
+     - \`CRH\` $\\to$ \`ACTH\` $\\to$ 肾上腺皮质束状带分泌 **皮质醇 \`Cortisol / Corticosterone\`** $\\to$ 促进肝糖异生**升高血糖 \`Glucose\`**！（所以 \`CRH\` 会升高 ACTH、皮质醇和血糖，**唯独不会升高甲状腺素 \`Thyroxine\`** Q6.1！）；
+     - 另有 \`GnRH \\to FSH/LH\`、\`GHRH \\to GH\`，以及多巴胺（\`PIH\`）持续抑制催乳素 \`Prolactin\`。
+`
+        },
+        {
+          title: "水溶性肽类膜受体（第二信使）vs 脂溶性类固醇/甲状腺素胞内受体 & TBG 陷阱",
+          english: "Peptide cell-surface receptors (Insulin, ADH) vs Steroid/Thyroid intracellular receptors & carrier proteins",
+          md: `
+- **英文核心术语**：\`Water-soluble peptide/catecholamine hormones\`（胰岛素、胰高血糖素、ADH、肾上腺素）· \`Second messenger (cAMP / IP3-Ca2+)\` · \`Lipid-soluble steroid & thyroid hormones\`（皮质醇、醛固酮、性激素及甲状腺素 $\\text{T}_3/\\text{T}_4$）· \`Thyroxine-Binding Globulin (TBG)\`。
+- **原理彻底讲透（Q6.4, Q6.5, Q6.6 三连击！）**：
+  1. **受体位置铁律**：**胰岛素（\`Insulin\`）是水溶性大分子蛋白质激素**，穿不过细胞膜磷脂双分子层，其受体（酪氨酸激酶受体）**100% 位于靶细胞质膜外表面（\`on the target cell membrane\` Q6.5！）**；只有脂溶性类固醇（胆固醇衍生）和例外疏水的甲状腺素 $\\text{T}_3/\\text{T}_4$ 才能自由进胞绑定**胞质/细胞核受体**直接调控基因转录，且在血液中必须挂在肝脏造的运输卡车——**甲状腺素结合球蛋白（\`TBG\`，注意 TBG 是载体球蛋白，绝对不是激素 Q6.4！）**上运输。
+  2. **“糖尿病 Diabetes mellitus” vs “尿崩症 Diabetes insipidus”（Q6.6 英文易混词坑！）**：
+     胰岛素缺乏或胰岛素受体抵抗 $\\implies$ 高血糖糖尿（\`Diabetes mellitus\`）；而 **ADH 缺乏或肾集合管 ADH 受体缺陷** $\\implies$ 肾脏无法插入 AQP2 水通道重吸收水，每天狂排十余升清水尿（尿崩症），直接后果是严重**脱水（\`Dehydration\`）**而非高血糖！
+`
+        },
+        {
+          title: "胰腺双腺体比例、胰岛血糖拮抗与甲状腺 C 细胞-甲状旁腺血钙拮抗",
+          english: "Pancreas (98% exocrine / 2% endocrine islets), Insulin vs Glucagon & Calcitonin (C cells) vs PTH",
+          md: `
+- **英文核心术语**：\`Exocrine acini\`（外分泌腺泡，经导管排胰液入十二指肠，占胰腺体积 **98%–99%**！）vs \`Endocrine Islets of Langerhans\`（无导管入血的内分泌胰岛，仅占 **1%–2%** Q6.7！）· \`Alpha cells (Glucagon)\` vs \`Beta cells (Insulin)\` · \`Parafollicular C cells (Calcitonin)\` vs \`Parathyroid Hormone (PTH)\`。
+- **原理彻底讲透**：
+  1. **血糖双激素负反馈**：餐后高血糖 $\\to$ 胰岛 **$\\beta$ 细胞**释**胰岛素（\`Insulin\`）** $\\to$ 促肌肉/脂肪膜上 \`GLUT4\` 上膜摄取葡萄糖、促肝/肌糖原合成降血糖（注意脑神经元摄糖不依赖胰岛素！）；饥饿低血糖 $\\to$ 胰岛 **$\\alpha$ 细胞**释**胰高血糖素（\`Glucagon\`）** $\\to$ 促肝糖原分解（\`Glycogenolysis\`）与糖异生（\`Gluconeogenesis\`）升血糖。
+  2. **血钙双激素负反馈（Q6.8）**：血 $\\text{Ca}^{2+}$ 偏高 $\\to$ 甲状腺**滤泡旁 C 细胞（\`C cells\`）**分泌**降钙素（\`Calcitonin\`）**，抑制破骨细胞并**刺激成骨细胞骨钙沉积（\`stimulate bone deposition\`）**；血 $\\text{Ca}^{2+}$ 偏低 $\\to$ 甲状旁腺主细胞分泌 **PTH**（激活破骨溶骨释钙 + 肾重吸收钙并活化骨化三醇促肠吸钙）。
+`
+        }
       ]
     },
     {
       id: "w7", num: 7, cw3: true, title: "神经系统、GHK 膜电位与脑神经 [CW3 重点]", english: "The Nervous System",
-      goal: "CW3 核心周！精通中间神经元、6 种胶质细胞、郎飞结跳跃传导、Nernst/GHK 方程及交感/副交感受体。",
+      goal: "CW3 必拿满分核心周！彻底吃透神经元与 6 类胶质细胞、郎飞结跳跃传导、Nernst & GHK 定量计算及交感/副交感与 12 对脑神经。",
       points: [
-        { title: "神经元、胶质细胞与跳跃传导", body: "神经整合主要由中间神经元（Interneurons）执行；成熟神经元胞体无中心粒（Centrioles）。CNS 抗感染吞噬靠小胶质细胞（Microglia），髓鞘由少突胶质细胞形成（PNS 为施万细胞）。电压门控离子通道密度最高在郎飞结（Nodes of Ranvier），仅在有髓纤维发生跳跃式传导（Saltatory conduction）。", formula: "$E_X = \\frac{RT}{zF}\\ln\\frac{[X]_o}{[X]_i}, \\qquad V_m = \\frac{RT}{F}\\ln\\left(\\frac{P_K[\\text{K}^+]_o + P_{Na}[\\text{Na}^+]_o + P_{Cl}[\\text{Cl}^-]_i}{P_K[\\text{K}^+]_i + P_{Na}[\\text{Na}^+]_i + P_{Cl}[\\text{Cl}^-]_o}\\right)$" },
-        { title: "自主神经系统与 12 对脑神经", body: "交感（胸腰 T1–L2）节后释去甲肾上腺素作用于 $\\alpha_1, \\beta_1, \\beta_2$；副交感（脑骶 CN III, VII, IX, X, S2–S4，迷走神经 CN X 占 75%）节后释 ACh 作用于毒蕈碱 $M_2/M_3$ 受体。", formula: "$E_K \\approx -90\\text{ mV},\\quad V_{\\text{rest}} \\approx -70\\text{ mV},\\quad E_{\\text{Na}} \\approx +60\\text{ mV}$" }
+        {
+          title: "神经元无中心粒特征、中间神经元整合与 CNS/PNS 六大胶质细胞分工",
+          english: "Afferent / Interneuron (90%!) / Efferent, lack of Centrioles & the 6 Neuroglia types",
+          md: `
+- **英文核心术语**：\`Sensory / Afferent\`（感觉传入）$\\to$ \`Interneurons\`（中间神经元：占 CNS 神经元 **90%**，执行**信息整合决策 \`Integrative functions\`** Q7.1！）$\\to$ \`Motor / Efferent\`（运动传出）· \`Nissl bodies\`（粗面内质网）· \`Axon hillock / Initial segment\`（轴丘触发区）。
+- **原理彻底讲透（覆盖 Q7.1, Q7.3, Q7.4！）**：
+  1. **为什么脑卒中死掉的成熟神经元不能自己分裂长出新的？（Q7.3）** 因为成熟神经元处于 $G_0$ 终末分化态，胞体（\`Soma\`）**缺乏有丝分裂拉纺锤丝必需的中心粒（\`lacks Centrioles\`）**！（但胞体内有巨大细胞核、核仁、发达粗面内质网尼氏体以及随年龄堆积的脂褐素 \`Lipofuscin\`）。
+  2. **六大神经胶质细胞（Neuroglia）一表封神（必考配对！）**：
+     - **CNS 四剑客**：① **小胶质细胞 \`Microglia\`** = CNS 驻留巨噬细胞，**吞噬病原体抗感染（\`fight infections\` Q7.4！）**；② **少突胶质细胞 \`Oligodendrocytes\`** = 一胞伸多臂包裹多根 **CNS 轴突髓鞘**（多发性硬化症 MS 自身免疫攻击靶点！）；③ **星形胶质细胞 \`Astrocytes\`** = 诱导**血脑屏障 \`BBB\`**、缓冲胞外 $\\text{K}^+$ 与回收谷氨酸；④ **室管膜细胞 \`Ependymal cells\`** = 脉络丛分泌脑脊液 \`CSF\`。
+     - **PNS 双卫士**：⑤ **施万细胞 \`Schwann cells\`** = 一对一卷绕 **PNS 外周神经髓鞘**（吉兰-巴雷综合征靶点，可引导外周轴突再生）；⑥ **卫星细胞 \`Satellite cells\`** = 包裹外周神经节胞体。
+`
+        },
+        {
+          title: "Nernst 与 GHK 膜电位定量计算、动作电位全期通道与郎飞结跳跃传导",
+          english: "Nernst & Goldman-Hodgkin-Katz (GHK) equations, Action Potential phases & Saltatory conduction",
+          md: `
+- **英文核心术语**：\`Resting membrane potential\` ($V_{\\text{rest}} \\approx -70\\text{ mV}$) · \`Threshold\` ($-55\\text{ mV}$) · \`Depolarisation / Overshoot\` ($+30\\text{ mV}$) · \`Repolarisation & Hyperpolarisation\` · \`Absolute vs Relative refractory period\`（绝对不应期：$\\text{Na}^+$ 失活门锁死，决定了动作电位单向传播与最高发放频率！）· \`Nodes of Ranvier & Saltatory conduction\`。
+- **原理彻底讲透（覆盖 Q7.2, Q7.5 及 KEATS GHK 仿真！）**：
+  1. **能斯特单离子平衡电位 vs GHK 多离子稳态膜电位**（$37^\\circ\\text{C}$ 下 $\\frac{RT}{F}\\ln 10 \\approx 61.5\\text{ mV}$）：
+     $$
+     E_X = \\frac{61.5\\text{ mV}}{z}\\log_{10}\\!\\left(\\frac{[X]_o}{[X]_i}\\right), \\qquad V_m = 61.5\\log_{10}\\!\\left(\\frac{P_K[\\text{K}^+]_o + P_{\\text{Na}}[\\text{Na}^+]_o + P_{\\text{Cl}}[\\text{Cl}^-]_i}{P_K[\\text{K}^+]_i + P_{\\text{Na}}[\\text{Na}^+]_i + P_{\\text{Cl}}[\\text{Cl}^-]_o}\\right)
+     $$
+     - **看清阴离子 $\\text{Cl}^-$ ($z = -1$) 在 GHK 里的倒置**：分子放的是**胞内 $[\\text{Cl}^-]_i$**，分母放胞外 $[\\text{Cl}^-]_o$！
+     - 静息时 $P_K : P_{\\text{Na}} \\approx 40 : 1$，故 $V_{\\text{rest}} (-70\\text{ mV})$ 贴近 $E_K (-90\\text{ mV})$；**高钾血症（$[\\text{K}^+]_o \\uparrow$）**使内外钾浓度比缩水，$E_K$ 和 $V_{\\text{rest}}$ **变得没那么负（异常持续去极化！）**，引发致死性心律失常！动作电位上升支 $P_{\\text{Na}}$ 暴增数百倍，$V_m$ 冲向 $E_{\\text{Na}} (+60\\text{ mV})$。
+  2. **郎飞结跳跃式传导（Q7.2 & Q7.5）**：有髓神经纤维被绝缘脂质髓鞘包裹的节间区几乎无通道，**电压门控 $\\text{Na}^+/\\text{K}^+$ 通道密度最高集中在裸露的郎飞结（\`Nodes of Ranvier\` Q7.2）**，局部电流在相邻郎飞结间高速跳跃再生（**\`Saltatory conduction\`，仅发生在有髓神经纤维 \`Myelinated nerve fibres\` Q7.5！**），速度飙至 $120\\text{ m/s}$ 且大幅节省钠钾泵 ATP 耗能！
+`
+        },
+        {
+          title: "中枢脑区定位、脊髓背入腹出铁律、自主神经受体与 12 对脑神经",
+          english: "Brain regions, Spinal dorsal-sensory / ventral-motor law, ANS receptors & 12 Cranial Nerves",
+          md: `
+- **英文核心术语**：\`Cerebral lobes\`（额叶中央前回躯体运动 + Broca 运动语言中枢；顶叶中央后回躯体感觉；枕叶视觉；颞叶听觉 + Wernicke 理解语言）· \`Cerebellum\`（小脑：协调平衡）· \`Medulla oblongata\`（延髓：呼吸与心血管生命中枢！）· \`Dorsal root (afferent) vs Ventral root (efferent)\`。
+- **原理彻底讲透**：
+  - **脊髓神经根铁律（Bell-Magendie Law）**：**背根（后根 \`Dorsal root\`）只进感觉传入纤维**（胞体在背根神经节 DRG）；**腹根（前根 \`Ventral root\`）只出运动传出纤维**！
+  - **交感（Sympathetic，胸腰 T1–L2，战或逃）vs 副交感（Parasympathetic，脑干 CN III, VII, IX, X + 骶 S2–S4，休养生息）**：
+    - 所有自主神经**节前**神经元一律释 \`ACh\` 激活节后烟碱 \`Nicotinic\` 受体；
+    - **交感节后**（除汗腺外）释 **去甲肾上腺素 \`Norepinephrine (NE)\`**：作用于血管平滑肌 $\\alpha_1$（缩血管升压）、心脏 **$\\beta_1$**（升心率与心肌收缩力）、支气管平滑肌 **$\\beta_2$**（扩张支气管——哮喘吸入沙丁胺醇就是 $\\beta_2$ 激动剂！）；
+    - **副交感节后**（**迷走神经 \`CN X Vagus\` 占全身副交感纤维 75%**！）释 **\`ACh\`** 作用于靶器官毒蕈碱型受体（窦房结 **$M_2$** 降心率，支气管/胃肠腺体 $M_3$ 缩支气管促消化）。
+`
+        }
       ]
     },
     {
       id: "w8", num: 8, cw3: true, title: "心血管系统、ECG 与心输出量计算 [CW3 重点]", english: "The Cardiovascular System",
-      goal: "CW3 核心周！精通心腔瓣膜血流、电传导系统（排除腱索！）、ECG 异常判读与 SV/EF/CO 定量计算。",
+      goal: "CW3 必拿满分核心周！掌握左右心瓣膜血流路径、心脏传导系统（排除腱索！）、快慢反应心肌动作电位、ECG 判读及 SV/EF/CO 定量计算。",
       points: [
-        { title: "心腔瓣膜与电传导系统", body: "右房经三尖瓣（Tricuspid）入右室；左房接收通常 4 条肺静脉（Four pulmonary veins），经二尖瓣（Mitral/Bicuspid）入左室。传导系统：SA 结 $\\to$ AV 结 $\\to$ 希氏束 $\\to$ 束支 $\\to$ 浦肯野纤维（腱索 Tendinous cords 是机械拉绳，不属于传导系统！）。若 SA 结受损，AV 结逸搏心率约 45 bpm 且 ECG 无 P 波！", formula: "$\\text{SV} = \\text{EDV} - \\text{ESV}, \\qquad \\text{EF} = \\frac{\\text{SV}}{\\text{EDV}}\\times 100\\%, \\qquad \\text{CO} = \\text{HR} \\times \\text{SV}$" },
-        { title: "心动周期、心音与 Frank-Starling 定律", body: "P 波=心房去极化，QRS=心室去极化，T 波=心室复极化。S1 心音=房室瓣关闭，S2 心音=半月瓣关闭。前负荷 EDV 增大拉伸心肌增强搏出量（Frank-Starling 定律）；交感 $\\beta_1$ 升心率与收缩力，迷走 $M_2$ 降心率。", formula: "$\\text{例(官方 Q8.3): EDV}=90\\text{ mL},\\ \\text{ESV}=60\\text{ mL},\\ \\text{CO}=2.55\\text{ L/min} \\implies \\text{SV}=30\\text{ mL},\\ \\text{EF}=33\\%,\\ \\text{HR}=85\\text{ bpm}$" }
+        {
+          title: "双循环心腔瓣膜路径、冠脉舒张期灌注与电传导系统（腱索不是导电组织！）",
+          english: "Heart chambers, 4 valves, 4 pulmonary veins & Cardiac conduction system vs Tendinous cords",
+          md: `
+- **英文核心术语**：\`Tricuspid valve\`（右房室三尖瓣 Q8.2）· \`Pulmonary semilunar valve\` · \`Four pulmonary veins\`（**通常共 4 条肺静脉**把富氧血注入左心房 Q8.5！肺静脉是全身唯一流淌动脉血的静脉！）· \`Mitral / Bicuspid valve\`（左房室二尖瓣）· \`Aortic semilunar valve\` · \`Chordae tendineae / Tendinous cords\`（腱索）。
+- **原理彻底讲透（覆盖 Q8.1, Q8.2, Q8.4, Q8.5！）**：
+  1. **左心室壁厚度是右心室的 $3$ 倍**：左右心室每搏射出的血量 SV **严格相等**（约 $70\\text{ mL}$），但左心室要顶开高压体循环（峰值 $120\\text{ mmHg}$），右心室只需推低压肺循环（$25\\text{ mmHg}$）！且左心室收缩期挤压肌壁内血管，故**左冠状动脉主要在心室舒张期（\`Diastole\`）获得血液灌注**！
+  2. **心脏兴奋传导系统 5 站顺序（Q8.1 必排干扰项！）**：
+     **窦房结 \`SA node\`**（右房壁主起搏点，$60\\text{–}100\\text{ bpm}$）$\\to$ **房室结 \`AV node\`**（故意延搁 $\\sim 100\\text{ ms}$，保证心房先把血挤进心室再触发心室收缩！）$\\to$ **房室束/希氏束 \`AV bundle (Bundle of His)\`**（穿纤维骨骼唯一电通道）$\\to$ **左右束支 \`Bundle branches\`** $\\to$ **浦肯野纤维 \`Purkinje fibres\`**（极速传遍心室肌）。**注意：腱索（\`Tendinous cords\`）+ 乳头肌只是拉住二/三尖瓣叶防止收缩期翻入心房的胶原拉绳，绝不传导生物电（Q8.1）！**
+  3. **Q8.4 经典临床心电判读**：若病人心率跌至 **$45\\text{ bpm}$ 且 ECG 上完全没有 P 波** $\\implies$ 说明**窦房结受损（\`Damage to the SA node\`）**，由次级起搏点房室结（固有频率 $40\\text{–}50\\text{ bpm}$）接管发出交界性逸搏心律（\`Nodal rhythm\`）！
+`
+        },
+        {
+          title: "起搏细胞（Ca²⁺ 上升支）vs 心室肌细胞（250 ms Ca²⁺ 平台期防强直！）与 ECG 波段",
+          english: "SA nodal pacemaker potential (If, Ca2+) vs Ventricular plateau AP (Phase 2 L-type Ca2+) & ECG",
+          md: `
+- **英文核心术语**：\`Funny current\` $I_f$ ($\\text{Na}^+$ 缓慢内流自动去极化) · \`Phase 2 Plateau\`（2 期平台期：L 型 $\\text{Ca}^{2+}$ 内流与 $\\text{K}^+$ 外流持平）· \`Long absolute refractory period\`（超长绝对不应期 $\\approx 250\\text{ ms}$）· \`P wave / PR interval / QRS complex / ST segment / T wave\`。
+- **原理彻底讲透**：
+  1. **两种心肌细胞动作电位千万别张冠李戴**：
+     - **窦房结慢反应起搏细胞**：无稳定静息电位！$-60\\text{ mV}$ 起靠 $I_f$ 通道缓慢爬坡至 $-40\\text{ mV}$ 阈值，**0 期去极化上升支靠的是慢钙通道 $\\text{Ca}^{2+}$ 内流**（而非快钠通道！）；
+     - **心室工作肌快反应细胞**：静息 $-90\\text{ mV}$；0 期快 $\\text{Na}^+$ 通道暴冲至 $+20\\text{ mV}$；**最独特的是长达 $200\\text{–}250\\text{ ms}$ 的 2 期平台期（L 型 $\\text{Ca}^{2+}$ 内流触发钙诱导钙释放收缩）**！这造就了几乎与整个收缩期等长的**超长绝对不应期**，确保心肌在舒张充盈前**绝对不可能像骨骼肌那样发生持续强直痉挛（\`Prevents tetanus\`——心脏一旦强直不舒张就停止泵血致死！）**。
+  2. **标准 Lead II 心电图（ECG）五坐标**：**P 波** = 心房去极化；**PR 间期**（$0.12\\text{–}0.20\\text{ s}$，延长 = 房室传导阻滞 \`Heart block\`）；**QRS 波群** = 心室去极化（心房复极化被淹没在 QRS 里）；**ST 段** = 心室平台期全去极化（抬高/压低 = 急性心肌梗死/缺血！）；**T 波** = 心室复极化。
+`
+        },
+        {
+          title: "心动周期四期瓣膜开闭、心音 S1/S2 与心输出量（SV / EF / CO）必考计算",
+          english: "Cardiac cycle (Isovolumetric phases = ALL 4 valves closed!), Heart sounds & CO = HR x SV",
+          md: `
+- **英文核心术语**：\`End-Diastolic Volume (EDV)\`（舒张末期最大充盈容积，前负荷 \`Preload\`）· \`End-Systolic Volume (ESV)\`（射血后残余容积）· \`Stroke Volume (SV)\` · \`Ejection Fraction (EF%)\` · \`Cardiac Output (CO)\` · \`Isovolumetric contraction & relaxation\`（等容收缩期与等容舒张期）。
+- **原理彻底讲透（Q8.3 定量必考题！）**：
+  1. **瓣膜只认两边压力差的单向门铁律**：
+     - 心室充盈期：$P_{\\text{房}} > P_{\\text{室}}$ $\\implies$ 房室瓣开、半月瓣关；
+     - **等容收缩期（\`Isovolumetric contraction\`）**：心室刚开始收缩，$P_{\\text{室}}$ 刚超过 $P_{\\text{房}}$ **啪地撞关房室瓣（产生第一心音 \`S1 "Lub"\`！）**，但 $P_{\\text{室}}$ 还没达到主动脉压（$80\\text{ mmHg}$），半月瓣也没开——**全心 4 个瓣膜全部紧闭**，血液进出不得故容积恒为 EDV 不变而压力火箭般飙升！
+     - 射血期：$P_{\\text{室}} > P_{\\text{主动脉}}$ $\\implies$ 半月瓣冲开射血，容积从 EDV 降到 ESV；
+     - **等容舒张期（\`Isovolumetric relaxation\`）**：心室舒张 $P_{\\text{室}}$ 跌破主动脉压，动脉血回冲**撞关半月瓣（产生第二心音 \`S2 "Dub"\` 及主动脉重搏切迹 \`Dicrotic notch\`！）**，但仍高于心房压——**4 个瓣膜再次全部紧闭**！
+  2. **三大黄金公式与单位换算（KEATS Q8.3 原题手算）**：
+     $$
+     \\mathbf{\\text{SV} = \\text{EDV} - \\text{ESV}}, \\qquad \\mathbf{\\text{EF} = \\frac{\\text{SV}}{\\text{EDV}}\\times 100\\%}, \\qquad \\mathbf{\\text{CO} = \\text{HR} \\times \\text{SV}}
+     $$
+     *Q8.3 原题演练*：儿童心室 $\\text{EDV} = 90\\text{ mL},\\ \\text{ESV} = 60\\text{ mL},\\ \\text{CO} = 2.55\\text{ L/min}$ $\\implies$ $\\text{SV} = 90 - 60 = \\mathbf{30\\text{ mL}}$；$\\text{EF} = \\frac{30}{90}\\times 100\\% = \\mathbf{33\\%}$；把 $\\text{CO}$ 化成 **$2550\\text{ mL/min}$** 除以 $30\\text{ mL/beat}$ 得 $\\text{HR} = \\mathbf{85\\text{ bpm}}$！
+`
+        }
       ]
     },
     {
       id: "w9", num: 9, cw3: true, title: "血液、血管与泊肃叶血流动力学 [CW3 重点]", english: "Blood & Blood Vessels",
-      goal: "CW3 核心周！精通血浆蛋白/血清定义、造血与凝血、头颈动脉、静脉容量血管及 Poiseuille / Starling 方程。",
+      goal: "CW3 必拿满分核心周！精通血浆 vs 血清、抗体 γ-球蛋白、止血三步曲、动静脉组织学分工，以及 MAP、Poiseuille r⁴ 流阻与 Starling 滤过压计算。",
       points: [
-        { title: "血液成分、抗体与血清", body: "全血细胞生成称造血（Haemopoiesis）。血浆白蛋白维持胶体渗透压 $\\pi_c$；抗体属于 $\\gamma$-球蛋白（Gamma globulins）；血清（Serum）= 血浆减去纤维蛋白原等凝血蛋白（Clotting proteins）！", formula: "$\\text{MAP} \\approx \\text{DBP} + \\frac{1}{3}(\\text{SBP} - \\text{DBP}) = \\text{CO} \\times \\text{TPR}$" },
-        { title: "血管分工与泊肃叶四次方定律", body: "头颈部主供血动脉为颈总动脉（Common carotid artery）。微动脉（Arterioles）决定外周阻力 TPR；静脉（Veins）容纳全身 ~65% 血液（容量血管）！", formula: "$R = \\frac{8\\eta L}{\\pi r^4}, \\qquad Q = \\frac{\\Delta P \\pi r^4}{8\\eta L}, \\qquad \\text{NFP} = (P_c - P_{if}) - (\\pi_c - \\pi_{if})$" }
+        {
+          title: "血液组分、血浆蛋白三巨头（抗体=γ球蛋白）、血清定义与 ABO/Rh 血型止血",
+          english: "Haemopoiesis, Plasma proteins (Albumin / Gamma globulins / Fibrinogen), Serum & Haemostasis",
+          md: `
+- **英文核心术语**：\`Haematocrit / Packed Cell Volume\`（红细胞比容 $\\approx 42\\%\\text{–}47\\%$）· \`Haemopoiesis\`（全血细胞造血生成 Q9.2！）vs \`Erythropoiesis\`（肾缺氧释 \`EPO\` 促红细胞生成）vs \`Haemostasis\`（止血）vs \`Haemolysis\`（溶血）。
+- **原理彻底讲透（覆盖 Q9.1, Q9.2, Q9.3！）**：
+  1. **血浆三大蛋白与“血清（Serum）”一字千金定义**：
+     - **白蛋白（\`Albumin\`，占 60%，肝脏合成）**：维持**血浆胶体渗透压 $\\pi_c \\approx 26\\text{ mmHg}$**（肝硬化低白蛋白必致全身水肿！）；
+     - **球蛋白（\`Globulins\`）**：$\\alpha/\\beta$ 运输脂质铁铜，而 B 淋巴浆细胞分泌的**抗体（免疫球蛋白 \`Antibodies\`）属于【$\\gamma$-球蛋白 \`Gamma globulins\`】**（Q9.1！）；
+     - **纤维蛋白原（\`Fibrinogen\`，占 4%）**：凝血级联终点被凝血酶（\`Thrombin\`，需 $\\text{Ca}^{2+}$ 因子 IV 参与）切割聚合成不溶性纤维蛋白网（\`Fibrin\`）。**把血液静置凝固后抽走纤维蛋白原等凝血蛋白（\`Clotting proteins\`）剩下的清液就叫【血清 \`Serum = Plasma - Clotting proteins\`】**（Q9.3！）！
+  2. **ABO 输血凝集原则**：看供血者红细胞表面**抗原（Antigen）**会不会撞上受血者血浆里的预存**抗体（Antibody）**——**O 型 $\\text{Rh}^-$** 红细胞无 A/B/D 抗原，为万能供红细胞者；**AB 型 $\\text{Rh}^+$** 血浆无抗 A/抗 B/抗 D 抗体，为万能受血者。
+`
+        },
+        {
+          title: "全身血管组织学三膜对比、主要动脉干（颈总动脉）与静脉 65% 容量库",
+          english: "Tunica intima/media/externa, Elastic vs Resistance vs Capacitance (Veins 65%!) vessels",
+          md: `
+- **英文核心术语**：\`Tunica intima\`（内膜内皮）· \`Tunica media\`（中膜平滑肌+弹力纤维——**动静脉最显著厚度差异层**！）· \`Tunica externa / adventitia\`（外膜，大血管外膜含滋养血管 \`Vasa vasorum\`）· \`Common carotid artery\`（颈总动脉 Q9.4）。
+- **原理彻底讲透（覆盖 Q9.4 & Q9.5！）**：
+  1. **五级血管功能标签必背配对**：
+     - **大弹性动脉（主动脉、颈总动脉——供应头颈部的主干动脉 Q9.4！）**：富含弹力板，收缩期膨胀储蓄势能、舒张期回弹维持连续血流（**Windkessel 风箱阻尼血管**）；
+     - **小动脉与微动脉（\`Arterioles\`）**：中膜平滑肌环最发达，受交感 $\\alpha_1$ 与局部代谢物调控改变管径，贡献全身最大压降，称**阻力血管（\`Resistance vessels\`，决定总外周阻力 TPR）**；
+     - **毛细血管（\`Capillaries\`）**：仅单层内皮+基膜，流速最慢、总横截面积最大，称**交换血管**（分连续型、肾/肠有孔型 \`Fenestrated\`、肝/脾窦状隙 \`Sinusoid\`）；
+     - **静脉与小静脉（\`Veins & Venules\`）**：管壁薄、腔大、顺应性极高、带单向静脉瓣（配合骨骼肌泵与呼吸泵促回心），**静息时容纳全身 $60\\%\\text{–}65\\%$ 的总血量**（Q9.5！千万别误选大动脉或毛细血管！），称**容量血管（\`Capacitance / Reservoir vessels\`）**！
+`
+        },
+        {
+          title: "平均动脉压 MAP、泊肃叶 r⁴ 四次方流阻定律与毛细血管 Starling 净滤过压",
+          english: "MAP = DBP + (SBP-DBP)/3, Hagen-Poiseuille R ~ 1/r^4 & Starling Net Filtration Pressure (NFP)",
+          md: `
+- **英文核心术语**：\`Systolic / Diastolic / Pulse Pressure\` ($\text{PP} = \\text{SBP} - \\text{DBP}$) · \`Mean Arterial Pressure (MAP)\` · \`Total Peripheral Resistance (TPR)\` · \`Laminar viscosity\` $\\eta$ · \`Hydrostatic pressure\` $P_c$ vs \`Colloid osmotic (oncotic) pressure\` $\\pi_c$。
+- **原理彻底讲透（CW3 三大必算定量公式！）**：
+  1. **平均动脉压 MAP（为什么不是收缩压和舒张压除以 2？）**：安静心率下心室舒张期占心动周期约 $2/3$、收缩期仅占 $1/3$，故时间加权平均偏向舒张压：
+     $$
+     \\mathbf{\\text{MAP} \\approx \\text{DBP} + \\frac{1}{3}(\\text{SBP} - \\text{DBP}) = \\frac{2\\,\\text{DBP} + \\text{SBP}}{3}}, \\qquad \\Delta P = \\text{MAP} - \\text{CVP} \\approx \\text{CO} \\times \\text{TPR}
+     $$
+     *（例：血压 $120/80\\text{ mmHg} \\implies \\text{PP} = 40,\\ \\text{MAP} = 80 + 40/3 = \\mathbf{93.3\\text{ mmHg}}$！）*
+  2. **泊肃叶定律（Hagen-Poiseuille Law）的四次方威力**：
+     $$
+     \\mathbf{R = \\frac{8\\eta L}{\\pi r^4}}, \\qquad \\mathbf{Q = \\frac{\\Delta P}{R} = \\frac{\\Delta P\\,\\pi r^4}{8\\eta L}}
+     $$
+     微动脉半径仅收缩减半（$r \\to r/2$），流阻暴增 **$2^4 = 16$ 倍**，同压差下血流量骤降至 **$1/16$**！红细胞增多症脱水使血液黏度 $\\eta$ 升高也会正比增加流阻。
+  3. **毛细血管 Starling 流体交换方程**：
+     $$
+     \\mathbf{\\text{NFP} = (P_c - P_{if}) - (\\pi_c - \\pi_{if})}
+     $$
+     动脉端 $P_c (35) > \\pi_c (25) \\implies \\text{NFP} \\approx +10\\text{ mmHg}$（**净滤过 \`Filtration\` 出血管**）；静脉端 $P_c$ 跌至 $16 < \\pi_c (25) \\implies \\text{NFP} \\approx -9\\text{ mmHg}$（**85% 液体重吸收 \`Reabsorption\` 回血管**，剩余 15% 约 $3\\text{ L/day}$ 由淋巴管回收防淋巴水肿！）。
+`
+        }
       ]
     },
     {
       id: "w10", num: 10, cw3: false, title: "泌尿系统、肾单位滤过与逆流倍增", english: "The Urinary System",
-      goal: "掌握肾被膜层次、肾内动脉分支序列、肾小体组成、GFR 滤过压及髓袢逆流倍增与 RAAS/ADH 调控。",
+      goal: "掌握肾被膜层次、肾内动脉逐级分支、肾小体与足细胞滤过屏障、GFR 调节及肾小管逆流倍增与激素水盐稳态。",
       points: [
-        { title: "肾脏层次、血管树与肾小体", body: "最紧贴肾皮质的是纤维囊（Fibrous capsule）。动脉序列：肾动脉 $\\to$ 段 $\\to$ 叶间 $\\to$ 弓状动脉（Arcuate，紧接进入小叶间之前！） $\\to$ 小叶间 $\\to$ 入球微动脉（Afferent arterioles，每肾约 100 万条，数量最多！） $\\to$ 肾小球毛细血管球（Glomerulus） $\\to$ 出球微动脉。肾小球 + 肾小囊 = 肾小体（Renal corpuscle）。", formula: "$\\text{NFP}_{\\text{glom}} = P_{GC}(55) - P_{BC}(15) - \\pi_{GC}(30) \\approx +10\\text{ mmHg} \\implies \\text{GFR} \\approx 125\\text{ mL/min}$" },
-        { title: "分段重吸收与激素水盐调节", body: "PCT 重吸收 65% 水盐与 100% 葡萄糖；髓袢降支透水、升支粗段 NKCC2 泵盐不透水建立髓质高渗；醛固酮保钠排钾，ADH 插入 AQP2 水通道浓缩尿液，ANP 排钠利尿。", formula: "$C_x = \\frac{U_x \\cdot \\dot{V}}{P_x} \\quad (C_{\\text{inulin}} = \\text{GFR})$" }
+        {
+          title: "肾脏被膜三层次、肾内血管树完整路径与 100 万条入球微动脉",
+          english: "Fibrous capsule -> Perirenal fat -> Renal fascia & Renal -> Interlobar -> Arcuate -> Interlobular -> Afferent",
+          md: `
+- **英文核心术语**：\`Retroperitoneal\`（腹膜后器官 T12–L3，右肾受肝脏挤压略低于左肾）· \`Fibrous capsule\`（纤维囊）· \`Arcuate arteries\`（弓状动脉）· \`Interlobular / Cortical radiate arteries\`（小叶间动脉）· \`Afferent -> Glomerulus -> Efferent -> Peritubular capillaries / Vasa recta\`（人体罕见的**动脉门脉双毛细血管串联床**！）。
+- **原理彻底讲透（一举包揽 Q10.2, Q10.3, Q10.5 三道官方原题！）**：
+  1. **肾外保护层由内向外贴肾排序（Q10.2）**：最紧贴肾皮质表面的是坚韧胶原**纤维囊（\`Fibrous capsule\`）** $\\to$ 中层减震**肾周脂肪囊（\`Perirenal fat capsule\`）** $\\to$ 外层固定锚定**肾筋膜（\`Renal fascia\`）**。
+  2. **必背肾内动脉分支链（一字不可跳步 Q10.5！）**：
+     腹主动脉 $\\to$ **肾动脉 \`Renal\`** $\\to$ 段动脉 \`Segmental\` $\\to$ **叶间动脉 \`Interlobar\`**（穿肾柱上行）$\\to$ **弓状动脉 \`Arcuate\`**（在皮髓质交界处拐 $90^\\circ$ 弯——**恰好位于进入小叶间动脉的前一站** Q10.5！）$\\to$ **小叶间动脉 \`Interlobular\`** $\\to$ **入球微动脉 \`Afferent arterioles\`**（每侧肾有约 $100$ 万个肾单位，就配 **$100$ 万条入球微动脉，数量远超肾盏、锥体与共用集合管** Q10.3！）$\\to$ **肾小球毛细血管球 \`Glomerulus\`** $\\to$ 出球微动脉 \`Efferent\`。
+`
+        },
+        {
+          title: "肾小体（肾小球+肾小囊）三层滤过屏障、GFR 净滤过压与自身调节",
+          english: "Renal corpuscle = Glomerulus + Bowman's capsule, Podocytes & GFR = Kf x NFP (125 mL/min)",
+          md: `
+- **英文核心术语**：\`Glomerulus\`（紧凑毛细血管球 Q10.1）+ \`Glomerular / Bowman's capsule\`（鲍曼氏囊）= **\`Renal corpuscle\`（肾小体 Q10.4！切勿误选 \`Renal capsule\` 或 \`Nephron\`！）** · \`Fenestrated endothelium + Basement membrane + Podocyte filtration slits\`（三层电荷/孔径滤过屏障）。
+- **原理彻底讲透**：
+  1. **为什么血浆蛋白和血细胞进不了原尿？** 有孔内皮挡住血细胞，富含负电荷糖蛋白的基膜与脏层**足细胞（\`Podocytes\`）**足突裂孔膜靠孔径 + 同种负电荷静电排斥，把带负电的白蛋白死死拦在血液里！（肾炎屏障受损即出现蛋白尿 \`Proteinuria\`）。
+  2. **肾小球滤过率 GFR 定量计算与肌源性/管球反馈自身调节**：
+     因出球微动脉管径比入球更细提供高下游阻力，肾小球静水压高达 $P_{GC} = 55\\text{ mmHg}$：
+     $$
+     \\text{NFP} = P_{GC}(55) - P_{BC}(15) - \\pi_{GC}(30) = \\mathbf{+10\\text{ mmHg}} \\implies \\text{GFR} \\approx \\mathbf{125\\text{ mL/min} = 180\\text{ L/day}}
+     $$
+     （每天滤过 $180\\text{ L}$ 原尿，99% 被肾小管重吸收，最终仅排尿 $1\\text{–}2\\text{ L/day}$！全身动脉血压在 $80\\text{–}180\\text{ mmHg}$ 波动时，靠**肌源性舒缩**与致密斑 \`Macula densa\` **管球反馈**调节入球微动脉口径维持 GFR 恒定；若缩入球微动脉则 $P_{GC}\\downarrow, \\text{GFR}\\downarrow$；轻度缩出球微动脉则憋高 $P_{GC}\\uparrow$ 托住 GFR！）。
+`
+        },
+        {
+          title: "肾小管分段转运、髓袢逆流倍增机制、激素调控（RAAS/ADH/ANP）与肾清除率",
+          english: "PCT (100% glucose Tm), Loop of Henle countercurrent multiplier, RAAS/ADH & Renal Clearance",
+          md: `
+- **英文核心术语**：\`Proximal Convoluted Tubule (PCT)\` · \`Nephron loop / Loop of Henle\`（降支细段 vs 升支粗段）· \`Juxtaglomerular apparatus (Renin -> Ang II -> Aldosterone)\` · \`Collecting duct Aquaporin-2 (ADH)\` · \`Renal clearance\` $C_x = \\frac{U_x \\dot{V}}{P_x}$。
+- **原理彻底讲透**：
+  1. **四段流水线精准分工**：
+     - **近曲小管（\`PCT\`，重吸收主力军！）**：等渗重吸收 **65% 水和 $\\text{NaCl}$**，以及 **100% 葡萄糖与氨基酸**（靠 \`SGLT\` 载体，但载体有最大转运极限 \`Transport maximum\` $T_m \\approx 375\\text{ mg/min}$——糖尿病血糖 $> 180\\text{ mg/dL}$ 超过肾糖阈把载体占满，多余葡萄糖漏进终尿引发渗透性多尿！），并主动**分泌（\`Tubular secretion\`）** $\\text{H}^+$、肌酐与青霉素类药物入小管腔；
+     - **亨利氏髓袢逆流倍增（\`Countercurrent multiplier\`）**：**降支细段只透水不泵盐**（一路浓缩至髓质深部 $1200\\text{ mOsm/L}$），**升支粗段绝对不透水、拼命用 \`NKCC2\` 主动往髓质间质泵盐**（建立皮质 $300 \\to$ 髓质 $1200\\text{ mOsm/L}$ 的渗透压梯度，直小血管 \`Vasa recta\` 逆流交换保住梯度不被冲走！）；
+     - **远曲小管后段与集合管（受三大激素按需精调！）**：① **RAAS 系统**：低血压/低钠 $\\to$ 球旁细胞释**肾素 \`Renin\`** $\\to$ **血管紧张素 II \`Ang II\`**（强缩血管并缩出球微动脉）$\\to$ 肾上腺皮质球状带释**醛固酮 \`Aldosterone\`**（上调主细胞 $\\text{ENaC}$ **保 $\\text{Na}^+$ 排 $\\text{K}^+$**）；② **抗利尿激素 \`ADH\`**：高血浆渗透压触发，在集合管顶膜插入 **\`AQP2\` 水通道**借髓质高渗把水抽回血，排出高渗浓缩尿；③ 心房过度牵张释 **\`ANP\` 心房钠尿肽**排钠利尿降压。
+  2. **肾清除率金标准公式**：$C_x = \\frac{U_x \\cdot \\dot{V}}{P_x}$（单位 $\\text{mL/min}$）：**菊粉 \`Inulin\`**（既不重吸收也不分泌）的清除率严格等于 **$\\text{GFR}$**（临床用内源性肌酐 \`Creatinine\` 近似估算）；若 $C_x < \\text{GFR}$（如葡萄糖 $C_{\\text{glucose}} = 0$、尿素）说明发生了**净重吸收**；若 $C_x > \\text{GFR}$（如对氨基马尿酸 \`PAH\`）说明发生了**肾小管净分泌**！
+`
+        }
       ]
     }
   ];
@@ -443,12 +791,12 @@ a.card:hover { transform: translateY(-2px); border-color: var(--accent); }
                 </div>
               </section>` : ""}
 
-              <h2 style="margin:1.15rem 0 .65rem;font-size:1.22rem">⚡ 高频核心公式与速记卡片（Quick Formula Cards）</h2>
+              <h2 style="margin:1.15rem 0 .65rem;font-size:1.22rem">🔬 本周核心知识点逐卡精讲（Point-by-Point Deep Bilingual Breakdown）</h2>
               ${week.points.map((p) => `
                 <article class="point-box">
                   <h3>${esc(p.title)}</h3>
-                  <p style="margin:0">${p.body}</p>
-                  <div class="formula-strip">${p.formula}</div>
+                  ${p.english ? `<p class="deep-point-subtitle" lang="en">${esc(p.english)}</p>` : ""}
+                  <div class="deep-point-body">${window.KCLRenderMarkdownFragment ? window.KCLRenderMarkdownFragment(p.md) : esc(p.md || "")}</div>
                 </article>
               `).join("")}
 

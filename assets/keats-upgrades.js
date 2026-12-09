@@ -468,32 +468,39 @@
     const apps = window.KCLApplicationsRef;
     if (apps) {
       for (const ch of apps.math?.data?.chapters || []) {
-        for (const pt of ch.points || []) {
+        (ch.points || []).forEach((pt, idx) => {
+          const dp = window.KCL_DEEP_POINTS?.math?.[`${ch.id}:${idx}`] || "";
           items.push({
-            badge: "4CCYB061 数学",
-            title: ch.title + " · " + pt.title,
-            snippet: (pt.summary || pt.body || "") + " " + (pt.formula || ""),
-            haystack: (ch.title + " " + pt.title + " " + (pt.summary || "") + " " + (pt.formula || "")).toLowerCase(),
-            href: "#math/chapter/" + ch.id
+            badge: "4CCYB061 数学知识点",
+            title: ch.title + " · " + pt.title + (pt.english ? " (" + pt.english + ")" : ""),
+            snippet: (pt.body || "") + " " + (pt.formula || ""),
+            haystack: (ch.title + " " + pt.title + " " + (pt.english || "") + " " + (pt.body || "") + " " + (pt.formula || "") + " " + dp).toLowerCase(),
+            href: `#math/chapter/${ch.id}/${ch.id}-point-${idx + 1}`
           });
-        }
+        });
       }
       for (const ch of apps.physics?.data?.chapters || []) {
-        items.push({
-          badge: "4CCYB050 物理仿真",
-          title: ch.label + " · " + ch.title + " (" + ch.english + ")",
-          snippet: ch.points?.map((p) => p.title + ": " + p.formula).join(" | ") || ch.goal,
-          haystack: (ch.title + " " + ch.english + " " + JSON.stringify(ch.points)).toLowerCase(),
-          href: "#physics/lab/" + ch.id
+        (ch.points || []).forEach((pt, idx) => {
+          const dp = window.KCL_DEEP_POINTS?.physics?.[`${ch.id}:${idx}`];
+          items.push({
+            badge: "4CCYB050 物理知识点",
+            title: ch.label + " · " + pt.title + (dp?.english ? " (" + dp.english + ")" : ""),
+            snippet: (pt.body || "") + " " + (pt.formula || ""),
+            haystack: (ch.title + " " + ch.english + " " + pt.title + " " + (dp?.english || "") + " " + (dp?.md || "") + " " + (pt.formula || "")).toLowerCase(),
+            href: "#physics/lab/" + ch.id
+          });
         });
       }
       for (const ch of apps.programming?.data?.chapters || []) {
-        items.push({
-          badge: "4CCYB040 MATLAB",
-          title: "第 " + ch.number + " 章 · " + ch.title + " (" + ch.english + ")",
-          snippet: ch.goal + " — " + (ch.points?.map((p) => p.title).join("、") || ""),
-          haystack: (ch.title + " " + ch.english + " " + JSON.stringify(ch.points)).toLowerCase(),
-          href: "#programming/chapter/" + ch.id
+        (ch.points || []).forEach((pt, idx) => {
+          const dp = window.KCL_DEEP_POINTS?.programming?.[`${ch.id}:${idx}`];
+          items.push({
+            badge: "4CCYB040 MATLAB 知识点",
+            title: "第 " + ch.number + " 章 · " + pt.title + (dp?.english ? " (" + dp.english + ")" : ""),
+            snippet: pt.body || ch.goal,
+            haystack: (ch.title + " " + ch.english + " " + pt.title + " " + (dp?.english || "") + " " + (dp?.md || "")).toLowerCase(),
+            href: "#programming/chapter/" + ch.id
+          });
         });
       }
     }
