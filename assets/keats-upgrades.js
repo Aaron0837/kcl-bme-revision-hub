@@ -8,7 +8,7 @@
 (function () {
   "use strict";
 
-  const KATEX_CSS_URL = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css";
+  const KATEX_CSS_URL = "assets/vendor/katex/katex.min.css";
 
   // 1.Typeset math inside any DOM or ShadowRoot safely
   function ensureShadowKatexCss(root) {
@@ -30,16 +30,18 @@
     // First render explicit data-latex-display / data-latex-inline placeholders from notes-app
     for (const el of container.querySelectorAll?.("[data-latex-display]:not([data-katex-done])") || []) {
       try {
-        window.katex.render(el.getAttribute("data-latex-display"), el, { displayMode: true, throwOnError: false });
+        window.katex.render(el.getAttribute("data-latex-display"), el, { displayMode: true, output: "htmlAndMathml", throwOnError: false });
         el.setAttribute("data-katex-done", "1");
       } catch {}
     }
     for (const el of container.querySelectorAll?.("[data-latex-inline]:not([data-katex-done])") || []) {
       try {
-        window.katex.render(el.getAttribute("data-latex-inline"), el, { displayMode: false, throwOnError: false });
+        window.katex.render(el.getAttribute("data-latex-inline"), el, { displayMode: false, output: "htmlAndMathml", throwOnError: false });
         el.setAttribute("data-katex-done", "1");
       } catch {}
     }
+
+    for (const region of container.querySelectorAll?.(".math-display,.table-scroll,pre") || []) region.tabIndex=0;
 
     // Then run auto-render for any remaining $...$ / $$...$$ math in chapters, anatomy, or drills
     if (window.renderMathInElement) {
@@ -52,7 +54,7 @@
             { left: "\\[", right: "\\]", display: true }
           ],
           ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option"],
-          throwOnError: false
+          output: "htmlAndMathml", throwOnError: false
         });
       } catch {}
     }
@@ -115,17 +117,17 @@
 
   const BANNERS = {
     math: {
-      text: "📘 已新增 2026–27 KEATS 全 10 章深度推导 + 官方样卷（20 道 MCQ + Windkessel/特征值/二重积分 4 道大题）逐题满分解析！注意：1 月期末笔试为闭卷且仅限 Casio fx-83/fx-85。",
+      text: " 已新增 2026–27 KEATS 全 10 章深度推导 + 官方样卷（20 道 MCQ + Windkessel/特征值/二重积分 4 道大题）逐题满分解析！注意：1 月期末笔试为闭卷且仅限 Casio fx-83/fx-85。",
       href: "#notes/math",
       btn: "打开数学一等学位全笔记 & 样卷解析 →"
     },
     physics: {
-      text: "⚡ 已按 2026–27 KEATS 最新大纲校准 Weeks 1–11（含静电磁场、法拉第感应环状自感、卢瑟福散射、黑体辐射、40kV 电子显微镜德布罗意波长与薛定谔势阱习题课真题全解）！",
+      text: " 已按 2026–27 KEATS 最新大纲校准 Weeks 1–11（含静电磁场、法拉第感应环状自感、卢瑟福散射、黑体辐射、40kV 电子显微镜德布罗意波长与薛定谔势阱习题课真题全解）！",
       href: "#notes/physics",
       btn: "打开物理一等学位全笔记 & 习题课真解 →"
     },
     programming: {
-      text: "💻 1 月 27 日 CW4（60%）为官方确认 2 小时线下开卷机考（禁 AI，允许直接打开本笔记站）！已备齐即拷即用防错模板及 2026–27 CW2 / 往年 CW4 心电图找错真题全解。",
+      text: " 1 月 27 日 CW4（60%）为官方确认 2 小时线下开卷机考（禁 AI，允许直接打开本笔记站）！已备齐即拷即用防错模板及 2026–27 CW2 / 往年 CW4 心电图找错真题全解。",
       href: "#notes/programming",
       btn: "打开 MATLAB 开卷机考实战宝典 →"
     }
@@ -147,7 +149,7 @@
     math: {
       noteId: "math",
       decoderPrefix: "0.",
-      decoderSummary: "🔤 English Mathematical Exam Command-Word Decoder & SAQ Proof Templates（英文数学审题指令词典与证明题满分英文句式）",
+      decoderSummary: " English Mathematical Exam Command-Word Decoder & SAQ Proof Templates（英文数学审题指令词典与证明题满分英文句式）",
       noteHref: "#notes/math",
       noteBtn: "打开数学完整一等笔记 →",
       chapters: {
@@ -163,12 +165,12 @@
         multivariable: ["Topic 10:"]
       },
       examPrefixes: ["Official KEATS Sample Exam Paper"],
-      examSummary: "📄 展开 KEATS 官方样卷 Exam_paper_example.pdf 全套 20 道英文 MCQ + 4 道大题完整英文题干与满分解析"
+      examSummary: " 展开 KEATS 官方样卷 Exam_paper_example.pdf 全套 20 道英文 MCQ + 4 道大题完整英文题干与满分解析"
     },
     physics: {
       noteId: "physics",
       decoderPrefix: "0.",
-      decoderSummary: "🔤 14 Lethal English Physics Wording Traps, Constants & Gauss/Ampère Symmetry Sentences（物理英文审题陷阱词典与必写英文对称性假设句）",
+      decoderSummary: " 14 Lethal English Physics Wording Traps, Constants & Gauss/Ampère Symmetry Sentences（物理英文审题陷阱词典与必写英文对称性假设句）",
       noteHref: "#notes/physics",
       noteBtn: "打开物理完整一等笔记 →",
       chapters: {
@@ -185,13 +187,13 @@
         quantum: ["Week 11:"]
       },
       examPrefixes: ["0."],
-      examSummary: "🔤 展开物理英文审题 14 大高频陷阱、基本常数与高斯/安培定律必写英文对称性假设句"
+      examSummary: " 展开物理英文审题 14 大高频陷阱、基本常数与高斯/安培定律必写英文对称性假设句"
     },
     programming: {
       noteId: "programming",
       decoderPrefix: "Section 0:",
       extraDecoderPrefix: "Section 1:",
-      decoderSummary: "🔤 Official KCL English Programming Prompt Decoder & 30s Copy-Paste Templates（英文机考题干指令 → MATLAB 代码直译表 & 防错模板）",
+      decoderSummary: " Official KCL English Programming Prompt Decoder & 30s Copy-Paste Templates（英文机考题干指令 → MATLAB 代码直译表 & 防错模板）",
       noteHref: "#notes/programming",
       noteBtn: "打开 MATLAB 开卷圣经全文 →",
       chapters: {
@@ -207,7 +209,7 @@
         images: ["Ch 10:"]
       },
       examPrefixes: ["Section 11:", "Section 12:"],
-      examSummary: "📄 展开 2026–27 CW2 真题 & 历年 CW4（ECG 找错 / sinc 奇点 / 早产儿脑容量 / Dudeney 数）完整代码精解 + 英文报错 5 秒急救表"
+      examSummary: " 展开 2026–27 CW2 真题 & 历年 CW4（ECG 找错 / sinc 奇点 / 早产儿脑容量 / Dudeney 数）完整代码精解 + 英文报错 5 秒急救表"
     }
   };
 
@@ -241,7 +243,7 @@
       wrap.innerHTML = `
         <div class="bilingual-deep-head">
           <div>
-            <strong>📖 First-Class Bilingual Textbook Lecture · 本章中英双语教材级深度讲义与英文破题精讲</strong>
+            <strong> First-Class Bilingual Textbook Lecture · 本章中英双语教材级深度讲义与英文破题精讲</strong>
             <small>完整覆盖 KCL 英文专业术语（English Academic Terms）、第一性原理公式推导与 KEATS 官方英文例题/习题课逐问详解</small>
           </div>
           <a href="${cfg.noteHref}">${cfg.noteBtn}</a>
@@ -271,7 +273,7 @@
       wrap.innerHTML = `
         <div class="bilingual-deep-head">
           <div>
-            <strong>🎯 Official KEATS English Past/Sample Exam Walkthroughs · 官方英文真题/样卷全文与满分参考答案</strong>
+            <strong> Official KEATS English Past/Sample Exam Walkthroughs · 官方英文真题/样卷全文与满分参考答案</strong>
             <small>建议先独立限时完成下方模拟卷，再展开核对 KEATS 官方英文题干、英文作答句式与分步给分点</small>
           </div>
           <a href="${cfg.noteHref}">${cfg.noteBtn}</a>
@@ -294,6 +296,9 @@
     const root = view.root;
     ensureShadowKatexCss(root);
 
+    const themeSheet = document.createElement("link");
+    themeSheet.rel="stylesheet"; themeSheet.href="assets/legacy-theme.css"; root.append(themeSheet);
+
     if (!root.querySelector("style[data-v2-polish]")) {
       const st = document.createElement("style");
       st.setAttribute("data-v2-polish", "1");
@@ -307,12 +312,7 @@
       root.addEventListener("click", (e) => {
         const copyBtn = e.target.closest?.("[data-copy-code]");
         if (!copyBtn) return;
-        const code = copyBtn.getAttribute("data-copy-code");
-        navigator.clipboard?.writeText(code).then(() => {
-          const old = copyBtn.textContent;
-          copyBtn.textContent = "已复制 ✓";
-          setTimeout(() => { copyBtn.textContent = old; }, 1400);
-        });
+        Hub.copy(copyBtn.getAttribute("data-copy-code"),copyBtn);
       });
     }
 
@@ -372,7 +372,7 @@
           presetBtn.type = "button";
           presetBtn.id = "preset-kcl-y1";
           presetBtn.className = "preset-kcl-btn";
-          presetBtn.textContent = "✨ 一键填入 KCL 生医大一全部 8 门必修课 (120 Credits · 目标 70 一等学位)";
+          presetBtn.textContent = " 一键填入 KCL 生医大一全部 8 门必修课 (120 Credits · 目标 70 一等学位)";
           presetBtn.addEventListener("click", () => {
             try {
               const raw = JSON.parse(window.localStorage.getItem("kcl-bme-year-targets-v1")) || {};
@@ -406,216 +406,4 @@
     if (isDark()) host.setAttribute("data-dark", "1");
     else host.removeAttribute("data-dark");
   }
-  function applyTheme(theme) {
-    document.documentElement.setAttribute("data-theme", theme);
-    try { localStorage.setItem("kcl-bme-theme", theme); } catch {}
-    const btn = document.getElementById("theme-toggle-btn");
-    if (btn) btn.textContent = theme === "dark" ? "☀️ 浅色" : "🌙 深色";
-    for (const host of document.querySelectorAll(".module")) syncHostTheme(host);
-  }
-
-  // 4. Live KEATS Assessment Countdowns
-  const DEADLINES = [
-    { title: "4CCYB010 生物 CW3 在线测验 (10%)", detail: "Weeks 7–9 · 30题/30分钟", iso: "2026-12-10T20:00:00Z", urgent: true },
-    { title: "4CCYB040 MATLAB CW3 编程大作业 (40%)", detail: "模块化代码与报告提交", iso: "2026-12-17T16:00:00Z", urgent: true },
-    { title: "4CCYB010 解剖生理期末统考 (70%)", detail: "Period 1 · 2 小时 MCQ", iso: "2027-01-18T09:30:00Z", urgent: false },
-    { title: "4CCYB061 / 4CCYB050 数学与物理期末笔试", detail: "Period 1 · 各 2 小时监考", iso: "2027-01-19T09:30:00Z", urgent: false },
-    { title: "4CCYB040 MATLAB CW4 线下开卷机考 (60%)", detail: "2 小时开卷实操 · 可查本笔记", iso: "2027-01-27T13:00:00Z", urgent: false }
-  ];
-
-  function renderCountdowns() {
-    const list = document.getElementById("live-countdown-list");
-    if (!list) return;
-    const now = Date.now();
-    list.innerHTML = DEADLINES.map((d) => {
-      const diff = new Date(d.iso).getTime() - now;
-      let badge = "已结束";
-      if (diff > 0) {
-        const days = Math.floor(diff / 86400000);
-        const hrs = Math.floor((diff % 86400000) / 3600000);
-        badge = days > 0 ? `剩余 ${days} 天 ${hrs} 小时` : `仅剩 ${hrs} 小时！`;
-      }
-      return `<li class="countdown-item">
-        <div><strong>${d.title}</strong><small>${d.detail}</small></div>
-        <span class="countdown-tag ${d.urgent && diff > 0 ? "urgent" : ""}">${badge}</span>
-      </li>`;
-    }).join("");
-  }
-
-  // 5. Global Ctrl+K Search Index across Notes + Math + Physics + Programming + Anatomy
-  let searchCorpus = null;
-  function buildCorpus() {
-    if (searchCorpus) return searchCorpus;
-    const items = [];
-
-    // From all 5 First-Class Notes
-    for (const note of window.KCL_BME_NOTES || []) {
-      const chunks = note.markdown.split(/\r?\n(?=##\s+)/);
-      chunks.forEach((chunk) => {
-        const firstLine = chunk.split(/\r?\n/)[0].replace(/^#+\s*/, "").trim();
-        const cleanBody = chunk.replace(/[#*`|>$]/g, " ").replace(/\s+/g, " ").trim();
-        items.push({
-          badge: note.code + " 一等笔记",
-          title: firstLine || note.title,
-          snippet: cleanBody.slice(0, 180),
-          haystack: (note.code + " " + note.title + " " + firstLine + " " + cleanBody).toLowerCase(),
-          href: "#notes/" + note.id
-        });
-      });
-    }
-
-    // From applications data if present
-    const apps = window.KCLApplicationsRef;
-    if (apps) {
-      for (const ch of apps.math?.data?.chapters || []) {
-        (ch.points || []).forEach((pt, idx) => {
-          const dp = window.KCL_DEEP_POINTS?.math?.[`${ch.id}:${idx}`] || "";
-          items.push({
-            badge: "4CCYB061 数学知识点",
-            title: ch.title + " · " + pt.title + (pt.english ? " (" + pt.english + ")" : ""),
-            snippet: (pt.body || "") + " " + (pt.formula || ""),
-            haystack: (ch.title + " " + pt.title + " " + (pt.english || "") + " " + (pt.body || "") + " " + (pt.formula || "") + " " + dp).toLowerCase(),
-            href: `#math/chapter/${ch.id}/${ch.id}-point-${idx + 1}`
-          });
-        });
-      }
-      for (const ch of apps.physics?.data?.chapters || []) {
-        (ch.points || []).forEach((pt, idx) => {
-          const dp = window.KCL_DEEP_POINTS?.physics?.[`${ch.id}:${idx}`];
-          items.push({
-            badge: "4CCYB050 物理知识点",
-            title: ch.label + " · " + pt.title + (dp?.english ? " (" + dp.english + ")" : ""),
-            snippet: (pt.body || "") + " " + (pt.formula || ""),
-            haystack: (ch.title + " " + ch.english + " " + pt.title + " " + (dp?.english || "") + " " + (dp?.md || "") + " " + (pt.formula || "")).toLowerCase(),
-            href: "#physics/lab/" + ch.id
-          });
-        });
-      }
-      for (const ch of apps.programming?.data?.chapters || []) {
-        (ch.points || []).forEach((pt, idx) => {
-          const dp = window.KCL_DEEP_POINTS?.programming?.[`${ch.id}:${idx}`];
-          items.push({
-            badge: "4CCYB040 MATLAB 知识点",
-            title: "第 " + ch.number + " 章 · " + pt.title + (dp?.english ? " (" + dp.english + ")" : ""),
-            snippet: pt.body || ch.goal,
-            haystack: (ch.title + " " + ch.english + " " + pt.title + " " + (dp?.english || "") + " " + (dp?.md || "")).toLowerCase(),
-            href: "#programming/chapter/" + ch.id
-          });
-        });
-      }
-    }
-    searchCorpus = items;
-    return items;
-  }
-
-  function runGlobalSearch(q) {
-    const box = document.getElementById("gsearch-results");
-    if (!box) return;
-    const corpus = buildCorpus();
-    const terms = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    const matches = terms.length
-      ? corpus.filter((it) => terms.every((t) => it.haystack.includes(t))).slice(0, 28)
-      : corpus.slice(0, 14);
-
-    if (!matches.length) {
-      box.innerHTML = `<div style="padding:1.2rem;text-align:center;color:var(--ink-muted)">未找到匹配“${q.replace(/[<>&]/g, "")}”的条目，试试英文术语（如 Windkessel, GHK, meshgrid, Bohr, Poiseuille）。</div>`;
-      return;
-    }
-    box.innerHTML = matches.map((m) => `
-      <a class="gsearch-item" href="${m.href}" data-close-gsearch="1">
-        <div class="gsearch-item-top">
-          <strong>${m.title.replace(/</g, "&lt;")}</strong>
-          <span class="gsearch-badge">${m.badge}</span>
-        </div>
-        <p class="gsearch-snippet">${m.snippet.replace(/</g, "&lt;")}</p>
-      </a>
-    `).join("");
-  }
-
-  // 6. LocalStorage Backup Export & Import
-  function exportBackup() {
-    const dump = {};
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i);
-      if (/^kcl|study/i.test(k)) dump[k] = localStorage.getItem(k);
-    }
-    const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), data: dump }, null, 2)], { type: "application/json" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "kcl-bme-revision-backup-" + new Date().toISOString().slice(0, 10) + ".json";
-    a.click();
-    URL.revokeObjectURL(a.href);
-  }
-
-  function importBackup(file) {
-    const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        const parsed = JSON.parse(String(reader.result));
-        const entries = parsed.data || parsed;
-        for (const [k, v] of Object.entries(entries)) {
-          if (typeof v === "string") localStorage.setItem(k, v);
-        }
-        alert("学习进度与错题记录已成功导入！页面将刷新以应用最新进度。");
-        location.reload();
-      } catch {
-        alert("JSON 备份文件格式无效，请检查后重试。");
-      }
-    };
-    reader.readAsText(file);
-  }
-
-  // Boot UI bindings on DOMContentLoaded
-  function initHubV2() {
-    const savedTheme = (() => { try { return localStorage.getItem("kcl-bme-theme"); } catch { return null; } })();
-    applyTheme(savedTheme === "dark" ? "dark" : "light");
-
-    renderCountdowns();
-    setInterval(renderCountdowns, 60000);
-
-    document.getElementById("theme-toggle-btn")?.addEventListener("click", () => {
-      applyTheme(isDark() ? "light" : "dark");
-    });
-
-    const dlg = document.getElementById("global-search-dialog");
-    const input = document.getElementById("gsearch-input");
-    const openSearch = () => {
-      if (!dlg) return;
-      if (!dlg.open) dlg.showModal();
-      runGlobalSearch(input.value);
-      input.focus();
-      input.select();
-    };
-
-    document.getElementById("global-search-btn")?.addEventListener("click", openSearch);
-    document.getElementById("gsearch-close")?.addEventListener("click", () => dlg?.close());
-    input?.addEventListener("input", () => runGlobalSearch(input.value));
-    dlg?.addEventListener("click", (e) => {
-      if (e.target === dlg || e.target.closest("[data-close-gsearch]")) dlg.close();
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        openSearch();
-      }
-    });
-
-    document.getElementById("export-progress-btn")?.addEventListener("click", exportBackup);
-    const fileIn = document.getElementById("import-progress-input");
-    document.getElementById("import-progress-btn")?.addEventListener("click", () => fileIn?.click());
-    fileIn?.addEventListener("change", () => {
-      if (fileIn.files?.[0]) importBackup(fileIn.files[0]);
-    });
-
-    window.addEventListener("load", () => {
-      window.KCLTypesetElement(document.body);
-      for (const host of document.querySelectorAll(".module")) {
-        if (host.shadowRoot) window.KCLTypesetElement(host.shadowRoot);
-      }
-    });
-  }
-
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initHubV2);
-  else initHubV2();
 })();

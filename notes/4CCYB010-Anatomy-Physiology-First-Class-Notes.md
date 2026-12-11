@@ -383,7 +383,7 @@
 
 ---
 
-## Week 7: The Nervous System — Electrophysiology, CNS/PNS & Autonomic Control [🔥 CW3 核心周]
+## Week 7: The Nervous System — Electrophysiology, CNS/PNS & Autonomic Control [ CW3 核心周]
 
 ### 7.1 Functional Divisions, Neuron Structure & The 6 Neuroglia ([MCQ 7.1–7.5])
 - **Anatomical & Functional Organization**：
@@ -432,6 +432,149 @@
    - **有髓纤维（`Myelinated fibres` [MCQ 7.5]）**：髓鞘大幅提高跨膜电阻 $R_m$ 并大幅降低膜电容 $C_m$，减少漏电流，动作电位**仅在有髓神经纤维（`Occurs ONLY in myelinated nerve fibres` [MCQ 7.5]）**的相邻郎飞结之间跳跃再生，称**跳跃式传导（`Saltatory conduction`，大直径 A$\alpha$ 运动/本体感觉有髓纤维传导速度高达 $80\text{–}120\text{ m/s}$！）**。
    - **Chemical Synapse & Postsynaptic Summation**：突触前 $\text{Ca}^{2+}$ 内流释递质 $\to$ **兴奋性突触后电位 `EPSP`**（如谷氨酸 `Glutamate` / `ACh` 开 $\text{Na}^+$ 通道去极化） vs **抑制性突触后电位 `IPSP`**（如 `GABA` 或甘氨酸 `Glycine` 开 $\text{Cl}^-$ 通道或促 $\text{K}^+$ 外流超极化）；轴丘通过**空间总和（`Spatial summation` 多突触同时输入）**与**时间总和（`Temporal summation` 单突触高频连续输入）**决定是否达阈值放电。
 
+### Nernst 方程与单离子平衡电位
+
+取膜内相对于膜外的电势差为 E。钾离子在内侧较浓，扩散趋势指向外侧。内侧电势降低后，电场对正离子的作用与扩散相反。两种作用恰好抵消时，跨膜净通量为零。此时求得的是该离子的平衡电位（equilibrium potential）。多个离子都可通过膜时，各自仍有平衡电位，实际膜电位还取决于相对通透性。
+
+<!-- kcl-unit
+{
+  "slug": "nernst-equation",
+  "title": "Nernst 方程与单离子平衡电位",
+  "summary": "用内外浓度比和离子价数判断平衡电位的方向与大小。",
+  "objectives": [
+    "能用自然对数计算钾离子平衡电位",
+    "能根据浓度比预判符号",
+    "能解释负价离子的符号变化"
+  ],
+  "prerequisites": [
+    "自然对数",
+    "电势差",
+    "离子摩尔浓度"
+  ],
+  "theory": "取膜内相对于膜外的电势差为 E。钾离子在内侧较浓，扩散趋势指向外侧。内侧电势降低后，电场对正离子的作用与扩散相反。两种作用恰好抵消时，跨膜净通量为零。此时求得的是该离子的平衡电位（equilibrium potential）。多个离子都可通过膜时，各自仍有平衡电位，实际膜电位还取决于相对通透性。",
+  "derivation": [
+    {
+      "step": "1",
+      "text": "把一个摩尔离子从外侧移至内侧，浓度改变对应的化学势差为",
+      "latex": "\\Delta\\mu_c=RT\\ln(c_i/c_o)"
+    },
+    {
+      "step": "2",
+      "text": "同一移动方向的电势能变化为 zFE。令总势差为零。",
+      "latex": "RT\\ln(c_i/c_o)+zFE=0"
+    },
+    {
+      "step": "3",
+      "text": "移项并把对数取反，得到外浓度与内浓度之比。",
+      "latex": "E=\\frac{RT}{zF}\\ln(c_o/c_i)"
+    }
+  ],
+  "formulas": [
+    {
+      "latex": "E=\\frac{RT}{zF}\\ln\\frac{c_o}{c_i}",
+      "symbols": [
+        {
+          "s": "E",
+          "m": "膜内相对膜外的单离子平衡电位",
+          "u": "V"
+        },
+        {
+          "s": "R",
+          "m": "气体常数 8.314",
+          "u": "J mol⁻¹ K⁻¹"
+        },
+        {
+          "s": "T",
+          "m": "绝对温度",
+          "u": "K"
+        },
+        {
+          "s": "z",
+          "m": "带符号的离子价数",
+          "u": "1"
+        },
+        {
+          "s": "F",
+          "m": "法拉第常数 96485",
+          "u": "C mol⁻¹"
+        },
+        {
+          "s": "cₒ, cᵢ",
+          "m": "外侧与内侧浓度",
+          "u": "同一浓度单位"
+        },
+        {
+          "s": "Δμc",
+          "m": "摩尔化学势差",
+          "u": "J mol⁻¹"
+        }
+      ],
+      "conditions": "用浓度近似活度，温度恒定，讨论同一种离子的平衡。"
+    }
+  ],
+  "worked": [
+    {
+      "level": "worked",
+      "prompt": "37°C 时，钾离子外浓度 4、内浓度 140 mmol/L。求 E。",
+      "steps": [
+        "T = 310.15 K，z = +1，RT/F = 0.02673 V。",
+        "ln(4/140) = −3.555。",
+        "将两者相乘并从伏特换成毫伏。"
+      ],
+      "answer": "−95.0 mV。"
+    },
+    {
+      "level": "faded",
+      "prompt": "同温度下，钠离子外浓度 145、内浓度 12 mmol/L。",
+      "givenSteps": [
+        "先判断 cₒ/cᵢ 是否大于 1。",
+        "用 26.73 mV 乘以该比值的自然对数。"
+      ],
+      "answer": "+66.6 mV。"
+    },
+    {
+      "level": "solo",
+      "prompt": "同温度下，氯离子外浓度 120、内浓度 12 mmol/L。求 E。",
+      "hint": "保留 z 的负号。",
+      "answer": "−61.5 mV。"
+    }
+  ],
+  "pitfalls": [
+    {
+      "trap": "把浓度比倒过来",
+      "why": "电势差参考方向混用",
+      "fix": "先写 E = 内侧电势 − 外侧电势，再写外浓度除以内浓度。"
+    },
+    {
+      "trap": "将 37 直接代入 T",
+      "why": "RT 表示绝对温度对应的热能尺度",
+      "fix": "先加 273.15。"
+    }
+  ],
+  "examMap": [
+    {
+      "paper": "解剖生理 Week 7 Lecture SBA",
+      "questionId": "Q7.2",
+      "note": "关联题考查电压门控通道位置。上列数值题为原创练习。",
+      "source": "official"
+    }
+  ],
+  "selfCheck": [
+    {
+      "q": "若内外浓度相等，E 为多少？",
+      "answer": "0 mV。浓度比为 1，其对数为 0。",
+      "difficulty": 1
+    }
+  ],
+  "related": [
+    "4CCYB010.c-7-p-7-2"
+  ],
+  "badge": "核心考点",
+  "source": "inferred",
+  "lastVerified": "2026-12-12"
+}
+-->
+
 ### 7.3 Brain Regions, Spinal Cord & Autonomic Nervous System (`Sympathetic` vs `Parasympathetic`)
 - **Major Brain Divisions**：
   - **`Cerebrum` (大脑半球，表面灰质皮质脑回 `Gyri`/脑沟 `Sulci` + 深部白质胼胝体 `Corpus callosum` + 基底核 `Basal nuclei` 调控运动启动［帕金森病黑质多巴胺神经元退化］ + 边缘系统海马 `Hippocampus` 记忆固化与杏仁核情绪)**：
@@ -453,7 +596,7 @@
 
 ---
 
-## Week 8: The Cardiovascular System — Heart Anatomy, Cardiac APs, ECG & Cardiac Cycle [🔥 CW3 核心周]
+## Week 8: The Cardiovascular System — Heart Anatomy, Cardiac APs, ECG & Cardiac Cycle [ CW3 核心周]
 
 ### 8.1 Mediastinum, Heart Wall Layers, Chambers, Valves & Coronary Circulation ([MCQ 8.2, 8.5])
 - **Location & Pericardium**：心脏位于胸腔纵隔（`Mediastinum`）中纵隔内，约 $2/3$ 偏正中线左侧，心尖（`Apex`）指向左下前方（第 5 肋间锁骨中线内侧搏动点），心底（`Base`）朝右上后方连大血管。外包**纤维心包 `Fibrous pericardium`**（防过度扩张）与双层**浆膜心包 `Serous pericardium`**；心脏壁本身三层由外向内：**`Epicardium` (心外膜 = 浆膜心包脏层，走冠状血管) $\to$ `Myocardium` (厚实心肌工作层，螺旋肌束排列) $\to$ `Endocardium` (心内膜，与血管内皮连续并折叠形成心瓣膜)**。
@@ -504,7 +647,133 @@
 
 ---
 
-## Week 9: Blood, Haemostasis, Vessel Histology & Haemodynamics [🔥 CW3 核心周]
+### 每搏量、射血分数与心输出量
+
+把一个心室看作每次收缩排出一定容积的泵。舒张末容积 EDV 是收缩前的血量，收缩末容积 ESV 是收缩后的剩余血量。用二者之差计算每搏量 SV，用每搏量占初始容积的比例计算射血分数 EF。心输出量 CO 衡量一分钟的排出总量。
+
+<!-- kcl-unit
+{
+  "slug": "cardiac-output",
+  "title": "每搏量、射血分数与心输出量",
+  "summary": "由一次心动周期的容积变化，换算每分钟排出的血量。",
+  "objectives": [
+    "能从容积差求每搏量",
+    "能在 L/min 与 mL/min 间换算",
+    "能从射血分数反求剩余容积"
+  ],
+  "prerequisites": [
+    "心动周期",
+    "容积单位换算"
+  ],
+  "theory": "把一个心室看作每次收缩排出一定容积的泵。舒张末容积 EDV 是收缩前的血量，收缩末容积 ESV 是收缩后的剩余血量。用二者之差计算每搏量 SV，用每搏量占初始容积的比例计算射血分数 EF。心输出量 CO 衡量一分钟的排出总量。",
+  "derivation": [
+    {
+      "step": "1",
+      "text": "从收缩前后的容积差取出一次射血量。",
+      "latex": "SV=EDV-ESV"
+    },
+    {
+      "step": "2",
+      "text": "把排出量除以收缩前的量，得到无量纲分数。",
+      "latex": "EF=SV/EDV"
+    },
+    {
+      "step": "3",
+      "text": "一分钟有 HR 次心搏；单位统一后即可反解。",
+      "latex": "CO=SV\\times HR,\\qquad HR=CO/SV"
+    }
+  ],
+  "formulas": [
+    {
+      "latex": "SV=EDV-ESV,\\quad EF=SV/EDV,\\quad CO=SV\\cdot HR",
+      "symbols": [
+        {
+          "s": "EDV, ESV",
+          "m": "舒张末、收缩末容积",
+          "u": "mL"
+        },
+        {
+          "s": "SV",
+          "m": "每搏量",
+          "u": "mL/搏"
+        },
+        {
+          "s": "EF",
+          "m": "射血分数",
+          "u": "1 或 %"
+        },
+        {
+          "s": "CO",
+          "m": "心输出量",
+          "u": "mL/min"
+        },
+        {
+          "s": "HR",
+          "m": "心率",
+          "u": "搏/min"
+        }
+      ],
+      "conditions": "采用同一心室、同一稳定节律下的平均值。"
+    }
+  ],
+  "worked": [
+    {
+      "level": "worked",
+      "prompt": "EDV 90 mL，ESV 60 mL，CO 2.55 L/min。计算 SV、EF、HR。",
+      "steps": [
+        "SV = 90 − 60 = 30 mL/搏。",
+        "EF = 30/90 = 0.333。",
+        "CO = 2550 mL/min，HR = 2550/30。"
+      ],
+      "answer": "30 mL/搏，33.3%，85 搏/min。"
+    },
+    {
+      "level": "faded",
+      "prompt": "EDV 120 mL，ESV 50 mL，心率 70 搏/min。求 CO。",
+      "givenSteps": [
+        "先求 SV，再乘以心率。"
+      ],
+      "answer": "4900 mL/min，即 4.90 L/min。"
+    },
+    {
+      "level": "solo",
+      "prompt": "EDV 150 mL，EF 60%。求 SV 与 ESV。",
+      "hint": "EF 的分母取舒张末容积。",
+      "answer": "90 mL/搏，60 mL。"
+    }
+  ],
+  "pitfalls": [
+    {
+      "trap": "用 ESV 当 EF 的分母",
+      "why": "把剩余血量当作初始量",
+      "fix": "画出收缩前后两格，分母取前一格。"
+    }
+  ],
+  "examMap": [
+    {
+      "paper": "解剖生理 Week 8 Lecture SBA",
+      "questionId": "Q8.3",
+      "note": "题干数值见源笔记题库。",
+      "source": "official"
+    }
+  ],
+  "selfCheck": [
+    {
+      "q": "SV 固定为 60 mL/搏，心率由 60 变为 80，CO 增加多少？",
+      "answer": "增加 1200 mL/min，即 1.2 L/min。",
+      "difficulty": 1
+    }
+  ],
+  "related": [
+    "4CCYB010.c-8-p-8-3"
+  ],
+  "badge": "核心考点",
+  "source": "inferred",
+  "lastVerified": "2026-12-12"
+}
+-->
+
+## Week 9: Blood, Haemostasis, Vessel Histology & Haemodynamics [ CW3 核心周]
 
 ### 9.1 Blood Composition, Formed Elements, Haemostasis & Blood Typing ([MCQ 9.1–9.3])
 1. **Whole Blood (`~5 L` = 8% body weight, pH `7.35–7.45`) = `Plasma` (55%) + `Formed Elements` (45%, `Haematocrit / Packed Cell Volume`)**：

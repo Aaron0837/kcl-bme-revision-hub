@@ -70,9 +70,9 @@ safeColMax = max(M, [], 1);     % Returns [4, 9, 2] (always collapses down rows 
 - **底层机制彻底讲透**：
   1. **2026–27 \`CW2\` 真题扣分重灾区——\`save\` 函数的变量名必须加单引号！**
      题目要求 *"Save ONLY variables \`dQ_i\` and \`dQ_ii\` into \`Energy_transferred.mat\`"*：
-     - ❌ 错误写法：\`save('Energy_transferred.mat', dQ_i, dQ_ii)\`（不加引号会把变量里面的数值当成字符串文件名，直接报错！）；
-     - ❌ 偷懒写法：\`save('Energy_transferred.mat')\`（把工作区所有杂七杂八的中间变量全存进去了，违反 "ONLY" 要求扣分！）；
-     - ✅ 唯一满分写法：**\`save('Energy_transferred.mat', 'dQ_i', 'dQ_ii');\`**！
+     -  错误写法：\`save('Energy_transferred.mat', dQ_i, dQ_ii)\`（不加引号会把变量里面的数值当成字符串文件名，直接报错！）；
+     -  偷懒写法：\`save('Energy_transferred.mat')\`（把工作区所有杂七杂八的中间变量全存进去了，违反 "ONLY" 要求扣分！）；
+     -  唯一满分写法：**\`save('Energy_transferred.mat', 'dQ_i', 'dQ_ii');\`**！
   2. **安全读取 \`.mat\`**：不要直接裸写 \`load('data.mat')\`（不知道里面有什么变量，容易悄悄覆盖掉你自己的同名变量），赋值给结构体 **\`S = load('data.mat');\`**，再通过 \`S.t\`、\`S.y\` 访问最稳健！
 \`\`\`matlab
 t = 0 : 0.02 : 1;

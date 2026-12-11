@@ -1,0 +1,174 @@
+/* Shared palette for the existing shadow-root classrooms, including inline lesson markup. */
+@layer classroom {
+  :host {
+    color-scheme: inherit !important;
+    font-family:
+      Inter, "Noto Sans SC", "Microsoft YaHei", sans-serif !important;
+    background: var(--bg-page) !important;
+    color: var(--text-primary) !important;
+  }
+  :host *,
+  :host *::before,
+  :host *::after {
+    transition-property: opacity, transform !important;
+    box-shadow: none !important;
+    letter-spacing: normal !important;
+  }
+  :host
+    :where(
+      figcaption,
+      figure,
+      main,
+      header,
+      nav,
+      aside,
+      section,
+      article,
+      footer,
+      fieldset,
+      div,
+      span,
+      p,
+      li,
+      dl,
+      dt,
+      dd,
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      small,
+      b,
+      strong,
+      label,
+      summary,
+      table,
+      td,
+      th,
+      blockquote,
+      mark,
+      pre,
+      code,
+      ol,
+      ul,
+      button,
+      a,
+      input,
+      select,
+      textarea,
+      dialog
+    ):where(:not(.katex, .katex *)) {
+    color: var(--text-primary) !important;
+    border-color: var(--border-strong) !important;
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+  :host
+    :where(
+      header,
+      aside,
+      dialog,
+      th,
+      pre,
+      code,
+      .top,
+      .topbar,
+      .tabs,
+      .chapter-strip,
+      .side-inner,
+      .banner-box,
+      .card,
+      .toolbar,
+      .doc-sheet,
+      .hero,
+      .study-index,
+      .note-section,
+      .top-banner,
+      .toc-panel,
+      .subject-tab,
+      .paper,
+      .panel,
+      .keats-v2-banner,
+      .code-wrap,
+      .alert,
+      .bilingual-deep-wrap,
+      .bilingual-deep-head
+    ) {
+    background-color: var(--bg-subtle) !important;
+  }
+  :host :where(a, summary, button, .eyebrow, .kicker, .tag, .filter-count) {
+    color: var(--link) !important;
+  }
+  :host :where(button, input, select, textarea) {
+    background: var(--bg-page) !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: var(--r-md) !important;
+  }
+  :host
+    :where(
+      button,
+      select,
+      input:not([type="checkbox"], [type="radio"], [type="range"]),
+      summary,
+      nav a
+    ) {
+    min-height: 44px;
+  }
+  :host
+    :where(button:hover, a:hover, [aria-current="page"], .active, .selected) {
+    background-color: var(--brand-50) !important;
+    color: var(--link) !important;
+  }
+  :host
+    :where(
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible,
+      summary:focus-visible
+    ) {
+    outline: 2px solid var(--link) !important;
+    outline-offset: 2px !important;
+  }
+  :host
+    :where(
+      .top-banner,
+      .hero,
+      .card,
+      .bilingual-deep-wrap,
+      .doc-sheet,
+      .chapter-card,
+      .panel
+    ) {
+    border: 1px solid var(--border) !important;
+    border-radius: var(--r-lg) !important;
+  }
+  :host :where(.doc-sheet, .bilingual-lecture-sheet, .deep-point-body) {
+    line-height: 1.75 !important;
+  }
+  :host .katex {
+    color: var(--text-primary) !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :host *,
+    :host *::before,
+    :host *::after {
+      transition: none !important;
+      animation: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+  @media print {
+    :host {
+      --bg-page: white;
+      --bg-subtle: white;
+      --text-primary: black;
+      --link: black;
+    }
+    .copy-btn {
+      display: none !important;
+    }
+  }
+}

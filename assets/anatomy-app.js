@@ -686,7 +686,7 @@ a.card:hover { transform: translateY(-2px); border-color: var(--accent); }
       function subnav(active) {
         return `<nav class="subbar" aria-label="解剖与生理学导航">
           <a href="#home" ${active === "home" ? 'aria-current="page"' : ""}>10 周课程地图</a>
-          <a href="#cw3" ${active === "cw3" ? 'aria-current="page"' : ""}>🔥 CW3 限时冲刺 (Weeks 7–9)</a>
+          <a href="#cw3" ${active === "cw3" ? 'aria-current="page"' : ""}> CW3 限时冲刺 (Weeks 7–9)</a>
           <a href="#labs" ${active === "labs" ? 'aria-current="page"' : ""}>3 大生理定量仿真器</a>
           <a href="#bank" ${active === "bank" ? 'aria-current="page"' : ""}>KEATS 官方 MCQ 题库 (${OFFICIAL_MCQS.length} 题)</a>
           <a href="#notes/anatomy">打开一等学位全笔记</a>
@@ -752,7 +752,7 @@ a.card:hover { transform: translateY(-2px); border-color: var(--accent); }
               ${WEEKS.map((w) => `
                 <a href="#week/${w.id}" ${w.id === week.id ? 'aria-current="page"' : ""}>
                   <span>W${w.num} · ${esc(w.title.slice(0, 7))}</span>
-                  <span>${state.done[w.id] ? "✓" : (w.cw3 ? "🔥" : "")}</span>
+                  <span>${state.done[w.id] ? "✓" : (w.cw3 ? "" : "")}</span>
                 </a>
               `).join("")}
             </aside>
@@ -775,14 +775,14 @@ a.card:hover { transform: translateY(-2px); border-color: var(--accent); }
               <section class="bilingual-deep-wrap">
                 <div class="bilingual-deep-head">
                   <div>
-                    <strong>📖 First-Class Bilingual Textbook Lecture · 本周中英双语教材级深度讲义与英文术语全解</strong>
+                    <strong> First-Class Bilingual Textbook Lecture · 本周中英双语教材级深度讲义与英文术语全解</strong>
                     <small>所有专业名词均标注 KCL 原版英文学术术语（English Term）+ 生理机制推导 + 临床定量计算</small>
                   </div>
                   <a href="#notes/anatomy">打开 A&amp;P 完整一等笔记 →</a>
                 </div>
                 ${decoderSec ? `
                 <details class="bilingual-decoder-details">
-                  <summary>🔤 Medical English Word-Root Decoder &amp; 12 Lethal Confusable Term Pairs（医学英文词根拆词表与 12 组必考易混英文词辨析）</summary>
+                  <summary> Medical English Word-Root Decoder &amp; 12 Lethal Confusable Term Pairs（医学英文词根拆词表与 12 组必考易混英文词辨析）</summary>
                   <div class="bilingual-decoder-body">${decoderSec.html}</div>
                 </details>` : ""}
                 <div class="bilingual-lecture-sheet">
@@ -791,7 +791,7 @@ a.card:hover { transform: translateY(-2px); border-color: var(--accent); }
                 </div>
               </section>` : ""}
 
-              <h2 style="margin:1.15rem 0 .65rem;font-size:1.22rem">🔬 本周核心知识点逐卡精讲（Point-by-Point Deep Bilingual Breakdown）</h2>
+              <h2 style="margin:1.15rem 0 .65rem;font-size:1.22rem"> 本周核心知识点逐卡精讲（Point-by-Point Deep Bilingual Breakdown）</h2>
               ${week.points.map((p) => `
                 <article class="point-box">
                   <h3>${esc(p.title)}</h3>
@@ -887,7 +887,7 @@ a.card:hover { transform: translateY(-2px); border-color: var(--accent); }
           ${sbaBankSec ? `
           <section class="bilingual-deep-wrap" style="margin-top:0">
             <details class="bilingual-decoder-details">
-              <summary>📄 展开全套 56 道 KEATS 官方英文原题题干与干扰项逐一排雷（Verbatim English SBA Stems &amp; Distractor Elimination）</summary>
+              <summary> 展开全套 56 道 KEATS 官方英文原题题干与干扰项逐一排雷（Verbatim English SBA Stems &amp; Distractor Elimination）</summary>
               <div class="bilingual-lecture-sheet">${sbaBankSec.html}</div>
             </details>
           </section>` : ""}
@@ -946,7 +946,7 @@ a.card:hover { transform: translateY(-2px); border-color: var(--accent); }
                   <div class="metric"><small>氯平衡电位 $E_{\\text{Cl}}$</small><strong id="val-ecl">${res.ECl.toFixed(1)} mV</strong></div>
                 </div>
                 <p class="muted" style="margin:.7rem 0 0" id="ghk-state-note">
-                  ${res.Vm > 0 ? "⚡ 当前膜电位已反极化（Overshoot > 0 mV），处于动作电位锋电位区！" : res.Vm > -60 ? "⚠️ 膜处于去极化接近阈电位（-55 mV）状态！" : "✓ 膜处于稳定负静息电位区间，主要由高钾通透性主导。"}
+                  ${res.Vm > 0 ? " 当前膜电位已反极化（Overshoot > 0 mV），处于动作电位锋电位区！" : res.Vm > -60 ? " 膜处于去极化接近阈电位（-55 mV）状态！" : "✓ 膜处于稳定负静息电位区间，主要由高钾通透性主导。"}
                 </p>
               </div>
             </div>

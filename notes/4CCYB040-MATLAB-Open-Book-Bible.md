@@ -461,6 +461,128 @@ subplot(1, 3, 3); imagesc(segmentedROI, [0 255]); axis image; colormap(gray); ti
 
 ---
 
+### MATLAB 幂次矩阵的逐列构造
+
+令输入 x 有 m 个元素，输出 V 有 m 行 n 列。固定第 j 列后，每个元素都使用同一指数 j−1。先用 x(:) 把输入转成列向量，再写入预分配的列。
+
+<!-- kcl-unit
+{
+  "slug": "vandermonde-columns",
+  "title": "MATLAB 幂次矩阵的逐列构造",
+  "summary": "把列号映射为指数，使用逐元素乘方构造测试矩阵。",
+  "objectives": [
+    "能写出各列的数值",
+    "能处理省略列数的情形",
+    "能用边界输入验证实现"
+  ],
+  "prerequisites": [
+    "MATLAB 从 1 开始编号",
+    "列向量与逐元素运算"
+  ],
+  "theory": "令输入 x 有 m 个元素，输出 V 有 m 行 n 列。固定第 j 列后，每个元素都使用同一指数 j−1。先用 x(:) 把输入转成列向量，再写入预分配的列。",
+  "derivation": [
+    {
+      "step": "1",
+      "text": "第 1 列使用指数 0，各元素为 1。",
+      "latex": "V_{i1}=x_i^0=1"
+    },
+    {
+      "step": "2",
+      "text": "向右移动一列时，把指数加 1。",
+      "latex": "V_{i,j+1}=x_i V_{ij}"
+    },
+    {
+      "step": "3",
+      "text": "从第 1 列开始重复此规则，第 j 列对应 j−1 次幂。",
+      "latex": "V_{ij}=x_i^{j-1}"
+    }
+  ],
+  "formulas": [
+    {
+      "latex": "V_{ij}=x_i^{j-1}",
+      "symbols": [
+        {
+          "s": "V",
+          "m": "输出矩阵",
+          "u": "本练习无量纲"
+        },
+        {
+          "s": "xᵢ",
+          "m": "输入第 i 个数",
+          "u": "1"
+        },
+        {
+          "s": "i, j",
+          "m": "行、列下标",
+          "u": "1"
+        },
+        {
+          "s": "m, n",
+          "m": "行数、列数",
+          "u": "1"
+        }
+      ],
+      "conditions": "x 为数值向量，n 为正整数。第 1 列约定全为 1。"
+    }
+  ],
+  "worked": [
+    {
+      "level": "worked",
+      "prompt": "x=[2,3]，n=3。求 V。",
+      "steps": [
+        "x(:) 给出两行一列。",
+        "指数依次为 0、1、2。各列为 [1;1]、[2;3]、[4;9]。"
+      ],
+      "code": "x = [2,3]; n = 3;\nx = x(:);\nV = zeros(numel(x),n);\nfor j = 1:n\n    V(:,j) = x.^(j-1);\nend",
+      "lang": "matlab",
+      "answer": "V = [1 2 4; 1 3 9]。"
+    },
+    {
+      "level": "faded",
+      "prompt": "若省略 n 时取 n=m，x=[−2,4]。求 V。",
+      "givenSteps": [
+        "m=2，仅构造指数 0 和 1 两列。"
+      ],
+      "answer": "[1 −2; 1 4]。"
+    },
+    {
+      "level": "solo",
+      "prompt": "x=[0,−1,2]，n=4。输出中第 2 行第 4 列是多少？",
+      "hint": "行号选择输入元素，列号决定指数。",
+      "answer": "(−1)³ = −1。"
+    }
+  ],
+  "pitfalls": [
+    {
+      "trap": "写成 x^(j−1)",
+      "why": "矩阵幂与逐元素运算使用不同操作符",
+      "fix": "对列向量用 x.^(j−1)。"
+    }
+  ],
+  "examMap": [
+    {
+      "paper": "4CCYB040 Coursework 2 · 2026–27",
+      "questionId": "Q1 · MATLAB Grader",
+      "note": "源笔记 11.1 收录函数要求。",
+      "source": "official"
+    }
+  ],
+  "selfCheck": [
+    {
+      "q": "四个输入数，n=1，输出是什么形状和内容？",
+      "answer": "4×1，全为 1。",
+      "difficulty": 1
+    }
+  ],
+  "related": [
+    "4CCYB040.c-1-p-1-2"
+  ],
+  "badge": "核心考点",
+  "source": "inferred",
+  "lastVerified": "2026-12-12"
+}
+-->
+
 ### 11.2 Official `CW4` Past Exam Paper A (`2018–19` 2-Hour Lab Exam — Full Solutions)
 1. **Question 1 (20 marks): Debugging `q1.m` & `ecg_process.m` (Sampling interval $\Delta t = 20\text{ ms}$)**
    - *English Prompt*: *"The supplied files `q1.m` and `ecg_process.m` are intended to load `ecg.txt`, detect R-wave peaks, print average beat interval (`893.33ms`) and heart rate (`67.16 beats per minute`), and overlay red vertical lines at each detected R-wave peak. Find and fix all syntax and logical errors."*

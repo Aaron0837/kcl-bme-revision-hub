@@ -966,16 +966,6 @@ mark.hl { background: #fde047; color: #111827; padding: 0 2px; border-radius: 3p
       });
 
       dom.addEventListener("click", (e) => {
-        const copyBtn = e.target.closest("[data-copy-code]");
-        if (copyBtn) {
-          const code = copyBtn.getAttribute("data-copy-code");
-          navigator.clipboard?.writeText(code).then(() => {
-            const old = copyBtn.textContent;
-            copyBtn.textContent = "已复制 ✓";
-            setTimeout(() => { copyBtn.textContent = old; }, 1400);
-          });
-          return;
-        }
         const tocBtn = e.target.closest("[data-scroll-to]");
         if (tocBtn) {
           const target = dom.getElementById(tocBtn.getAttribute("data-scroll-to"));

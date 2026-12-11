@@ -5,285 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="KCL 生物医学工程期末一等学位复习中心：涵盖 4CCYB010 解剖生理、4CCYB061 数学、4CCYB050 物理、4CCYB040 MATLAB 与 4CCYB090 计算统计开卷笔记、交互仿真与 KEATS 官方真题库。">
 <title>KCL 生医工程复习中心 · First-Class Honours Edition</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
-<style>:root {
-  color-scheme: light;
-  font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
-  color: #182c46;
-  background: #f1f5f8;
-  font-size: 16px;
-  line-height: 1.65;
-}
-*, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; }
-[hidden] { display: none !important; }
-a { color: #215b50; text-underline-offset: .2em; }
-:focus-visible { outline: 3px solid #a95b27; outline-offset: 3px; }
-.skip-link { position: absolute; z-index: 5; left: 12px; top: 8px; padding: 8px 13px; background: white; transform: translateY(-150%); }
-.skip-link:focus { transform: none; }
-.bar { background: white; border-bottom: 1px solid #d7e1e8; }
-.bar-content { max-width: 1450px; margin: auto; display: flex; gap: 1.3rem; align-items: center; justify-content: space-between; padding: .75rem clamp(15px,4vw,52px); }
-.label { display: inline-flex; align-items: center; gap: .65rem; color: #182c46; font-weight: 850; text-decoration: none; white-space: nowrap; line-height: 1.3; }
-.label small { display: block; color: #486174; font-size: .78rem; font-weight: 650; }
-.logo { width: 42px; height: 42px; border-radius: 10px; background: #153549; color: #90e6ce; display: grid; place-items: center; font: 1.5rem Georgia, serif; }
-.bar nav { display: flex; gap: .35rem; }
-.bar nav a { border-radius: 8px; padding: .42rem .75rem; line-height: 1.45; text-decoration: none; color: #294459; font-weight: 720; white-space: nowrap; }
-.bar nav a:hover, .bar nav a[aria-current="page"] { color: #155546; background: #e3f1eb; }
-.bar-date { color: #52677c; font-size: .88rem; white-space: nowrap; }
-#overview { max-width: 1450px; margin: auto; padding: clamp(18px,3.5vw,44px) clamp(15px,4vw,52px); }
-.lead { display: grid; grid-template-columns: 1.25fr minmax(255px,.75fr); gap: 1.6rem 3rem; align-items: center; background: #153549; color: white; border-radius: 18px; padding: clamp(24px,5vw,58px); }
-.lead h1 { font-size: clamp(2.1rem,4.3vw,4.1rem); letter-spacing: -.05em; line-height: 1.12; margin: .45rem 0 .8rem; }
-.lead p:not(.kicker) { color: #d0e2eb; margin: 0 0 1.3rem; max-width: 42ch; }
-.kicker { color: #226452; font-size: .85rem; font-weight: 800; margin: 0 0 .5rem; }
-.lead .kicker { color: #96e8ce; }
-.cta { display: inline-block; min-height: 44px; padding: .6rem .86rem; border-radius: 8px; background: #a0edda; color: #183c36; text-decoration: none; font-weight: 800; }
-.cta:hover { background: #c7f5e8; }
-.milestones { border: 1px solid #49697e; padding: 1rem 1.15rem; border-radius: 12px; min-width: 0; }
-.milestones h2 { margin: 0 0 .4rem; font-size: 1.14rem; }
-.milestones dl { margin: 0; }
-.milestones dl > div { padding: .45rem 0; display: grid; grid-template-columns: 1fr 1.25fr; gap: .6rem; border-bottom: 1px solid #49697e; }
-.milestones dl > div:last-child { border-bottom: 0; }
-.milestones dt { color: #a6e6d6; font-size: .87rem; font-weight: 800; }
-.milestones dd { color: #eef7fb; margin: 0; font-size: .89rem; }
-.overview-cards { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .9rem; margin: 1.15rem 0 1.25rem; }
-.overview-card { border: 1px solid #d7e1e8; background: #fff; padding: 1.1rem 1.2rem; border-radius: 13px; min-width: 0; }
-.overview-card h2 { margin: 0 0 .55rem; font-size: 1.25rem; line-height: 1.25; }
-.overview-card p:not(.kicker) { color: #466075; margin: .4rem 0 .75rem; }
-.overview-card p.progress { color: #215b50; font-size: .88rem; font-weight: 800; min-height: 1.1rem; }
-.actions { display: flex; gap: .55rem .8rem; flex-wrap: wrap; align-items: center; font-size: .89rem; }
-.actions a { font-weight: 720; }
-.card-main { background: #e5f1ed; border: 1px solid #ccdfd7; border-radius: 7px; padding: .38rem .65rem; text-decoration: none; }
-.card-main:hover { background: #d3ebe2; }
-.footer-note { color: #52677c; font-size: .88rem; margin: 0; }
-.module { display: block; }
-.exam-actions {display:flex;gap:.7rem 1.2rem;flex-wrap:wrap;margin:1rem 0}.exam-actions a {color:white;font-weight:650}
-@media (max-width: 1040px) {
-  .bar-date { display: none; }
-  .overview-cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
-}
-@media (max-width: 650px) {
-  .lead, .overview-cards { grid-template-columns: 1fr; }
-  .bar-content { gap: .4rem; flex-wrap: wrap; }
-  .bar nav { flex-wrap: wrap; width: 100%; }
-  .bar nav a { font-size: .9rem; padding-inline: .54rem; }
-}
-@media print {
-  :root { background: white; }
-  .bar, .skip-link { display: none !important; }
-}
-</style>
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<script defer src="assets/vendor/katex/katex.min.js"></script>
+<script defer src="assets/vendor/katex/auto-render.min.js"></script>
+
 <link rel="stylesheet" href="assets/hub-v2.css">
 </head>
 <body>
 <a href="#main-area" class="skip-link">跳到正文</a>
-<header class="bar">
-  <div class="bar-content">
-    <a href="#home" class="label"><span class="logo" aria-hidden="true">∑</span><span>KCL 生医工程复习中心<small>2026–27 First-Class Edition</small></span></a>
-    <nav aria-label="主导航">
-      <a href="#home" data-section="home">总览</a>
-      <a href="#notes/anatomy" data-section="notes" class="nav-highlight">一等学位笔记库</a>
-      <a href="#anatomy/home" data-section="anatomy">解剖生理</a>
-      <a href="#math/home" data-section="math">数学</a>
-      <a href="#physics/home" data-section="physics">物理</a>
-      <a href="#programming/home" data-section="programming">MATLAB</a>
-      <a href="#training/home" data-section="training">盲测与均分</a>
-      <a href="#plan" data-section="plan">复习计划</a>
-    </nav>
-    <div class="bar-tools">
-      <button type="button" class="tool-btn" id="global-search-btn" title="全局检索公式、代码与笔记">🔍 搜索 <kbd>Ctrl K</kbd></button>
-      <button type="button" class="tool-btn" id="theme-toggle-btn" title="切换深色/浅色护眼模式">🌙 深色</button>
-    </div>
-  </div>
-</header>
-<div id="main-area" tabindex="-1">
-  <main id="overview">
-    <div class="urgent-ribbon" role="region" aria-label="近期关键考核提醒">
-      <div><strong>🚨 KEATS 近期考核冲刺：</strong>12 月 10 日 <code>4CCYB010</code> 生物 CW3 限时测验（Weeks 7–9） · 12 月 17 日 <code>4CCYB040</code> MATLAB CW3（40%） · 1 月 Period 1 期末统考 &amp; 1 月 27 日 MATLAB 60% 线下开卷机考</div>
-      <div class="urgent-links">
-        <a class="urgent-pill" href="#anatomy/cw3">练 CW3 生物 30 分钟冲刺</a>
-        <a class="urgent-pill secondary" href="#notes/programming">查 MATLAB 开卷机考宝典</a>
-      </div>
-    </div>
-
-    <section class="lead">
-      <div>
-        <div class="hero-badges">
-          <span class="hero-badge">KCL BEng / MEng Biomedical Engineering · 2026–27</span>
-          <span class="hero-badge">KaTeX 数学排版 · KEATS 全课件校准</span>
-        </div>
-        <h1>冲击一等学位（First-Class）期末复习与开卷实战中枢</h1>
-        <p>完整覆盖大一全部核心科目：新增全套 5 门一等学位标准考试笔记（支持考场实时过滤与 A4 PDF 打印）、<code>4CCYB010</code> 解剖生理 10 周讲义与官方题库、<code>4CCYB061</code> 数学官方样卷 24 题全解、<code>4CCYB050</code> 物理 2026 最新大纲仿真及 <code>4CCYB040</code> MATLAB 开卷即拷模板。</p>
-        <div class="hero-cta-row">
-          <a class="cta" href="#notes/anatomy">打开一等学位考试笔记库 →</a>
-          <a class="cta cta-outline" href="#anatomy/home">进入 4CCYB010 解剖与生理</a>
-          <a class="cta cta-outline" href="#training/blind/math">英文限时盲测卷</a>
-          <a class="cta cta-outline" href="#training/grades/1">一等学位均分计算器</a>
-        </div>
-      </div>
-      <div class="milestones">
-        <h2><span>KEATS 官方考核倒计时</span><small style="font-weight:600;color:#cbd5e1">2026–27 SEM1</small></h2>
-        <ul class="countdown-list" id="live-countdown-list">
-          <li class="countdown-item"><div><strong>4CCYB010 生物 CW3 (10%)</strong><small>12 月 10 日 · Weeks 7–9</small></div><span class="countdown-tag urgent">冲刺中</span></li>
-          <li class="countdown-item"><div><strong>4CCYB040 MATLAB CW3 (40%)</strong><small>12 月 17 日 16:00</small></div><span class="countdown-tag urgent">进行中</span></li>
-          <li class="countdown-item"><div><strong>Period 1 期末笔试季</strong><small>1 月 18 日起 · 生物/数学/物理</small></div><span class="countdown-tag">备考期</span></li>
-          <li class="countdown-item"><div><strong>4CCYB040 MATLAB CW4 (60%)</strong><small>1 月 27 日 · 2h 开卷机考</small></div><span class="countdown-tag">开卷可用</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="notes-showcase" aria-label="五科一等学位考试笔记速达">
-      <div class="section-bar">
-        <h2>📚 五科一等学位（First-Class）考试笔记与开卷速查手册</h2>
-        <p>每份均按 KEATS 2026–27 最新讲义与真题编写 · 支持章节秒筛、代码一键复制与 A4 打印导出</p>
-      </div>
-      <div class="notes-strip">
-        <a class="note-tile" href="#notes/anatomy">
-          <div>
-            <div class="note-tile-code"><span>4CCYB010 · SEM1</span><span>🔥 CW3 急用</span></div>
-            <h3>人体解剖与生理学全笔记</h3>
-            <p>Weeks 7–9 60 秒速查表、GHK/血流动力学公式、全 10 周系统精讲与 56 道官方题解。</p>
-          </div>
-          <span class="note-tile-meta">阅读 &amp; 打印 PDF →</span>
-        </a>
-        <a class="note-tile" href="#notes/programming">
-          <div>
-            <div class="note-tile-code"><span>4CCYB040 · SEM1</span><span>✅ 官方开卷</span></div>
-            <h3>MATLAB 开卷机考实战宝典</h3>
-            <p>1 月 27 日 60% 机考直接可用：防错函数骨架、文件 I/O、绘图模板与 CW2/CW4 真题全解。</p>
-          </div>
-          <span class="note-tile-meta">阅读 &amp; 复制模板 →</span>
-        </a>
-        <a class="note-tile" href="#notes/math">
-          <div>
-            <div class="note-tile-code"><span>4CCYB061 · SEM1</span><span>📝 样卷全解</span></div>
-            <h3>生医数学一等学位全笔记</h3>
-            <p>10 章选法速查矩阵、Casio fx-83/85 验算技巧 + KEATS 官方样卷 20 MCQ &amp; 4 SAQ 满分示范。</p>
-          </div>
-          <span class="note-tile-meta">阅读 &amp; 刷样卷 →</span>
-        </a>
-        <a class="note-tile" href="#notes/physics">
-          <div>
-            <div class="note-tile-code"><span>4CCYB050 · SEM1</span><span>⚡ 大纲校准</span></div>
-            <h3>生医物理一等学位全笔记</h3>
-            <p>校准 2026 KEATS 光学、静电磁场、环状自感、卢瑟福散射、黑体辐射与 40kV 电镜量子真题。</p>
-          </div>
-          <span class="note-tile-meta">阅读 &amp; 查常数表 →</span>
-        </a>
-        <a class="note-tile" href="#notes/stats">
-          <div>
-            <div class="note-tile-code"><span>4CCYB090 + SEM2</span><span>🚀 下学期先修</span></div>
-            <h3>计算统计开卷宝典 &amp; SEM2</h3>
-            <p>假设检验决策树、Bland-Altman、ROC、效能计算代码 + 电路/力学/555 PCB 先修导图。</p>
-          </div>
-          <span class="note-tile-meta">阅读先修笔记 →</span>
-        </a>
-      </div>
-    </section>
-
-    <div class="overview-cards" aria-label="各科交互学习模块">
-      <article class="overview-card">
-        <div>
-          <div class="card-top-row"><p class="kicker" style="margin:0">解剖与生理 · 4CCYB010</p><span class="rule-chip urgent-chip">12月10日 CW3 · 70% 期末</span></div>
-          <h2>10 周系统精讲、GHK 仿真与官方题库</h2>
-          <p>全新接入！涵盖神经、心血管、呼吸、泌尿等 10 大系统，内置 GHK 膜电位/泊肃叶血流/Starling 滤过仿真器与 CW3 30 分钟限时冲刺。</p>
-        </div>
-        <div>
-          <div class="progress-wrap">
-            <p class="progress" id="anatomy-status"></p>
-            <div class="progress-track"><div class="progress-fill" id="anatomy-bar"></div></div>
-          </div>
-          <div class="actions"><a class="card-main" href="#anatomy/home">进入解剖生理</a><a href="#anatomy/cw3">CW3 模考</a><a href="#anatomy/labs">生理仿真</a><a href="#notes/anatomy">一等笔记</a></div>
-        </div>
-      </article>
-
-      <article class="overview-card">
-        <div>
-          <div class="card-top-row"><p class="kicker" style="margin:0">生物医学数学 · 4CCYB061</p><span class="rule-chip">70% 闭卷笔试 · fx-83/85</span></div>
-          <h2>10 章推导、公式检索与 A/B 模拟卷</h2>
-          <p>按 10 章逐点勾选掌握度，练微积分、空间向量、特征值、Windkessel 微分方程与二重积分，支持 48 小时错题复测队列。</p>
-        </div>
-        <div>
-          <div class="progress-wrap">
-            <p class="progress" id="math-status"></p>
-            <div class="progress-track"><div class="progress-fill" id="math-bar"></div></div>
-          </div>
-          <div class="actions"><a class="card-main" href="#math/home">进入数学</a><a href="#math/mock/b">模拟 B 卷</a><a href="#math/review">错题复测</a><a href="#notes/math">样卷全解</a></div>
-        </div>
-      </article>
-
-      <article class="overview-card">
-        <div>
-          <div class="card-top-row"><p class="kicker" style="margin:0">生物医学物理 · 4CCYB050</p><span class="rule-chip">80% 期末监考笔试</span></div>
-          <h2>11 个物理交互实验、图解与模拟卷</h2>
-          <p>实时调节光纤全反射、薄透镜人眼成像、双缝干涉、高斯通量、玻尔能级跃迁与一维无限深势阱波函数概率密度。</p>
-        </div>
-        <div>
-          <div class="progress-wrap">
-            <p class="progress" id="physics-status"></p>
-            <div class="progress-track"><div class="progress-fill" id="physics-bar"></div></div>
-          </div>
-          <div class="actions"><a class="card-main" href="#physics/home">进入物理</a><a href="#physics/lab/refract">光纤实验</a><a href="#physics/mock">综合卷</a><a href="#notes/physics">2026 笔记</a></div>
-        </div>
-      </article>
-
-      <article class="overview-card">
-        <div>
-          <div class="card-top-row"><p class="kicker" style="margin:0">计算机编程 · 4CCYB040</p><span class="rule-chip open-book">60% 线下开卷机考</span></div>
-          <h2>MATLAB 10 章实操、追踪器与测试包</h2>
-          <p>对应 2026–27 Lab Manual 全 10 章，交互演示列主序线性索引、循环追踪、动态规划与医学图像阈值分割，可下载含单测练习包。</p>
-        </div>
-        <div>
-          <div class="progress-wrap">
-            <p class="progress" id="programming-status"></p>
-            <div class="progress-track"><div class="progress-fill" id="programming-bar"></div></div>
-          </div>
-          <div class="actions"><a class="card-main" href="#programming/home">进入 MATLAB</a><a href="#programming/labs">交互实验</a><a href="#programming/mock">机考模拟</a><a href="#notes/programming">开卷宝典</a></div>
-        </div>
-      </article>
-
-      <article class="overview-card">
-        <div>
-          <div class="card-top-row"><p class="kicker" style="margin:0">考场实战 · 英文盲测与学位目标</p><span class="rule-chip open-book">含大一 8 课预设</span></div>
-          <h2>全英文限时盲测、数值诊断与均分计算</h2>
-          <p>还原全英文卷面无方法提示的考场盲测环境，外加一键导入 KCL 生医大一 120 学分课程的一等学位（70+）目标反推器。</p>
-        </div>
-        <div>
-          <div class="progress-wrap">
-            <p class="progress">支持自动判分、步骤自评与本地草稿保存</p>
-            <div class="progress-track"><div class="progress-fill" style="width:100%;opacity:.35"></div></div>
-          </div>
-          <div class="actions"><a class="card-main" href="#training/home">进阶训练</a><a href="#training/blind/math">英文盲测</a><a href="#training/practical">MATLAB 自测包</a><a href="#training/grades/1">均分目标</a></div>
-        </div>
-      </article>
-
-      <article class="overview-card">
-        <div>
-          <div class="card-top-row"><p class="kicker" style="margin:0">进度统筹 · 11月28日 – 12月17日</p><span class="rule-chip">可打印清单</span></div>
-          <h2>20 天复习推进计划与查漏补缺</h2>
-          <p>按首轮覆盖、模拟卷测验、弱项补漏三阶段拆解每日任务块，支持过滤未完成项与一键打印复习时间表。</p>
-        </div>
-        <div>
-          <div class="progress-wrap">
-            <p class="progress" id="plan-status"></p>
-            <div class="progress-track"><div class="progress-fill" id="plan-bar"></div></div>
-          </div>
-          <div class="actions"><a class="card-main" href="#plan">打开每日计划</a><a href="#notes/stats">下学期 4CCYB090 先修</a></div>
-        </div>
-      </article>
-    </div>
-
-    <div class="hub-footer-card">
-      <p class="footer-note">支持离线与跨设备复习：所有掌握进度、错题队列与均分表均保存在浏览器本地，可随时导出 JSON 备份文件。</p>
-      <div class="hub-footer-actions">
-        <button type="button" class="tool-btn" id="export-progress-btn">💾 导出学习进度 JSON</button>
-        <button type="button" class="tool-btn" id="import-progress-btn">📂 导入恢复进度</button>
-        <input type="file" id="import-progress-input" accept="application/json,.json" hidden>
-        <a class="tool-btn" href="https://github.com/Aaron0837/kcl-bme-revision-hub" target="_blank" rel="noopener" style="text-decoration:none">⭐ GitHub 仓库与 Markdown 笔记</a>
-      </div>
-    </div>
-  </main>
+<aside id="sidebar" aria-label="工作区导航"></aside>
+<header class="topbar"><button id="nav-toggle" class="icon-btn" aria-label="切换侧栏" aria-controls="sidebar"></button><nav id="crumbs" aria-label="面包屑"></nav><div class="top-actions"><button id="command-open" aria-label="搜索知识点 Ctrl K"></button><button id="theme" class="icon-btn"></button><a href="#/progress" id="top-progress" aria-label="查看学习进度"></a></div></header>
+<main id="main-area" tabindex="-1"><div id="workspace"><div class="skeleton" role="status" aria-label="正在打开复习中心"><i></i><i></i><i></i></div></div>
   <div class="module" id="math-panel" hidden></div>
   <div class="module" id="physics-panel" hidden></div>
   <div class="module" id="programming-panel" hidden></div>
@@ -291,19 +23,10 @@ a { color: #215b50; text-underline-offset: .2em; }
   <div class="module" id="notes-panel" hidden></div>
   <div class="module" id="plan-panel" hidden></div>
   <div class="module" id="training-panel" hidden></div>
-</div>
-
-<dialog id="global-search-dialog" aria-label="全站知识点、公式与开卷笔记搜索">
-  <div class="gsearch-head">
-    <span>🔍</span>
-    <input type="search" id="gsearch-input" placeholder="输入中英文关键词秒查全站（如 Windkessel, GHK, meshgrid, Poiseuille, Bohr, 特征值, 滤过压）…" autocomplete="off">
-    <button type="button" class="tool-btn" id="gsearch-close">ESC 关闭</button>
-  </div>
-  <div class="gsearch-results" id="gsearch-results"></div>
-</dialog>
-
+</main>
+<dialog id="overlay" aria-labelledby="dialog-title"></dialog><dialog id="drawer" aria-label="工作区导航"></dialog><div id="toast" role="status"></div>
 <noscript>请在浏览器中启用 JavaScript，以打开课程、一等学位笔记、模拟卷和每日计划。</noscript>
-<script src="assets/notes-data.js"></script>
+<script src="assets/notes-data.js" onerror="window.catalogFailed=true"></script>
 <script src="assets/points-deep-math.js"></script>
 <script src="assets/points-deep-physics.js"></script>
 <script src="assets/points-deep-programming.js"></script>
@@ -344,7 +67,7 @@ function studyExercise(item,key,exam=false) {
 }
 function studyLesson(subject,id) {
   const item = studyData[subject][id];
-  return '<section class="study-lesson"><p class="study-meta">🎯 本章工程应用主练题 · Applied Engineering Case Study</p><h2>'+studyEsc(item.title)+'</h2><p>'+studyEsc(item.theory)+'</p><div class="study-example"><h3>跟着算一次</h3><p>'+studyEsc(item.example)+'</p></div>'+
+  return '<section class="study-lesson"><p class="study-meta"> 本章工程应用主练题 · Applied Engineering Case Study</p><h2>'+studyEsc(item.title)+'</h2><p>'+studyEsc(item.theory)+'</p><div class="study-example"><h3>跟着算一次</h3><p>'+studyEsc(item.example)+'</p></div>'+
     studyExercise(item,subject+"/"+id)+'<a href="#training/home">查看进阶目录和待复练题</a></section>';
 }
 function studySave(event) {
@@ -2562,16 +2285,9 @@ applications.anatomy = window.KCLAnatomyApp;
 applications.notes = window.KCLNotesApp;
 window.KCLApplicationsRef = applications;
 const pageGroups = new Set(["math", "physics", "programming", "anatomy", "notes", "plan", "training"]);
-const overview = document.getElementById("overview");
+
 const mounts = new Map();
 let activeGroup = "home";
-
-function parseHash(hash) {
-  const [group, ...path] = hash.replace(/^#/, "").split("/");
-  if (!pageGroups.has(group)) return { group: "home", path: "#home" };
-  const fallback = group === "plan" ? "plan" : group === "notes" ? "anatomy" : "home";
-  return { group, path: "#" + (path.join("/") || fallback) };
-}
 
 function fullHash(group, path) {
   if (!path.startsWith("#") || path === "#main") return path;
@@ -2657,84 +2373,23 @@ function mount(group, path) {
   return view;
 }
 
-function progress(storageKey, field, ids) {
-  try {
-    const data = JSON.parse(window.localStorage.getItem(storageKey))?.[field] || {};
-    return ids.filter((id) => data[id] === true).length;
-  } catch {
-    return 0;
-  }
-}
-
-function setBar(barId, done, total) {
-  const el = document.getElementById(barId);
-  if (el) el.style.width = (total > 0 ? Math.min(100, Math.round((100 * done) / total)) : 0) + "%";
-}
-
-function updateOverview() {
-  const anatomy = applications.anatomy?.data?.weeks || ["w1","w2","w3","w4","w5","w6","w7","w8","w9","w10"];
-  const math = applications.math.data.chapters.flatMap((chapter) =>
-    chapter.points.map((_, index) => chapter.id + "-point-" + (index + 1)));
-  const physics = applications.physics.data.chapters.map((chapter) => chapter.id);
-  const programming = applications.programming.data.chapters.map((chapter) => chapter.id);
-  const plan = applications.physics.data.studyPlan.flatMap((day) =>
-    ["physics", "math", ...(day.programming ? ["programming"] : [])].map((id) => day.day + "-" + id));
-
-  const anatDone = progress("kcl-4ccyb010-v1", "done", anatomy);
-  const mathDone = progress("kcl4ccyb061-revision-20261127", "mastered", math);
-  const physDone = progress("kcl-4ccyb050-v1", "done", physics);
-  const progDone = progress("kcl-4ccyb040-v1", "done", programming);
-  const planDone = progress("kcl-bme-dec17-first-pass-v1", "done", plan);
-
-  const anatEl = document.getElementById("anatomy-status");
-  if (anatEl) anatEl.textContent = "已掌握 " + anatDone + " / " + anatomy.length + " 周系统精讲";
-  document.getElementById("math-status").textContent = "已掌握 " + mathDone + " / " + math.length + " 个知识点";
-  document.getElementById("physics-status").textContent = "已过首轮 " + physDone + " / " + physics.length + " 讲";
-  document.getElementById("programming-status").textContent = "已过首轮 " + progDone + " / " + programming.length + " 章";
-  document.getElementById("plan-status").textContent = "已完成 " + planDone + " / " + plan.length + " 个复习块";
-
-  setBar("anatomy-bar", anatDone, anatomy.length);
-  setBar("math-bar", mathDone, math.length);
-  setBar("physics-bar", physDone, physics.length);
-  setBar("programming-bar", progDone, programming.length);
-  setBar("plan-bar", planDone, plan.length);
-}
-
-function navigate() {
-  const { group, path } = parseHash(window.location.hash);
-  if (group !== activeGroup && mounts.has(activeGroup)) {
-    for (const dialog of mounts.get(activeGroup).root.querySelectorAll("dialog[open]")) dialog.close();
-  }
-  activeGroup = group;
-  overview.hidden = group !== "home";
-  for (const name of pageGroups) document.getElementById(name + "-panel").hidden = group !== name;
-  for (const nav of document.querySelectorAll("[data-section]")) {
-    if (nav.dataset.section === group) nav.setAttribute("aria-current", "page");
-    else nav.removeAttribute("aria-current");
-  }
-  if (group === "home") {
-    updateOverview();
-    window.scrollTo(0, 0);
-    return;
-  }
-  if (!mounts.has(group)) {
-    mount(group, path);
-    return;
-  }
-  const view = mounts.get(group);
-  view.path = path;
-  view.rerender?.();
-  normalizeAnchors(view.root, group);
-  window.KCLTypesetElement?.(view.root);
-}
-
+window.showLegacy = function(group,path) {
+  if(group!==activeGroup) for(const dialog of mounts.get(activeGroup)?.root.querySelectorAll("dialog[open]")||[]) dialog.close();
+  activeGroup=group;
+  for(const name of pageGroups) document.getElementById(name+"-panel").hidden=name!==group;
+  if(!pageGroups.has(group))return;
+  if(!mounts.has(group)){mount(group,path);return;}
+  const view=mounts.get(group);view.path=path;view.rerender?.();normalizeAnchors(view.root,group);window.KCLTypesetElement?.(view.root);
+};
 document.querySelector(".skip-link").addEventListener("click", (event) => {
   event.preventDefault();
   const content = mounts.get(activeGroup)?.root.getElementById("main");
   (content || document.getElementById("main-area")).focus();
 });
-window.addEventListener("hashchange", navigate);
-navigate();
+
 </script>
+<script src="assets/shell.js"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/workspace.js"></script>
 </body>
 </html>

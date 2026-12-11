@@ -246,6 +246,127 @@ $$
 
 ---
 
+### 矩阵的余子式与代数余子式
+
+余子式（minor）衡量删去指定行和列后，剩余方阵的行列式。代数余子式（cofactor）要再乘一个由行列位置决定的符号。英文题干中的这两个词决定了最后一步。
+
+<!-- kcl-unit
+{
+  "slug": "matrix-minor",
+  "title": "矩阵的余子式与代数余子式",
+  "summary": "先删去指定行列，再判断是否需要交错符号。",
+  "objectives": [
+    "能保留原次序构造子矩阵",
+    "能把余子式换算为代数余子式",
+    "能独立完成另一个位置的计算"
+  ],
+  "prerequisites": [
+    "矩阵行列下标",
+    "二阶行列式"
+  ],
+  "theory": "余子式（minor）衡量删去指定行和列后，剩余方阵的行列式。代数余子式（cofactor）要再乘一个由行列位置决定的符号。英文题干中的这两个词决定了最后一步。",
+  "derivation": [
+    {
+      "step": "1",
+      "text": "定位第 i 行、第 j 列，删去二者。三阶矩阵留下一个二阶矩阵 B。",
+      "latex": "B=A_{\\hat i,\\hat j}"
+    },
+    {
+      "step": "2",
+      "text": "按原有次序读出 B 的四个元素，计算主对角乘积减副对角乘积。",
+      "latex": "M_{ij}=\\det B=ad-bc"
+    },
+    {
+      "step": "3",
+      "text": "若题目求 cofactor，才加上交错符号。",
+      "latex": "C_{ij}=(-1)^{i+j}M_{ij}"
+    }
+  ],
+  "formulas": [
+    {
+      "latex": "B=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix},\\quad C_{ij}=(-1)^{i+j}(ad-bc)",
+      "symbols": [
+        {
+          "s": "A, B",
+          "m": "原矩阵与删去行列后的矩阵",
+          "u": "本题无量纲"
+        },
+        {
+          "s": "i, j",
+          "m": "从 1 起算的行、列号",
+          "u": "1"
+        },
+        {
+          "s": "a, b, c, d",
+          "m": "B 中按行排列的元素",
+          "u": "1"
+        },
+        {
+          "s": "Mᵢⱼ, Cᵢⱼ",
+          "m": "余子式、代数余子式",
+          "u": "1"
+        }
+      ],
+      "conditions": "此二阶计算适用于从三阶矩阵删去一行一列。"
+    }
+  ],
+  "worked": [
+    {
+      "level": "worked",
+      "prompt": "A 的三行为 (1,3,−2)、(6,2,3)、(−2,−1,0)。求 M₃₂。",
+      "steps": [
+        "删第 3 行和第 2 列。",
+        "保留 (1,−2)、(6,3)。",
+        "计算 1×3 − (−2)×6。"
+      ],
+      "answer": "M₃₂ = 15。"
+    },
+    {
+      "level": "faded",
+      "prompt": "沿用上题，求 C₃₂。",
+      "givenSteps": [
+        "3+2 为奇数，位置符号为负。"
+      ],
+      "answer": "−15。"
+    },
+    {
+      "level": "solo",
+      "prompt": "同一矩阵，求 C₁₁。",
+      "hint": "取右下角 2×2 方块。",
+      "answer": "2×0 − 3×(−1) = 3。"
+    }
+  ],
+  "pitfalls": [
+    {
+      "trap": "读到 minor 也乘位置符号",
+      "why": "混淆了两种英文术语",
+      "fix": "先写 M，再按题意决定是否求 C。"
+    }
+  ],
+  "examMap": [
+    {
+      "paper": "4CCYB061 Exam_paper_example.pdf",
+      "questionId": "Part A Q8",
+      "note": "题干在源笔记样卷部分。",
+      "source": "official"
+    }
+  ],
+  "selfCheck": [
+    {
+      "q": "第 2 行第 2 列的余子式等于 −4，代数余子式为多少？",
+      "answer": "−4。2+2 为偶数。",
+      "difficulty": 1
+    }
+  ],
+  "related": [
+    "4CCYB061.c-4-p-4-2"
+  ],
+  "badge": "核心考点",
+  "source": "inferred",
+  "lastVerified": "2026-12-12"
+}
+-->
+
 ## Topic 5: Integration — Antiderivatives, Substitution, Parts & Partial Fractions
 
 ### 5.1 Essential Bilingual Vocabulary (第五章核心中英术语对照)
