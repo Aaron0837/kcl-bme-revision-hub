@@ -515,8 +515,9 @@
       ) +
       block("公式与符号", formulas) +
       block("例题", worked);
-    if (print) return main;
-    return (
+    const illustrations = window.KCLFigures?.html(p.id) || "";
+    if (print) return illustrations + main;
+    return (illustrations +
       block("学习目标", p.objectives.length && items(p.objectives)) +
       block("先修知识", p.prerequisites.length && items(p.prerequisites)) +
       main +

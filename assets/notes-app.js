@@ -577,12 +577,13 @@ mark.hl { background: #fde047; color: #111827; padding: 0 2px; border-radius: 3p
     if (!bucket) return null;
     const raw = bucket[`${chapterId}:${index}`];
     if (!raw) return null;
+    const figure = window.KCLFigures?.html(subject + "/" + chapterId + "/" + index) || "";
     if (typeof raw === "string") {
-      return { english: "", html: window.KCLRenderMarkdownFragment(raw) };
+      return { english: "", html: figure+window.KCLRenderMarkdownFragment(raw) };
     }
     return {
       english: raw.english || "",
-      html: window.KCLRenderMarkdownFragment(raw.md || "")
+      html: figure+window.KCLRenderMarkdownFragment(raw.md || "")
     };
   };
   window.KCLGetNoteSections = function (noteId) {
@@ -590,6 +591,19 @@ mark.hl { background: #fde047; color: #111827; padding: 0 2px; border-radius: 3p
     const note = (window.KCL_BME_NOTES || []).find((n) => n.id === noteId);
     if (!note) return [];
     const parsed = renderMarkdownToSections(note.markdown);
+    parsed.forEach((section, index) => {
+      const chapter = note.chapters[index];
+      if (!chapter || !window.KCLFigures) return;
+      if (section.headings.length) {
+        let pos = 0;
+        section.html = section.html.replace(/<\/h3>/g, end => end + window.KCLFigures.html(chapter.points[pos++]?.id));
+      } else if (chapter.points.length) {
+        const figure = window.KCLFigures.html(chapter.points[0].id);
+        section.html = /<\/h[12]>/.test(section.html)
+          ? section.html.replace(/<\/h[12]>/, end => end + figure)
+          : figure + section.html;
+      }
+    });
     globalParsedCache.set(noteId, parsed);
     return parsed;
   };
@@ -856,16 +870,12 @@ mark.hl { background: #fde047; color: #111827; padding: 0 2px; border-radius: 3p
     data: { version: "2.0" },
     start(dom, runtime, locationView) {
       const notesList = window.KCL_BME_NOTES || [];
-      const parsedCache = new Map();
       const main = dom.getElementById("main");
       let activeId = "anatomy";
       let filterQuery = "";
 
       function getParsed(note) {
-        if (!parsedCache.has(note.id)) {
-          parsedCache.set(note.id, renderMarkdownToSections(note.markdown));
-        }
-        return parsedCache.get(note.id);
+        return window.KCLGetNoteSections(note.id);
       }
 
       function typesetRoot() {

@@ -792,11 +792,11 @@ a.card:hover { transform: translateY(-2px); border-color: var(--accent); }
               </section>` : ""}
 
               <h2 style="margin:1.15rem 0 .65rem;font-size:1.22rem"> 本周核心知识点逐卡精讲（Point-by-Point Deep Bilingual Breakdown）</h2>
-              ${week.points.map((p) => `
+              ${week.points.map((p,index) => `
                 <article class="point-box">
                   <h3>${esc(p.title)}</h3>
                   ${p.english ? `<p class="deep-point-subtitle" lang="en">${esc(p.english)}</p>` : ""}
-                  <div class="deep-point-body">${window.KCLRenderMarkdownFragment ? window.KCLRenderMarkdownFragment(p.md) : esc(p.md || "")}</div>
+                  <div class="deep-point-body">${window.KCLFigures?.html("anatomy/"+week.id+"/"+index) || ""}${window.KCLRenderMarkdownFragment ? window.KCLRenderMarkdownFragment(p.md) : esc(p.md || "")}</div>
                 </article>
               `).join("")}
 

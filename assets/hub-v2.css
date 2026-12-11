@@ -1314,3 +1314,10 @@ progress::-webkit-progress-value {
     container-type: normal;
   }
 }
+
+.figure-dialog{width:min(95vw,800px);max-height:90dvh;padding:12px;border:1px solid var(--border);border-radius:12px;color:var(--text-primary);background:var(--surface)}
+.figure-dialog::backdrop{background:rgba(12,28,37,.6)}
+.figure-dialog>button{display:block;margin-left:auto}
+.figure-scroll{overflow:auto;overscroll-behavior:contain}
+.figure-scroll study-figure{min-width:510px}
+@media print{.figure-dialog{display:none!important}}
